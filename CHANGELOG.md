@@ -7,61 +7,71 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 
 ## [1.0.0]
 
-### Summary — Clean-Slate CCF-A Scientific Diagramming Rebuild
+### Summary — Composable Publication-Grade Scientific Diagramming Architecture
 
-`1.0.0` is a ground-up architectural rebuild calibrated from pixel-level
-analysis of flagship CCF-A paper figures across CVPR, ICCV, NeurIPS, ICML,
-ICLR, AAAI, EMNLP, OSDI/SOSP, and RSS — replacing generic template styling and
-resolving the root causes reported in **Issue #2** (`>60 min` refinement loops
-on 20-box diagrams, heuristic geometry linter false positives, and brittle
-cloud iframe rendering).
+`1.0.0` delivers a ground-up scientific diagramming system calibrated against
+top-venue CCF-A and flagship journal figures across CVPR, ICCV, NeurIPS, ICML,
+ICLR, AAAI, ACL/EMNLP, OSDI/SOSP, and RSS — pairing **open composable visual
+design axes** with **100% native editable `.drawio` XML** and resolving the root
+causes reported in **Issue #2** (`>60 min` refinement loops on multi-module
+diagrams, heuristic geometry linter false positives, and brittle cloud iframe
+rendering).
 
 ### Added
 
 - **Lean Progressive-Disclosure Instruction System (`skills/drawio-diagram-builder/`)**:
-  - Concise `SKILL.md` with a clean 6-step pipeline (`Step 0–5`), mandatory
-    **Built-In Visual Exemplar Calibration** (`skills/drawio-diagram-builder/assets/exemplars/`),
-    **Exact Replica Mode** (100% reference fidelity), **Human-in-the-Loop
-    Academic Workflow** (Initial Draft &rarr; Collaborative Refinement &rarr;
-    `draw.io Desktop` Final Touch-Up), honest routing to Matplotlib/Typst/TikZ,
-    and four single-responsibility reference cards in `references/`:
+  - Concise pure-English `SKILL.md` (`<= 165` lines) featuring **Interactive
+    Visual Director Consultation** (aligning on topology, palette, typography,
+    geometry, framing, and component visual encodings with clickable local and
+    remote visual inspiration anchors), Direct Execution fast lane, faithful
+    reference adaptation and reproduction, Human-in-the-Loop roundtrip editing in
+    `draw.io Desktop` / VS Code, honest routing to Matplotlib/Typst/TikZ for
+    pure data charts, and four focused reference cards in `references/`:
     `ccfa-visual-grammar.md`, `drawio-kit-api.md`,
     `visual-critic-harness.md`, and `intake-and-assets.md`.
-- **Built-In Visual Exemplar Library (`skills/drawio-diagram-builder/assets/exemplars/`)**:
-  - Compact high-resolution CCF-A visual exemplars and English `manifest.json`
-    so agents always calibrate tight box-to-text proportions, color vibrancy,
-    crisp strokes, and balanced layout density against real pixels even when no
-    user reference figure is provided.
-- **Zero-AI-Taste Parametric Vector Engine (`scripts/drawio_kit.py`)**:
+- **Open Built-In Visual Exemplar Library & Contact Sheet (`skills/drawio-diagram-builder/assets/exemplars/`)**:
+  - **6 contrasting high-resolution visual exemplars** (`vivid_multipanel.png`,
+    `editorial_pipeline.png`, `serif_matrix_mechanism.png`,
+    `editorial_credit_plots.png`, `isometric_morandi_3d.png`,
+    `clean_systems_swimlane.png`) paired with a **`2x3` Visual Inspiration
+    Contact Sheet** (`inspiration_sheet.png`) and pure-English `manifest.json`,
+    framed strictly as open composable starting points rather than fixed presets.
+- **Composable Parametric Vector Engine (`scripts/drawio_kit.py`)**:
   - Pure Python 3.8+ standard library (zero pip dependencies) compiling to
     100% native diagrams.net `.drawio` XML.
-  - **5 Canonical Surface Profiles** (`vivid_academic`, `classic_serif_sharp`,
-    `editorial_warm`, `clean_modern`, `crisp_systems`) with crisp dark
-    skeletons (`1.4–1.8px`), bimodal color separation (borderless ultra-pale
-    `backing_slab`s + vivid focal blocks), polarized `sharp` / `apple` / `pill`
-    corners, and genre-authentic typography — plus **6 backward-compatible
-    legacy aliases** (`ccf_precision`, `swiss_math`, `editorial_pipeline`,
-    `morandi_contrast`, `embodied_hybrid`, `modern_systems`).
-  - **19 Publication Composite Primitives** (`backing_slab`, `zone_panel`,
-    `box`, `token_strip`, `trapezoid_codec`, `zoom_callout_cone`,
-    `stacked_layers`, `attention_mask_grid`, `hatched_strip`, `colorbar`,
-    `mini_histogram`, `stacked_media`, `bracket_label`, `inline_key`,
-    `evidence_card`, `swimlane_band`, `media_frame_slot`,
-    `bus_backbone_router`, plus backward-compatible `legend_bar`).
-  - Genuine `Times New Roman` HTML `math_label()`, **100% transparent offset
-    edge labels** (`labelBackgroundColor=none` with automatic perpendicular
-    offsets), **direct-mounted uncircled icon badges**, and spatial helpers
-    (`NodeRef`, `fit_zone`, `align_row`, `align_col`, `auto_spread_ports`).
-- **Eight Visual Iron Laws & Upgraded Visual Critic**:
-  - Enforces the **Tight Box-to-Text Ratio Law** (`65–85%` width, `55–75%`
-    height; zero oversized empty boxes or dead white holes) and **Zero
-    Arrow-Over-Text & Mandatory Arrowhead-Direction Audit** across all
-    connectors.
-- **50 Multi-Tone Academic SVG Icons & Brand Identity**:
-  - Handcrafted **50-icon** `24x24` duotone academic flat SVG library
+  - **Open Composable Design Axes** via non-mutating `theme_overrides`, **8
+    starter seeds** (`vivid_academic`, `classic_serif_sharp`, `editorial_warm`,
+    `clean_modern`, `crisp_systems`, `scholarly_minimalist`,
+    `isometric_morandi`, `editorial_narrative`), color-blind-safe
+    `OKABE_ITO_PALETTE`, and **6 backward-compatible legacy aliases**
+    (`ccf_precision`, `editorial_pipeline`, `swiss_math`, `morandi_contrast`,
+    `embodied_hybrid`, `modern_systems`).
+  - **28 Publication Vector Primitives** covering structural framing,
+    typography, matrices, scientific micro-plots, 3D geometry, and media:
+    `backing_slab`, `zone_panel`, `box`, `token_strip`, `trapezoid_codec`,
+    `zoom_callout_cone`, `stacked_layers`, `attention_mask_grid`,
+    `hatched_strip`, `colorbar`, `mini_histogram`, `stacked_media`,
+    `bracket_label`, `inline_key`, `evidence_card`, `swimlane_band`,
+    `media_frame_slot`, `bus_backbone_router`, `legend_bar`, plus **9 new
+    scientific primitives**: `divider_line`, `tensor_cuboid`, `bowtie_adapter`,
+    `chevron_step`, `node_chain`, `mini_sparkplot`, `residual_skip`,
+    `block_arrow`, and `curly_brace`.
+  - Surface extensions including vertical fade gradients (`gradient_color`),
+    subtle card elevation (`soft_shadow`), editorial left accent bars
+    (`left_bar_color`), ghosted states (`ghost`, `ghost_indices`), hatched
+    token indices (`hatched_indices`), and `pill_banner` / `left_bar` zone
+    headers.
+  - Genuine `Times New Roman` HTML `math_label()`, 100% transparent offset
+    edge labels (`labelBackgroundColor=none`), direct-mounted uncircled icon
+    badges, and spatial layout helpers (`NodeRef`, `fit_zone`, `align_row`,
+    `align_col`, `auto_spread_ports`).
+- **80 Multi-Tone Academic SVG Micro-Icons & Brand Identity**:
+  - Handcrafted **80-icon** (`version: 2.1.0`) `24x24` duotone academic flat
+    SVG library across six categories (`status`, `math`, `modality`, `agent`,
+    `hardware`, `robotics`) in `skills/drawio-diagram-builder/assets/icons/`
     (`manifest.json`, `< 1.5 KB` each, `stroke-width="1.75"`, native multi-tone
-    default + selective `data-tint="fill"|"stroke"|"both"` recoloring, zero
-    white-circle cages) in `skills/drawio-diagram-builder/assets/icons/`.
+    defaults + selective `data-tint="fill"|"stroke"|"both"` recoloring, zero
+    `<text>`, zero white-circle cages).
   - Custom geometric vector brand emblem in `assets/brand/logo.svg`.
 - **Zero-Dep Dual-Tier Offline Renderer (`scripts/render_drawio.py`)**:
   - Tier 1: Auto-discovers local `draw.io` Desktop CLI (Windows Registry,
@@ -70,43 +80,43 @@ cloud iframe rendering).
     `viewer-static.min.js` exporting pure-canvas PNGs, 1-page cropped LaTeX
     vector PDFs, standalone SVGs, and 15%-overlapping `--tiles auto` zoom crops
     for wide figures (`>1800px`).
-- **Zero-False-Positive Sanitizer & Byte-Faithful Patcher**:
+- **Zero-False-Positive Sanitizer, Byte-Faithful Patcher & Local Preview**:
   - `scripts/sanitize_drawio.py`: auto-heals markdown fences, bare `<`/orphan
     `&` inside XML attributes, and self-referential `id="1" parent="1"` cells;
-    checks strict structural invariants only (`0` false positives).
+    checks deterministic structural invariants only (`0` false positives).
   - `scripts/patch_drawio.py`: compact `--inspect` cell manifest plus 6
-    ID-targeted JSON patch operations preserving all untouched XML cells
-    byte-for-byte.
-- **Zero-Blocking Fail-Open Sync & Local Preview**:
-  - `scripts/sync_skill.py`: warm-cache ETag update checker (`6h` TTL, `2h`
-    offline backoff), automatic dirty-git dev-repo guard, atomic `os.replace()`
-    installation, and `DRAWIO_SKILL_NO_AUTO_UPDATE=1` opt-out.
-  - `scripts/preview_drawio.py`: opens `.drawio` natively in Desktop or via a
-    local origin-checked browser preview (`--web`).
-- **Cross-Domain Editable Showcase & Cross-OS CI**:
-  - Six natively editable `.drawio` showcase sources (`examples/ccf_adapter_architecture.drawio`,
-    `examples/rl_training_pipeline.drawio`,
-    `examples/knowledge_mining_mechanism.drawio`,
-    `examples/b2_embodied_vla_hybrid.drawio`,
-    `examples/b3_mlsys_distributed.drawio`, and
-    `examples/skill_architecture.drawio`) paired with high-resolution preview
-    PNGs in `assets/showcase/`, including `assets/showcase/comparison_before_after.png`.
-  - Comprehensive zero-dependency stdlib `unittest` suite (`tests/test_suite.py`)
-    and cross-OS GitHub Actions workflow (`.github/workflows/ci.yml`).
+    ID-targeted JSON patch operations preserving untouched XML cells
+    byte-for-byte with atomic rollback on error.
+  - `scripts/sync_skill.py` & `scripts/preview_drawio.py`: warm-cache ETag
+    update checker (`6h` TTL, `2h` offline backoff, dirty-git dev-repo guard,
+    `DRAWIO_SKILL_NO_AUTO_UPDATE=1` opt-out) and native Desktop / origin-checked
+    browser preview.
+- **7 Canonical Editable Examples, 8 Showcase Assets & Actions v7 Cross-OS CI**:
+  - **7 canonical editable `.drawio` files** in `examples/`:
+    `ccf_adapter_architecture.drawio`, `rl_training_pipeline.drawio`,
+    `knowledge_mining_mechanism.drawio`, `agentic_credit_assignment.drawio`,
+    `isometric_vision_restoration.drawio`, `disaggregated_llm_serving.drawio`,
+    and `skill_architecture.drawio`.
+  - **8 showcase PNGs** in `assets/showcase/` covering all six contrasting
+    research figures, the end-to-end `architecture.png` workflow diagram, and
+    `comparison_before_after.png`.
+  - Zero-dependency stdlib `unittest` suite (`tests/test_suite.py`) and
+    cross-OS GitHub Actions workflow (`.github/workflows/ci.yml`) running
+    `actions/checkout@v7` and `actions/setup-python@v7` on `ubuntu-latest` and
+    `windows-latest` across Python `3.10` and `3.12`.
 
-### Removed / Fixed (Resolving Issue #2 & Eliminating Generic AI Templates)
+### Removed / Fixed (Resolving Issue #2 & Eliminating Rigid AI Templates)
 
-- **Eliminated washed-out template defaults**: replaced faint Slate strokes,
-  Inter-only text, timid `6–10px` pastel boxes, oversized empty frames, opaque
-  `#FFFFFF` edge-label cutouts, white-circle icon cages, and bloated dashed
-  bottom legends with the Eight Visual Iron Laws.
-- **Removed brittle heuristic geometry linters** that produced hundreds of
-  false positives on valid multi-panel diagrams and trapped agents in hour-long
-  fix-rewrite loops.
-- **Removed mandatory multi-round defect quotas** (replaced by a fresh-eyes
-  7-axis Visual Critic + Side-by-Side Exact Replica Diff with zero defect
-  quotas, surgical ID patching, and a hard `<= 2` round cap).
+- **Eliminated rigid AI template defaults**: replaced monotonous washed-out
+  boxes, forced heavy dark borders, opaque white edge-label cutouts,
+  white-circle icon cages, and bloated arrow legends with open composable
+  visual design axes and universal publication readability invariants.
+- **Removed brittle heuristic geometry linters** that produced false positives
+  on valid multi-panel diagrams and trapped agents in prolonged rewrite loops.
+- **Removed mandatory multi-round defect quotas** in favor of a fresh-eyes,
+  de-dogmatized Visual Critic with ID-targeted surgical patching and a strict
+  `<= 2` autonomous revision round cap.
 - **Removed `embed.diagrams.net` cloud iframe screenshot dependency** (prone
   to HTTP 403 and timeouts), replacing it with 100% local offline rendering.
-- **Removed legacy duplicate directories and obsolete examples**, keeping the
-  progressive-disclosure skill instructions lean and fast to load.
+- **Removed obsolete showcase clones and duplicate asset trees**, keeping the
+  repository lean, cohesive, and fast to install.

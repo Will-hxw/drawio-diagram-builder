@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Comprehensive zero-dependency test suite for drawio-diagram-builder v2.0.
+"""Comprehensive zero-dependency test suite for drawio-diagram-builder v2.1.
 
 Uses Python 3.8+ standard library unittest only; runs all temporary artifacts in
 isolated temp directories with zero workspace side effects.
@@ -7,6 +7,8 @@ isolated temp directories with zero workspace side effects.
 
 from __future__ import annotations
 
+import base64
+import copy
 import http.server
 import io
 import json
@@ -62,6 +64,25 @@ def _make_minimal_png(width: int, height: int, rgb: tuple[int, int, int] = (37, 
         + _chunk(b"IDAT", zlib.compress(raw, level=1))
         + _chunk(b"IEND", b"")
     )
+
+
+def _count_embedded_svg_text(xml_str: str) -> int:
+    """Count embedded data:image/svg+xml cells containing font-dependent <text> elements."""
+    root = ET.fromstring(xml_str)
+    bad = 0
+    for cell in root.findall(".//mxCell"):
+        st = cell.attrib.get("style", "")
+        m = re.search(r"image=data:image/svg\+xml(;base64)?,([^;]+)", st)
+        if not m:
+            continue
+        is_b64, payload = bool(m.group(1)), m.group(2)
+        if is_b64:
+            svg = base64.b64decode(payload).decode("utf-8", errors="ignore")
+        else:
+            svg = urllib.parse.unquote(payload)
+        if "<text" in svg.lower():
+            bad += 1
+    return bad
 
 
 def _extract_frontmatter_version(skill_md: str) -> Optional[str]:
@@ -142,6 +163,8 @@ class TestPackagingAndBudget(unittest.TestCase):
         self.assertIn("3.10", content, "CI workflow should test Python 3.10")
         self.assertIn("3.12", content, "CI workflow should test Python 3.12")
         self.assertIn("fail-fast: false", content, "CI workflow strategy should set fail-fast: false")
+        self.assertIn("actions/checkout@v7", content, "CI workflow should use actions/checkout@v7")
+        self.assertIn("actions/setup-python@v7", content, "CI workflow should use actions/setup-python@v7")
 
     def test_no_legacy_duplicate_directories(self) -> None:
         forbidden = [
@@ -156,18 +179,18 @@ class TestPackagingAndBudget(unittest.TestCase):
 
 
 # ---------------------------------------------------------------------------
-# Test 2: 50 Duotone Academic SVG Micro-Icons & Brand Logo Integrity
+# Test 2: 80 Duotone Academic SVG Micro-Icons & Brand Logo Integrity
 # ---------------------------------------------------------------------------
 
 class TestIconsAndBrandLogo(unittest.TestCase):
-    def test_50_academic_icons_manifest_svg_quality_and_doc_parity(self) -> None:
+    def test_80_academic_icons_manifest_svg_quality_and_doc_parity(self) -> None:
         manifest_path = ICONS_DIR / "manifest.json"
         self.assertTrue(manifest_path.is_file(), "Missing icons manifest.json")
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         icons = manifest.get("icons", [])
-        self.assertEqual(manifest.get("version"), "2.0.0")
-        self.assertEqual(manifest.get("count"), 50)
-        self.assertEqual(len(icons), 50)
+        self.assertEqual(manifest.get("version"), "2.1.0")
+        self.assertEqual(manifest.get("count"), 80)
+        self.assertEqual(len(icons), 80)
 
         intake_doc = (REFS_DIR / "intake-and-assets.md").read_text(encoding="utf-8")
         seen_ids = set()
@@ -201,9 +224,24 @@ class TestIconsAndBrandLogo(unittest.TestCase):
             self.assertTrue(root.tag.endswith("svg"), f"Root tag is not <svg> in {fname}")
             self.assertEqual(root.attrib.get("viewBox"), "0 0 24 24", f"Wrong viewBox in {fname}")
 
-        # Verify all 5 v2 added icons are present
-        for new_id in ("llm-spark", "doc-search", "book-bulb", "op-star", "dataset-stack"):
-            self.assertIn(new_id, seen_ids, f"Missing v2 icon: {new_id}")
+        # Verify v2 and key v2.1 added icons are present
+        for new_id in (
+            "llm-spark",
+            "doc-search",
+            "book-bulb",
+            "op-star",
+            "dataset-stack",
+            "op-sub",
+            "op-hadamard",
+            "op-sigmoid",
+            "bowtie-adapter",
+            "reward-trophy",
+            "salient-star",
+            "graduation-cap",
+            "kv-paged",
+            "rdma-link",
+        ):
+            self.assertIn(new_id, seen_ids, f"Missing expected icon: {new_id}")
 
         actual_files = {p.name for p in ICONS_DIR.glob("*.svg")}
         self.assertEqual(actual_files, expected_files, "Disk SVG files do not match manifest.json")
@@ -291,8 +329,8 @@ Hope this helps!"""
 
 
 # ---------------------------------------------------------------------------
-# Test 4: drawio_kit.py — 5 Canonical Profiles + 6 Aliases + All 19 Primitives
-#         + Transparent Edge Labels + Times New Roman Math + Direct Badges
+# Test 4: drawio_kit.py — 8 Starter Seeds + 6 Aliases + Composable Overrides
+#         + OKABE_ITO_PALETTE + Surface Options + All 27 Primitives
 # ---------------------------------------------------------------------------
 
 class TestDrawioKit(unittest.TestCase):
@@ -548,9 +586,271 @@ class TestDrawioKit(unittest.TestCase):
                 self.assertGreater(ref.w, 0)
                 self.assertGreater(ref.h, 0)
 
-    def test_all_11_profiles_all_primitives_and_media_aspect_lock(self) -> None:
-        all_profiles = list(drawio_kit.CANONICAL_PROFILES) + list(drawio_kit.LEGACY_PROFILE_ALIASES.keys())
-        self.assertEqual(len(all_profiles), 11)
+    def test_v21_starter_seeds_theme_overrides_okabe_ito_and_surface_kwargs(self) -> None:
+        expected_v2_seeds = (
+            "scholarly_minimalist",
+            "isometric_morandi",
+            "editorial_narrative",
+        )
+        self.assertEqual(tuple(drawio_kit.V2_STARTER_SEEDS), expected_v2_seeds)
+        self.assertEqual(
+            tuple(drawio_kit.STARTER_SEEDS),
+            tuple(drawio_kit.CANONICAL_PROFILES) + expected_v2_seeds,
+        )
+        for seed in expected_v2_seeds:
+            self.assertIn(seed, drawio_kit.PROFILES)
+            cfg = drawio_kit.PROFILES[seed]
+            self.assertEqual(cfg["math_font"], "Times New Roman")
+            self.assertEqual(cfg["edge_label_bg"], "none")
+            self.assertIn("backing_colors", cfg)
+
+        # Verify distinct design defaults across the 3 new starter seeds
+        self.assertFalse(drawio_kit.PROFILES["scholarly_minimalist"]["default_bold"])
+        self.assertAlmostEqual(drawio_kit.PROFILES["scholarly_minimalist"]["stroke_width"], 1.1)
+        self.assertEqual(drawio_kit.PROFILES["isometric_morandi"]["roles"]["primary"]["fill"], "#D3E7E3")
+        self.assertAlmostEqual(drawio_kit.PROFILES["isometric_morandi"]["stroke_width"], 1.1)
+        self.assertTrue(drawio_kit.PROFILES["editorial_narrative"]["soft_shadow"])
+        self.assertEqual(drawio_kit.PROFILES["editorial_narrative"]["roles"]["primary_banner"]["fill"], "#346959")
+        self.assertEqual(drawio_kit.PROFILES["editorial_narrative"]["roles"]["secondary_banner"]["fill"], "#6B4C88")
+
+        # Verify Bang Wong / Okabe-Ito color-blind-safe palette
+        expected_oi = {
+            "orange": "#E69F00",
+            "sky_blue": "#56B4E9",
+            "bluish_green": "#009E73",
+            "yellow": "#F0E442",
+            "blue": "#0072B2",
+            "vermilion": "#D55E00",
+            "reddish_purple": "#CC79A7",
+            "black": "#000000",
+        }
+        self.assertEqual(dict(drawio_kit.OKABE_ITO_PALETTE), expected_oi)
+        for hx in drawio_kit.OKABE_ITO_PALETTE.values():
+            self.assertRegex(hx, r"^#[0-9A-Fa-f]{6}$")
+
+        # Verify theme_overrides applies cleanly WITHOUT mutating global PROFILES
+        snapshot = copy.deepcopy(drawio_kit.PROFILES["editorial_narrative"])
+        d = drawio_kit.Diagram(
+            width=1200,
+            height=640,
+            profile="editorial_narrative",
+            theme_overrides={
+                "font_family": "Georgia",
+                "stroke_width": 1.35,
+                "stroke_color": "#334155",
+                "arc_size": 10,
+                "roles": {"primary": {"fill": "#EEF6F3"}},
+            },
+        )
+        self.assertEqual(drawio_kit.PROFILES["editorial_narrative"], snapshot)
+        self.assertEqual(d.profile["font_family"], "Georgia")
+        self.assertAlmostEqual(d.profile["stroke_width"], 1.35)
+        self.assertAlmostEqual(d.profile["default_stroke_width"], 1.35)
+        self.assertEqual(d.profile["edge_color"], "#334155")
+        self.assertEqual(d.profile["arc_size"], 10)
+        self.assertEqual(d.profile["roles"]["primary"]["fill"], "#EEF6F3")
+        self.assertEqual(d.profile["roles"]["primary"]["stroke"], "#334155")
+
+        # Exercise all v2.1 surface kwargs on zone_panel, box, and token_strip
+        zp_pill = d.zone_panel(
+            "zp_pill",
+            "Stage 1: Credit Rectification",
+            24,
+            32,
+            520,
+            260,
+            variant="green",
+            header_style="pill_banner",
+            header_color="#346959",
+            soft_shadow=True,
+        )
+        zp_bar = d.zone_panel(
+            "zp_bar",
+            "Stage 2: Semi-Markov Allocation",
+            580,
+            32,
+            520,
+            260,
+            variant="purple",
+            header_style="left_bar",
+            header_color="#6B4C88",
+        )
+        b_surf = d.box(
+            "b_surf",
+            "Policy Head",
+            56,
+            96,
+            180,
+            60,
+            role="primary",
+            gradient_color="white",
+            gradient_direction="south",
+            soft_shadow=True,
+            left_bar_color="#346959",
+        )
+        b_ghost = d.box(
+            "b_ghost",
+            "Evicted Slot",
+            280,
+            96,
+            150,
+            56,
+            role="neutral",
+            ghost=True,
+        )
+        ts_hg = d.token_strip(
+            "ts_hg",
+            612,
+            104,
+            ["#6BB5A8", "#7FA6D6", "#A78BC9", "#CBD5E1"],
+            hatched_indices=[0, 1],
+            ghost_indices=[3],
+            label="KV Pages",
+        )
+
+        xml_str = d.to_xml()
+        self.assertEqual(sanitize_drawio.validate_structure(xml_str), [])
+        self.assertEqual(_count_embedded_svg_text(xml_str), 0)
+
+        root = ET.fromstring(xml_str)
+        by_id = {c.attrib["id"]: c for c in root.findall(".//mxCell") if "id" in c.attrib}
+
+        # Verify zone_panel pill_banner, left_bar, and soft_shadow
+        self.assertIn("zp_pill__sh", by_id)
+        self.assertIn("opacity=8;", by_id["zp_pill__sh"].attrib["style"])
+        self.assertIn("zp_pill__title", by_id)
+        self.assertIn("arcSize=50;", by_id["zp_pill__title"].attrib["style"])
+        self.assertIn("fillColor=#346959;", by_id["zp_pill__title"].attrib["style"])
+        self.assertIn("fontColor=#FFFFFF;", by_id["zp_pill__title"].attrib["style"])
+        self.assertIn("zp_bar__lbar", by_id)
+        self.assertIn("fillColor=#6B4C88;", by_id["zp_bar__lbar"].attrib["style"])
+
+        # Verify box gradient, arc_size override, soft_shadow, left_bar_color, and ghost
+        surf_st = by_id["b_surf"].attrib["style"]
+        self.assertIn("fontFamily=Georgia;", surf_st)
+        self.assertIn("arcSize=10;", surf_st)
+        self.assertIn("gradientColor=#FFFFFF;", surf_st)
+        self.assertIn("gradientDirection=south;", surf_st)
+        self.assertIn("b_surf__sh", by_id)
+        self.assertIn("b_surf__lbar", by_id)
+        self.assertIn("fillColor=#346959;", by_id["b_surf__lbar"].attrib["style"])
+
+        ghost_st = by_id["b_ghost"].attrib["style"]
+        self.assertIn("dashed=1;", ghost_st)
+        self.assertIn("opacity=50;", ghost_st)
+
+        # Verify token_strip hatched_indices and ghost_indices
+        self.assertIn("ts_hg__th0", by_id)
+        self.assertIn("ts_hg__th1", by_id)
+        self.assertNotIn("clipPath", urllib.parse.unquote(by_id["ts_hg__th0"].attrib["style"]))
+        self.assertIn("dashed=1;", by_id["ts_hg__t3"].attrib["style"])
+        self.assertIn("opacity=48;", by_id["ts_hg__t3"].attrib["style"])
+
+        for ref in (zp_pill, zp_bar, b_surf, b_ghost, ts_hg):
+            self.assertGreater(ref.w, 0)
+            self.assertGreater(ref.h, 0)
+
+    def test_all_9_v21_new_primitives_pass_sanitizer(self) -> None:
+        d = drawio_kit.Diagram(width=1680, height=1040, profile="isometric_morandi")
+
+        # 1. divider_line
+        dl_v = d.divider_line("dl_v", 540, 24, 540, 980, dashed=True)
+        dl_h = d.divider_line("dl_h", 560, 500, 1620, 500, dashed=False, color="#64748B")
+
+        # 2. tensor_cuboid (cuboid single, multi-slice stack, cylinder, tapered prisms)
+        tc_1 = d.tensor_cuboid("tc_1", 48, 48, 84, 96, depth=14, count=1, role="primary", label="F", dim_labels=["H", "W", "C"])
+        tc_stk = d.tensor_cuboid("tc_stk", 172, 48, 128, 96, depth=12, count=3, role="steel", label="Feat", vertical_label=True)
+        tc_cyl = d.tensor_cuboid("tc_cyl", 336, 56, 124, 64, depth=14, shape="cylinder", role="olive", label="C-DRM")
+        tc_enc = d.tensor_cuboid("tc_enc", 48, 184, 152, 92, depth=14, count=4, shape="prism", role="purple", label="Enc")
+        tc_dec = d.tensor_cuboid("tc_dec", 224, 184, 152, 92, depth=-14, count=4, shape="prism", role="terracotta", label="Dec")
+
+        # 3. bowtie_adapter (horizontal + vertical)
+        bt_h = d.bowtie_adapter("bt_h", 48, 316, 150, 68, orientation="horizontal", left_label="A", right_label="B", bottleneck_label="r", role="primary")
+        bt_v = d.bowtie_adapter("bt_v", 224, 316, 76, 112, orientation="vertical", left_label="Down", right_label="Up", bottleneck_label="r", role="secondary")
+
+        # 4. chevron_step
+        ch1 = d.chevron_step("ch1", "Task t-1", 328, 316, 148, 40, role="steel")
+        ch2 = d.chevron_step("ch2", "Task t", 328, 368, 148, 40, role="primary", bold=True)
+
+        # 5. node_chain (circles with capsule, star, hatched, ghost, top_box, end_icon + squares)
+        nc_c = d.node_chain(
+            "nc_c",
+            584,
+            48,
+            [
+                {"color": "#6BB5A8", "top_box": {"color": "#346959", "label": "z+"}},
+                {"color": "#7FA6D6", "star": True},
+                {"color": "#A78BC9", "hatched": True, "label": "m"},
+                {"color": "#CBD5E1", "ghost": True},
+            ],
+            style="circles",
+            capsule_bg="#EEF4F7",
+            row_label="tau_1",
+            end_icon="reward-trophy",
+        )
+        nc_s = d.node_chain(
+            "nc_s",
+            584,
+            136,
+            [{"color": "#D3E7E3", "label": "1"}, {"color": "#E6C3A5", "label": "2"}, {"color": "#D6B8B8", "hatched": True}],
+            style="squares",
+            show_arrows=True,
+        )
+
+        # 6. mini_sparkplot (all 5 kinds)
+        sp_bar = d.mini_sparkplot("sp_bar", 584, 212, 180, 108, kind="bar", values=[0.3, 0.9, 0.5, 0.7], title="Profile", x_label="turn", y_label="p")
+        sp_sig = d.mini_sparkplot("sp_sig", 784, 212, 180, 108, kind="sigmoid", title="Gate")
+        sp_gau = d.mini_sparkplot("sp_gau", 984, 212, 180, 108, kind="gaussian", title="Prior")
+        sp_dec = d.mini_sparkplot(
+            "sp_dec",
+            1184,
+            212,
+            240,
+            116,
+            kind="decision_spans",
+            spans=[("S1", 0.25, "#6BB5A8"), ("S2", 0.30, "#7FA6D6"), ("S3", 0.25, "#A78BC9"), ("S4", 0.20, "#D8B384")],
+            title="Decision Spans",
+        )
+        sp_wav = d.mini_sparkplot("sp_wav", 1440, 212, 180, 108, kind="waveform", values=[[0.1, 0.8, -0.3, 0.6], [-0.4, 0.2, 0.9, -0.1]], title="Signal")
+
+        # 7. residual_skip (all 4 sides + curved + op="none")
+        b_src = d.box("b_src", "Norm", 620, 560, 120, 48, role="primary")
+        b_dst = d.box("b_dst", "FFN", 620, 680, 120, 48, role="secondary")
+        b_rgt = d.box("b_rgt", "Out", 840, 680, 120, 48, role="steel")
+        rs_l = d.residual_skip("rs_l", b_src, b_dst, op="add", side="left", offset=30)
+        rs_r = d.residual_skip("rs_r", b_src, b_dst, op="mul", side="right", offset=30)
+        rs_t = d.residual_skip("rs_t", b_src, b_rgt, op="none", side="top", offset=26)
+        rs_b = d.residual_skip("rs_b", b_dst, b_rgt, op="add", side="bottom", offset=26, curved=True)
+
+        # 8. block_arrow (all 4 directions)
+        ba_r = d.block_arrow("ba_r", 1040, 560, 96, 36, direction="right", label="Flow")
+        ba_l = d.block_arrow("ba_l", 1160, 560, 96, 36, direction="left", label="Back")
+        ba_d = d.block_arrow("ba_d", 1280, 540, 40, 88, direction="down")
+        ba_u = d.block_arrow("ba_u", 1344, 540, 40, 88, direction="up")
+
+        # 9. curly_brace (all 4 sides + rotated)
+        cb_l = d.curly_brace("cb_l", 1040, 660, 84, 140, side="left", label="Layers", rotated=True)
+        cb_r = d.curly_brace("cb_r", 1160, 660, 110, 140, side="right", label="Objective")
+        cb_t = d.curly_brace("cb_t", 1300, 660, 160, 48, side="top", label="Prefill")
+        cb_b = d.curly_brace("cb_b", 1300, 740, 160, 48, side="bottom", label="Decode")
+
+        xml_str = d.to_xml()
+        self.assertEqual(sanitize_drawio.validate_structure(xml_str), [])
+        self.assertEqual(_count_embedded_svg_text(xml_str), 0)
+
+        for ref in (
+            dl_v, dl_h, tc_1, tc_stk, tc_cyl, tc_enc, tc_dec,
+            bt_h, bt_v, ch1, ch2, nc_c, nc_s,
+            sp_bar, sp_sig, sp_gau, sp_dec, sp_wav,
+            rs_l, rs_r, rs_t, rs_b, ba_r, ba_l, ba_d, ba_u,
+            cb_l, cb_r, cb_t, cb_b,
+        ):
+            self.assertGreater(ref.w, 0)
+            self.assertGreater(ref.h, 0)
+
+    def test_all_14_profiles_all_primitives_and_media_aspect_lock(self) -> None:
+        all_profiles = list(drawio_kit.STARTER_SEEDS) + list(drawio_kit.LEGACY_PROFILE_ALIASES.keys())
+        self.assertEqual(len(all_profiles), 14)
 
         rendered_math = drawio_kit.math_label(r"\mathcal{L}_{fine} = \mathbf{Q}\mathbf{K}^\top / \sqrt{d} \in \mathbb{R}^{B \times N}")
 
@@ -920,29 +1220,48 @@ class TestSyncSkill(unittest.TestCase):
 # ---------------------------------------------------------------------------
 
 class TestVisualExemplars(unittest.TestCase):
-    def test_exemplars_manifest_files_and_size_budget(self) -> None:
+    def test_exemplars_manifest_contact_sheet_files_and_size_budget(self) -> None:
         manifest_path = EXEMPLARS_DIR / "manifest.json"
         self.assertTrue(manifest_path.is_file(), f"Missing exemplars manifest: {manifest_path}")
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+        max_bytes = 614_400  # 600 KiB per exemplar / contact sheet PNG
+        expected_files = set()
+
+        # Verify 2x3 Visual Inspiration Contact Sheet
+        contact_sheet = manifest.get("contact_sheet", "")
+        self.assertEqual(contact_sheet, "inspiration_sheet.png", "manifest.json must declare contact_sheet='inspiration_sheet.png'")
+        cs_path = EXEMPLARS_DIR / contact_sheet
+        self.assertTrue(cs_path.is_file(), f"Missing contact sheet PNG: {cs_path}")
+        cs_size = cs_path.stat().st_size
+        self.assertGreater(cs_size, 0, "Empty contact sheet PNG")
+        self.assertLess(cs_size, max_bytes, f"Contact sheet exceeds 614,400 B limit ({cs_size} B)")
+        cs_hdr = cs_path.read_bytes()[:24]
+        self.assertEqual(cs_hdr[:8], b"\x89PNG\r\n\x1a\n", "Invalid PNG signature in contact sheet")
+        self.assertEqual(cs_hdr[12:16], b"IHDR", "Missing IHDR chunk in contact sheet")
+        cs_w, cs_h = struct.unpack(">II", cs_hdr[16:24])
+        self.assertGreaterEqual(cs_w, 1200, f"Contact sheet too narrow: {cs_w}px")
+        self.assertGreaterEqual(cs_h, 600, f"Contact sheet too short: {cs_h}px")
+        expected_files.add(contact_sheet)
+
         exemplars = manifest.get("exemplars", [])
         self.assertIsInstance(exemplars, list)
-        self.assertGreaterEqual(len(exemplars), 3, "Expected at least 3 built-in visual exemplars")
+        self.assertEqual(len(exemplars), 6, f"Expected exactly 6 built-in visual exemplars, found {len(exemplars)}")
 
-        max_bytes = 600 * 1024  # 600 KB per exemplar PNG
         seen_ids = set()
-        expected_files = set()
         for entry in exemplars:
             ex_id = entry.get("id", "")
             self.assertTrue(ex_id, "Exemplar entry missing non-empty id")
             self.assertNotIn(ex_id, seen_ids, f"Duplicate exemplar id: {ex_id}")
             seen_ids.add(ex_id)
 
-            profile = entry.get("profile", "")
+            seed = entry.get("starter_seed", "")
             self.assertIn(
-                profile,
-                drawio_kit.CANONICAL_PROFILES,
-                f"Exemplar '{ex_id}' references unknown canonical profile: {profile}",
+                seed,
+                drawio_kit.STARTER_SEEDS,
+                f"Exemplar '{ex_id}' references unknown starter_seed: {seed}",
             )
+            self.assertTrue(entry.get("composable_axes"), f"Exemplar '{ex_id}' missing composable_axes metadata")
             self.assertTrue(entry.get("best_for"), f"Exemplar '{ex_id}' missing best_for metadata")
             self.assertTrue(entry.get("visual_hallmarks"), f"Exemplar '{ex_id}' missing visual_hallmarks")
 
@@ -954,7 +1273,7 @@ class TestVisualExemplars(unittest.TestCase):
 
             size = png_path.stat().st_size
             self.assertGreater(size, 0, f"Empty exemplar PNG: {fname}")
-            self.assertLess(size, max_bytes, f"Exemplar PNG exceeds 600 KB limit: {fname} ({size} B)")
+            self.assertLess(size, max_bytes, f"Exemplar PNG exceeds 614,400 B limit: {fname} ({size} B)")
 
             header = png_path.read_bytes()[:24]
             self.assertEqual(header[:8], b"\x89PNG\r\n\x1a\n", f"Invalid PNG signature in {fname}")
@@ -962,41 +1281,95 @@ class TestVisualExemplars(unittest.TestCase):
             width, height = struct.unpack(">II", header[16:24])
             self.assertGreaterEqual(width, 800, f"Exemplar PNG too narrow: {fname} ({width}px)")
             self.assertGreaterEqual(height, 300, f"Exemplar PNG too short: {fname} ({height}px)")
-            if "width" in entry:
-                self.assertEqual(width, entry["width"], f"Manifest width mismatch for {fname}")
-            if "height" in entry:
-                self.assertEqual(height, entry["height"], f"Manifest height mismatch for {fname}")
+            self.assertEqual(width, entry.get("width"), f"Manifest width mismatch for {fname}")
+            self.assertEqual(height, entry.get("height"), f"Manifest height mismatch for {fname}")
 
-        for required_id in ("vivid_multipanel", "editorial_pipeline", "serif_matrix_mechanism"):
-            self.assertIn(required_id, seen_ids, f"Missing required built-in exemplar: {required_id}")
+        expected_ids = {
+            "vivid_multipanel",
+            "editorial_pipeline",
+            "serif_matrix_mechanism",
+            "editorial_credit_plots",
+            "isometric_morandi_3d",
+            "clean_systems_swimlane",
+        }
+        self.assertEqual(seen_ids, expected_ids, f"Unexpected exemplar ID set: {seen_ids}")
 
         actual_files = {p.name for p in EXEMPLARS_DIR.glob("*.png")}
         self.assertEqual(actual_files, expected_files, "Disk exemplar PNGs do not match manifest.json")
+        for obsolete in ("embodied_hybrid.png", "crisp_systems.png"):
+            self.assertFalse((EXEMPLARS_DIR / obsolete).exists(), f"Obsolete exemplar still present: {obsolete}")
 
 
 class TestExamplesIntegrity(unittest.TestCase):
-    def test_all_example_drawio_files_pass_structural_validation(self) -> None:
+    CANONICAL_DRAWIO_STEMS = (
+        "ccf_adapter_architecture",
+        "rl_training_pipeline",
+        "knowledge_mining_mechanism",
+        "agentic_credit_assignment",
+        "isometric_vision_restoration",
+        "disaggregated_llm_serving",
+        "skill_architecture",
+    )
+
+    REQUIRED_SHOWCASE_PNGS = (
+        "ccf_adapter_architecture.png",
+        "rl_training_pipeline.png",
+        "knowledge_mining_mechanism.png",
+        "agentic_credit_assignment.png",
+        "isometric_vision_restoration.png",
+        "disaggregated_llm_serving.png",
+        "architecture.png",
+        "comparison_before_after.png",
+    )
+
+    def test_all_7_canonical_drawio_files_pass_structural_validation_and_zero_svg_text(self) -> None:
         examples_dir = ROOT / "examples"
-        if not examples_dir.is_dir():
-            return
-        for drawio_file in sorted(examples_dir.glob("*.drawio")):
+        self.assertTrue(examples_dir.is_dir(), f"Missing examples directory: {examples_dir}")
+
+        for stem in self.CANONICAL_DRAWIO_STEMS:
+            drawio_file = examples_dir / f"{stem}.drawio"
+            self.assertTrue(drawio_file.is_file(), f"Missing canonical example: {drawio_file.name}")
             raw = drawio_file.read_text(encoding="utf-8")
             errors = sanitize_drawio.validate_structure(raw)
             self.assertEqual(errors, [], f"Structural errors in {drawio_file.name}: {errors}")
+            svg_with_text = _count_embedded_svg_text(raw)
+            self.assertEqual(
+                svg_with_text,
+                0,
+                f"Found {svg_with_text} embedded SVG(s) with <text> in {drawio_file.name}",
+            )
 
-    def test_renamed_canonical_examples_and_showcase_assets_exist(self) -> None:
+        actual_stems = {p.stem for p in examples_dir.glob("*.drawio")}
+        self.assertEqual(
+            actual_stems,
+            set(self.CANONICAL_DRAWIO_STEMS),
+            f"examples/*.drawio does not match exact 7 canonical files: {sorted(actual_stems)}",
+        )
+
+    def test_all_8_showcase_pngs_exist_and_obsolete_clones_removed(self) -> None:
         examples_dir = ROOT / "examples"
         showcase_dir = ROOT / "assets" / "showcase"
-        canonical_stems = (
-            "ccf_adapter_architecture",
-            "rl_training_pipeline",
-            "knowledge_mining_mechanism",
-        )
-        for stem in canonical_stems:
-            self.assertTrue((examples_dir / f"{stem}.drawio").is_file(), f"Missing renamed example: {stem}.drawio")
-            self.assertTrue((showcase_dir / f"{stem}.png").is_file(), f"Missing renamed showcase PNG: {stem}.png")
+        self.assertTrue(showcase_dir.is_dir(), f"Missing showcase directory: {showcase_dir}")
+
+        for png_name in self.REQUIRED_SHOWCASE_PNGS:
+            png_path = showcase_dir / png_name
+            self.assertTrue(png_path.is_file(), f"Missing showcase PNG: {png_name}")
+            self.assertEqual(
+                png_path.read_bytes()[:8],
+                b"\x89PNG\r\n\x1a\n",
+                f"Invalid PNG signature in showcase asset: {png_name}",
+            )
+
         legacy_drawios = list(examples_dir.glob("gold_*.drawio"))
         self.assertEqual(legacy_drawios, [], f"Legacy gold_*.drawio files still present: {legacy_drawios}")
+
+        for obsolete_path in (
+            examples_dir / "b2_embodied_vla_hybrid.drawio",
+            examples_dir / "b3_mlsys_distributed.drawio",
+            showcase_dir / "b2_embodied_vla_hybrid.png",
+            showcase_dir / "b3_mlsys_distributed.png",
+        ):
+            self.assertFalse(obsolete_path.exists(), f"Obsolete clone file still present: {obsolete_path}")
 
 
 if __name__ == "__main__":

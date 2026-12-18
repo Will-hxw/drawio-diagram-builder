@@ -1,172 +1,153 @@
-# Visual Exemplar Calibration, Human-in-the-Loop Intake & 3-Tier Asset Guide
+# Interactive Visual Director, Open Exemplars & 80-Icon Asset Guide
 
 ---
 
-## 1. Mandatory Built-In Visual Exemplar Study (`assets/exemplars/`)
+## 1. Open Visual Exemplars & Inspiration Sheet (`assets/exemplars/`)
 
-Text rules alone cannot prevent aesthetic drift when a user provides no
-reference figure. **Golden Rule**: whenever the user does NOT supply a
-reference image, **before writing any layout code you MUST read
-`assets/exemplars/manifest.json` and call `read_file` on the closest matching
-high-resolution CCF-A exemplar PNG in `assets/exemplars/`**.
+The built-in gallery (`assets/exemplars/manifest.json`) showcases **six wildly
+contrasting visual languages** plus a 2x3 contact sheet
+(`assets/exemplars/inspiration_sheet.png`). Treat them strictly as **open
+composable starting points** — never a closed menu of fixed templates.
 
-Study every component's authentic craft pixel by pixel (not as a dry mechanical
-checklist) before laying out your first box:
-- **Single-tier compact box typography**: Notice how every module uses crisp,
-  uniform-weight 1-2 line labels tightly hugged by its box (`65-85%` width,
-  `55-75%` height) — **zero SaaS-style "big bold title + tiny muted subtitle"
-  AI cards** and zero oversized boxes with tiny floating text.
-- **No top figure banners & no arrow legends**: Real CCF-A figures sit above a
-  LaTeX `Figure N:` caption, so they never put a giant banner title across the
-  top of the canvas and never draw legends explaining arrow types (`-> Sync`,
-  `--> Async`, etc.).
-- **Luminous color harmony**: Borderless ultra-pale backing slabs paired with
-  crisp `#000000` / deep-ink strokes and balanced, high-contrast focal fills —
-  never muddy grays, washed-out Slate, or garish neon.
-- **High-craft matrices & purposeful corners**: Observe exact `0px sharp`
-  corners on matrices, dense inner blocks, and formula strips versus generous
-  `16-18px` rounded corners or `50%` pills on major modules/operators, plus
-  sharp black-bordered matrices, histograms, and hatched strips.
-- **Clean connectors & restrained icon keys**: Zero arrows grazing titles or
-  labels, verified causal arrowhead directions, direct-mounted duotone icons
-  (no white-circle cages), and borderless `inline_key` only for genuinely
-  non-obvious symbolic glyphs.
+- **For the Agent (Calibration Gate)**: When the user provides no reference
+  figure, inspect `assets/exemplars/manifest.json` and call `read_file` on the
+  closest exemplar PNG before writing coordinates so proportions, whitespace,
+  typography, and primitive craft are grounded in real pixels.
+- **For the User (Open Visual Browsing)**: During consultation, share both local
+  paths and public GitHub preview URLs so researchers can visually compare
+  aesthetic directions even inside text-only CLIs, freely mix axes across
+  examples, or send their own favorite paper figure.
 
-### Built-In Exemplars (`assets/exemplars/manifest.json`)
+### Built-In Exemplars & Public Preview Map
 
-All five canonical Surface Profiles are backed by a compact high-resolution
-built-in PNG exemplar in `assets/exemplars/`:
-
-| Exemplar File | Matched Profile | Best For | Component Craft to Study Pixel by Pixel |
+| Local Exemplar Path | Public GitHub Preview URL | Starter Seed | Contrasting Aesthetic & Craft to Study |
 | :--- | :--- | :--- | :--- |
-| `assets/exemplars/vivid_multipanel.png` | `vivid_academic` | Multi-panel neural/multimodal architectures, cross-modal adapters, encoder-decoder & zoom-in hierarchies | Pure `#000000` strokes (`1.6-2.0px`), luminous semantic fills, borderless pale backing slabs, purposeful pill + rounded corners, tight single-tier bold `Arial` labels, un-caged badges, zoom callout cone, minimal icon-only borderless key (zero arrow legend, zero top banner) |
-| `assets/exemplars/editorial_pipeline.png` | `editorial_warm` | Multi-stage LLM post-training (SFT, RL, DPO, GRPO), synthetic data curation, agent workflows | Warm ivory/terracotta vs. cool sky-blue stages, title-on-border dashed enclosures with underlined stage headers, authentic legible Prompt/JSON/ranked evidence cards, clean left-to-right flow with zero top banner or arrow legend |
-| `assets/exemplars/serif_matrix_mechanism.png` | `classic_serif_sharp` | High-density algorithms, continual learning, prompt/knowledge mining, matrix & math derivations | Strict `0px sharp` corners, pure `#000000` strokes, zero dead voids, unified `Times New Roman` headers & stacked fractions, razor-sharp grayscale matrices + gradient colorbar + luminous emerald/amber strips + embedded histogram + 45-deg hatched strips |
-| `assets/exemplars/embodied_hybrid.png` | `clean_modern` | Dual-frequency embodied VLA, robotics manipulation, world models & real-photo hybrid architectures | Aspect-locked real camera/point-cloud observations paired with luminous vector modules, sharp `0px` `Prefix-Causal Mask` + `Times New Roman` loss block + crisp metrics grid, clean cross-frequency and closed-loop feedback corridors, borderless frozen/tunable key only |
-| `assets/exemplars/crisp_systems.png` | `crisp_systems` | Distributed LLM serving, disaggregated P/D clusters, RDMA networking & tiered memory hierarchies | Luminous academic harmony on ultra-pale zones (zero muddy hospital gray), rounded software/control blocks vs. sharp `0px` hardware tiers & compute-RDMA overlap Gantt chart, unobstructed transparent offset edge labels, clean PCIe/CXL bus backbone with zero pill piercing |
+| `assets/exemplars/inspiration_sheet.png` | *(2x3 contact sheet combining all 6 below)* | All 6 seeds | Fast side-by-side visual overview of contrasting whitespace, color temperature, framing, and primitives |
+| `assets/exemplars/vivid_multipanel.png` | `https://github.com/Will-hxw/drawio-diagram-builder/blob/main/assets/showcase/ccf_adapter_architecture.png` | `vivid_academic` | Multi-panel `(a)-(d)` anatomy, borderless pale slabs, vivid focal fills, crisp `#000` strokes, `zoom_callout_cone`, stacked media, minimal icon key |
+| `assets/exemplars/editorial_pipeline.png` | `https://github.com/Will-hxw/drawio-diagram-builder/blob/main/assets/showcase/rl_training_pipeline.png` | `editorial_warm` | Warm ivory/terracotta vs. cool sky-blue multi-stage RL/SFT storyboard, underlined border-break headers, real prompt/JSON `evidence_card`s |
+| `assets/exemplars/serif_matrix_mechanism.png` | `https://github.com/Will-hxw/drawio-diagram-builder/blob/main/assets/showcase/knowledge_mining_mechanism.png` | `classic_serif_sharp` | Strict `0px` sharp geometry, full `Times New Roman`, grayscale similarity matrices + colorbar, horizontal histogram, 45-deg `hatched_strip`, timeline |
+| `assets/exemplars/editorial_credit_plots.png` | `https://github.com/Will-hxw/drawio-diagram-builder/blob/main/assets/showcase/agentic_credit_assignment.png` | `editorial_narrative` | Dual-hue teal-and-violet editorial cards, top-level `left_bar` serif headers, hollow `block_arrow`s, trajectory `node_chain`s, heatmap, JSD `mini_sparkplot`, tree |
+| `assets/exemplars/isometric_morandi_3d.png` | `https://github.com/Will-hxw/drawio-diagram-builder/blob/main/assets/showcase/isometric_vision_restoration.png` | `isometric_morandi` | Low-saturation Morandi palette, delicate tinted strokes, full serif hierarchy, 3D isometric `tensor_cuboid` prisms/cylinders, `bowtie_adapter`, real photos, community graph & coding tree |
+| `assets/exemplars/clean_systems_swimlane.png` | `https://github.com/Will-hxw/drawio-diagram-builder/blob/main/assets/showcase/disaggregated_llm_serving.png` | `crisp_systems` | `70%+` crisp white canvas, colored dash-dot horizontal swimlanes, 2.5D stacked GPU nodes, Paged KV grids, compute-RDMA overlap Gantt, optimization brackets |
 
 ---
 
-## 2. Realistic Human-in-the-Loop Academic Workflow
-
-Publication figures are rarely static one-shots. Structure collaboration around
-three clean, predictable stages so researchers stay in full control:
-
-1. **Stage 1 — High-Craft Initial Draft**:
-   Accept the user's prompt plus optional source paper/LaTeX, codebase, style
-   or exact-replica reference figure, custom SVG icons, or real experiment
-   photos. When no reference image is given, study the closest built-in
-   exemplar in `assets/exemplars/` via `read_file`. Lock topology, Surface
-   Profile (`vivid_academic`, `classic_serif_sharp`, `editorial_warm`,
-   `clean_modern`, `crisp_systems`), and target AR; author with `drawio_kit.py`,
-   render offline, pass `<= 2` self-critique rounds, and deliver the editable
-   `.drawio` + `.png` + cropped vector `.pdf`.
-2. **Stage 2 — Targeted Collaborative Patching**:
-   Collect the user's concrete edits (renamed notation, shifted emphasis, added
-   ablation branch, adjusted arrow routing, swapped photo). Inspect IDs with
-   `patch_drawio.py --inspect` and apply byte-faithful surgical patches so
-   untouched elements remain intact, then re-export synchronized `.png`/`.pdf`.
-3. **Stage 3 — draw.io Desktop Final Touch-Up**:
-   Because every output is 100% standard self-contained `.drawio` XML with
-   meaningful cell IDs, native HTML text, embedded Base64 media/SVGs, and zero
-   external links, the researcher can open the file directly in draw.io Desktop
-   (or `python scripts/preview_drawio.py <file>.drawio`) for effortless final
-   camera-ready adjustments.
-
----
-
-## 3. Adaptive Consultant Intake & Honest Routing
+## 2. Interactive Visual Director Consultation
 
 ### Honest Routing Gate
 - **Quantitative plots** (bar, line, scatter, ROC, ablation curves, CSV
-  heatmaps) -> Advise **Matplotlib / Seaborn / Plotly**.
-- **Formal commutative diagrams / math proofs** -> Advise **Typst (CeTZ /
-  Fletcher)** or **TikZ**.
+  heatmaps) -> Recommend **Matplotlib / Seaborn / Plotly**.
+- **Formal commutative diagrams / proofs** -> Recommend **Typst (CeTZ/Fletcher)**
+  or **TikZ**.
 - **Method, architecture, pipeline, mechanism, systems, embodied hybrid, or
   paradigm-comparison figures** -> Proceed with `drawio-diagram-builder`.
 
-### Mode A — Direct Execution (Complete Inputs)
-When paper/code details and style intent (or exact-replica reference) are
-already clear: skip lengthy interviews, state topology + Surface Profile (or
-Exact Replica DNA) + target AR in 1-2 lines, inspect the matched built-in
-exemplar if no reference figure was provided, and start authoring immediately.
+### Mode A — Direct Execution (Inputs & Style Already Clear)
+When paper/code details and style intent (or a reference image for style
+transfer / Exact Replica) are already provided: skip bureaucracy, state your
+tailored design direction in 1 line (topology, visual axes, target AR, key
+primitives), inspect the matched exemplar or reference, and build immediately.
 
-### Mode B — Single-Turn Senior Visual Consultant (Underspecified Request)
-**Lead with concrete defaults first**, then clarify only missing high-leverage
-inputs in **one crisp turn**:
-1. **Concrete Proposal**: Best topology, matched Surface Profile (calibrated
-   to a built-in `assets/exemplars/` PNG when no user reference exists), target
-   AR, and 2-3 signature primitives (`backing_slab`, `trapezoid_codec`,
-   `hatched_strip`, `stacked_media`, `mini_histogram`, `inline_key`).
-2. **Clarify Only Missing Inputs**:
-   - *Source Material*: Paper section/LaTeX, codebase path, or module/equation list?
-   - *Style vs. Exact Replica*: Use proposed Surface Profile, style-transfer a
-     reference, or execute **100% Exact Replica Mode**?
-   - *3-Tier Visual Assets*: Confirm whether built-in 50 icons cover everything,
-     whether any custom domain symbol needs Tier-2 vector synthesis, and whether
-     real experimental photos / 3D renders / UI captures / lab logos exist
-     locally (or should be left as clean Desktop-ready placeholders).
-   - *Pace*: **Quick** (`0-1` QA round), **Publication** (default: `<= 2` Critic
-     rounds + `.drawio`/`.png`/`.pdf`), or **Exact Replica** (strict side-by-side
-     zone diff).
+### Mode B — Interactive Aesthetic Consultation (1-2 Crisp Turns)
+When designing an original figure from a paper, idea, or codebase without a
+fixed reference, act as a sharp **Scientific Visual Director**:
+
+1. **Lead with a Tailored Proposal**: Ground a specific visual direction in the
+   paper's core scientific claim and information density (never ask a blank
+   "what style do you want?").
+2. **Expose Visual Inspiration Openly**: Share the local paths
+   (`assets/exemplars/inspiration_sheet.png` and the 2-3 most relevant
+   exemplars) alongside their public GitHub preview URLs above so the researcher
+   can inspect contrasting aesthetics, mix axes freely (e.g., "Morandi palette
+   from #5 + open minimal framing + serif math"), or drop in their own favorite
+   paper figure.
+3. **Align Crisply on High-Leverage Craft Choices** (provide concrete defaults
+   so the user can reply "looks great, go" or tweak 1-2 knobs):
+   - **Topology & Narrative Flow**: Macro backbone (`L->R`, `B->T`, dual-branch,
+     macro + zoom panels) and target column aspect ratio.
+   - **Palette & Whitespace Mood**: Breathing space (`52-80%` ground), color
+     temperature (Morandi, monochrome + focal accent, dual-hue, soft gradient,
+     vivid focal, or Okabe-Ito color-blind-safe).
+   - **Typography & Panel-Label Convention**: Serif / serif+sans / clean sans /
+     warm narrative; venue panel markers (`Nature a,b` / `Science A,B` /
+     `(a),(b)`).
+   - **Border, Corner & Arrow Style**: Delicate tinted borders vs. hairline ink
+     vs. borderless gradients; `0px` sharp vs. uniform `6-10px` geometric vs.
+     mixed hierarchy; orthogonal vs. curved vs. hollow block arrows.
+   - **Component Visual Encodings**: Identify which concepts become 3D prisms,
+     matrices, trajectory chains, micro-plots, bowties, Paged KV grids, or real
+     experimental media (and ask for local photos/renders if available).
+   - **Optional Paper-Wide Style Lock**: If this is part of a multi-figure paper
+     (`Fig. 1-N`), offer to lock a reusable 5-key style contract across figures.
 
 ---
 
-## 4. Tier 1 — Built-In Duotone Academic Icon Library (50 Icons)
+## 3. Human-in-the-Loop Academic Workflow
 
-All **50** icons in `assets/icons/<id>.svg` (`assets/icons/manifest.json`) use
-a high-contrast duotone academic flat style on a unified `24x24` `viewBox`
-(`stroke-width="1.75"`, round caps/joins, `2px` safe margin, `< 1.5 KB` / max
-`1135 B`, zero `<text>`, zero external URLs).
-- **Direct Mounting**: Badges mount directly on module corners/edges with zero
-  white-circle cages.
-- **Native Multi-Tone + `data-tint`**: Passing `color=None` (default) preserves
-  rich native multi-tone colors; passing `color="#RRGGBB"` selectively recolors
-  semantic `data-tint="fill"|"stroke"` elements.
+1. **Initial Draft**: Align visually -> synthesize parametric `.drawio` ->
+   render offline -> pass `<= 2` surgical self-critique rounds -> deliver
+   `.drawio` + `.png` + cropped vector `.pdf`.
+2. **Targeted Patching**: Apply researcher edits (renamed symbols, added branch,
+   re-routed edge, swapped photo) via `patch_drawio.py --inspect` and `--ops` so
+   untouched cells stay byte-identical.
+3. **Desktop / IDE Polish**: Every file is 100% standard self-contained XML
+   (Base64 icons/media, native HTML text, zero external links) ready for direct
+   touch-up in draw.io Desktop, VS Code, or `scripts/preview_drawio.py`.
 
-Use only exact IDs verified 50/50 against `assets/icons/manifest.json`:
+---
+
+## 4. Tier 1 — Built-In Duotone Academic Icon Library (80 Icons)
+
+All **80** icons in `assets/icons/<id>.svg` (`assets/icons/manifest.json`,
+`version: "2.1.0"`) use a unified `24x24` `viewBox` (`stroke-width="1.75"`,
+round caps/joins, `2px` safe margin, `< 1.5 KB`, zero `<text>`, zero URLs).
+Mount directly on corners/edges (zero white-circle cages). `color=None` keeps
+native multi-tone colors; `color="#RRGGBB"` selectively tints `data-tint` paths.
+
+All 80 exact IDs verified 80/80 against `assets/icons/manifest.json`:
 
 | Category | Count | Exact Icon IDs |
 | :--- | :---: | :--- |
-| **1. Status & Ops** | 8 | `frozen-snowflake`, `trainable-flame`, `locked-padlock`, `stop-gradient`, `magnifier-zoom`, `cycle-refresh`, `check-pass`, `cross-reject` |
-| **2. Math & Tensor** | 7 | `op-add`, `op-mul`, `op-star`, `op-concat`, `pos-sinusoid`, `gaussian-bell`, `distribution-hist` |
-| **3. Modality & Data** | 10 | `mod-text`, `mod-image`, `mod-audio`, `mod-video`, `mod-code`, `mod-prompt`, `mod-database`, `mod-pdf-corpus`, `doc-search`, `dataset-stack` |
-| **4. Agent & Safety** | 10 | `agent-brain`, `agent-robot-head`, `human-user`, `tool-wrench`, `web-globe`, `terminal-cli`, `security-shield`, `judge-scale`, `llm-spark`, `book-bulb` |
-| **5. Hardware & Sys** | 8 | `hw-gpu-card`, `hw-cpu-chip`, `hw-memory-ram`, `hw-ssd-disk`, `net-server-rack`, `net-router-switch`, `sys-sandbox-box`, `sys-clock-gauge` |
+| **1. Status & Control** | 16 | `frozen-snowflake`, `trainable-flame`, `locked-padlock`, `stop-gradient`, `magnifier-zoom`, `cycle-refresh`, `check-pass`, `cross-reject`, `bowtie-adapter`, `switch-gate`, `reward-trophy`, `reward-medal`, `warning-alert`, `salient-star`, `goal-target`, `flag-marker` |
+| **2. Math & Tensor** | 16 | `op-add`, `op-mul`, `op-star`, `op-concat`, `pos-sinusoid`, `gaussian-bell`, `distribution-hist`, `op-sub`, `op-hadamard`, `op-sigmoid`, `op-rope-rotate`, `op-compress`, `op-slide-window`, `op-merge-arc`, `mlp-network`, `cluster-nodes` |
+| **3. Modality & Data** | 16 | `mod-text`, `mod-image`, `mod-audio`, `mod-video`, `mod-code`, `mod-prompt`, `mod-database`, `mod-pdf-corpus`, `doc-search`, `dataset-stack`, `skill-scroll`, `chat-bubble`, `folder-archive`, `data-cube-3d`, `data-bucket`, `tag-label` |
+| **4. Agents & Tools** | 15 | `agent-brain`, `agent-robot-head`, `human-user`, `tool-wrench`, `web-globe`, `terminal-cli`, `security-shield`, `judge-scale`, `llm-spark`, `book-bulb`, `filter-funnel`, `moe-router-tree`, `idea-lightbulb`, `agent-headset`, `graduation-cap` |
+| **5. Hardware & Sys** | 10 | `hw-gpu-card`, `hw-cpu-chip`, `hw-memory-ram`, `hw-ssd-disk`, `net-server-rack`, `net-router-switch`, `sys-sandbox-box`, `sys-clock-gauge`, `kv-paged`, `rdma-link` |
 | **6. Robotics & Sci** | 7 | `rob-arm`, `rob-gripper`, `rob-humanoid`, `rob-camera-frustum`, `rob-3d-axes`, `sci-molecule`, `sci-helix` |
+
+**Optional External Tier-2/3 Open-Source Icon Sources** (fetch on demand rather
+than bloating the built-in pack):
+- **AI/LLM Brand Logos**: `LobeHub Icons` (`lobehub/lobe-icons`, MIT SVG) for model/framework emblems.
+- **Life Sciences & Wet Lab**: `Bioicons` (`bioicons.com`, CC0/CC-BY/MIT, native draw.io library) & `SciDraw` (`scidraw.io`, CC-BY scientific illustrations).
+- **Minimal Engineering & Duotone UI**: `Tabler Icons` (MIT, 24x24) & `Phosphor Icons` (MIT, native duotone).
 
 ---
 
 ## 5. Tier 2 — Custom 24x24 Duotone Inline SVG Spec
 
-When a needed domain glyph is absent from the 50 built-in icons (e.g., LiDAR
-beam, FPGA tile, radar antenna, crystal lattice), synthesize a crisp inline SVG
-and embed via `d.svg_inline(...)`:
+When a niche symbol is outside the 80 built-in icons, synthesize a clean inline
+SVG and embed via `d.svg_inline(...)`:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
      stroke-linecap="round" stroke-linejoin="round">
-  <!-- Keep all geometry inside [2..22]; use duotone fills + crisp #1E293B/#000000 1.75px strokes -->
   <rect x="4" y="4" width="16" height="16" rx="3" fill="#DBEAFE" stroke="#1E293B" stroke-width="1.75" data-tint="fill"/>
   <path d="M8 12h8M12 8v8" stroke="#2563EB" stroke-width="1.75" data-tint="stroke"/>
 </svg>
 ```
 
-Keep `< 1.5 KB` (prefer `< 1.2 KB`), zero external URLs, zero `<text>` font
-dependencies, zero raster `<image>`, and mount directly without white cages.
+Keep `< 1.5 KB` (target `< 1.2 KB`), geometry inside `[2..22]`, zero external
+URLs, zero `<text>` tags, zero raster `<image>`, and mount without white cages.
 
 ---
 
-## 6. Tier 3 — Real Media, `media_frame_slot`, and `stacked_media` Protocol
+## 6. Tier 3 — Real Media, `media_frame_slot` & `stacked_media`
 
-- **Single Experimental Image / Render / Logo**: Ask for local `PNG`/`JPEG`/`SVG`
-  paths and embed via `d.media_frame_slot(id, x, y, max_w, max_h, image_path=..., caption=...)`
-  for automatic aspect-ratio locking and self-contained Base64 storage (zero
-  broken links when moved to draw.io Desktop).
-- **Video Clips & Multi-Image Datasets**: Use `d.stacked_media(id, x, y, w, h, image_paths=[...], offset=6, caption=..., direction="dr")`
-  for authentic cascading frame stacks.
-- **Assets Not Yet Available**: Emit clean dashed placeholders
-  (`image_path=None` with clear `placeholder_title`, or `image_paths=[None, None, None]`
-  with `placeholder_titles`) and explicitly tell the user which slots are ready
-  for drag-and-drop replacement in draw.io Desktop. **Never fabricate realistic
-  robots, real-world scenes, molecules, or UI screenshots from stacked basic rectangles.**
+- **Single Experimental Image / Render / Logo**: Embed local `PNG`/`JPEG`/`SVG`
+  via `d.media_frame_slot(id, x, y, max_w, max_h, image_path=..., caption=...)`
+  for automatic aspect-ratio locking and self-contained Base64 storage.
+- **Video Clips & Multi-Frame Stacks**: Use `d.stacked_media(id, x, y, w, h, image_paths=[...], offset=6, caption=..., direction="dr")`.
+- **Assets Not Yet Ready**: Pass `image_path=None` (`placeholder_title=...`) or
+  `image_paths=[None, ...]` (`placeholder_titles=[...]`) to emit clean dashed
+  Desktop drop slots. **Never fake real scenes, robots, molecules, or UI
+  screenshots out of basic rectangles.**

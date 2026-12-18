@@ -1,7 +1,7 @@
 {
   "name": "drawio-diagram-builder-academic-icons",
-  "version": "2.0.0",
-  "count": 50,
+  "version": "2.1.0",
+  "count": 80,
   "spec": {
     "viewBox": "0 0 24 24",
     "style": "duotone-academic-flat",
@@ -12,11 +12,11 @@
     "safeMarginPx": 2
   },
   "categories": {
-    "status": "Parameter Status & Control Badges (8)",
-    "math": "Mathematical & Tensor Operators (7)",
-    "modality": "Multimodal Inputs & Data Assets (10)",
-    "agent": "Agents, Tools & Safety (10)",
-    "hardware": "Hardware, Systems & Networking (8)",
+    "status": "Parameter Status & Control Badges (16)",
+    "math": "Mathematical & Tensor Operators (16)",
+    "modality": "Multimodal Inputs & Data Assets (16)",
+    "agent": "Agents, Tools & Safety (15)",
+    "hardware": "Hardware, Systems & Networking (10)",
     "robotics": "Embodied Robotics & Science (7)"
   },
   "icons": [
@@ -369,6 +369,216 @@
       "file": "sci-helix.svg",
       "description": "DNA or protein double helix for AI4Science and structural biology.",
       "default_color": "#7C3AED"
+    },
+    {
+      "id": "op-sub",
+      "category": "math",
+      "file": "op-sub.svg",
+      "description": "Element-wise subtraction or residual difference operator.",
+      "default_color": "#000000"
+    },
+    {
+      "id": "op-hadamard",
+      "category": "math",
+      "file": "op-hadamard.svg",
+      "description": "Circled dot Hadamard product or gating modulation operator.",
+      "default_color": "#000000"
+    },
+    {
+      "id": "op-sigmoid",
+      "category": "math",
+      "file": "op-sigmoid.svg",
+      "description": "Circled smooth S-curve activation operator (Sigmoid, SiLU, or GELU).",
+      "default_color": "#2563EB"
+    },
+    {
+      "id": "op-rope-rotate",
+      "category": "math",
+      "file": "op-rope-rotate.svg",
+      "description": "Rotary positional embedding (RoPE) 270-degree circular rotation symbol.",
+      "default_color": "#4F46E5"
+    },
+    {
+      "id": "op-compress",
+      "category": "math",
+      "file": "op-compress.svg",
+      "description": "Four inward-converging arrows representing token or KV compression.",
+      "default_color": "#059669"
+    },
+    {
+      "id": "op-slide-window",
+      "category": "math",
+      "file": "op-slide-window.svg",
+      "description": "Circled horizontal sliding window operator for local context attention.",
+      "default_color": "#0D9488"
+    },
+    {
+      "id": "op-merge-arc",
+      "category": "math",
+      "file": "op-merge-arc.svg",
+      "description": "Converging dual-branch merge arcs for weight merging or branch consolidation.",
+      "default_color": "#4F46E5"
+    },
+    {
+      "id": "filter-funnel",
+      "category": "agent",
+      "file": "filter-funnel.svg",
+      "description": "Academic filter funnel for top-k selection, thresholding, or data curation.",
+      "default_color": "#0284C7"
+    },
+    {
+      "id": "moe-router-tree",
+      "category": "agent",
+      "file": "moe-router-tree.svg",
+      "description": "Mixture-of-Experts (MoE) top-k sparse router fanning into expert blocks.",
+      "default_color": "#16A34A"
+    },
+    {
+      "id": "mlp-network",
+      "category": "math",
+      "file": "mlp-network.svg",
+      "description": "Compact 3-layer fully connected neural network emblem for MLP or MoE experts.",
+      "default_color": "#F97316"
+    },
+    {
+      "id": "cluster-nodes",
+      "category": "math",
+      "file": "cluster-nodes.svg",
+      "description": "Five-node clustered constellation graph for community structure or feature clustering.",
+      "default_color": "#6366F1"
+    },
+    {
+      "id": "bowtie-adapter",
+      "category": "status",
+      "file": "bowtie-adapter.svg",
+      "description": "Symmetric dual-trapezoid hourglass badge for LoRA or bottleneck adapters.",
+      "default_color": "#F97316"
+    },
+    {
+      "id": "switch-gate",
+      "category": "status",
+      "file": "switch-gate.svg",
+      "description": "Mechanical toggle circuit switch for conditional gating or dynamic routing.",
+      "default_color": "#16A34A"
+    },
+    {
+      "id": "reward-trophy",
+      "category": "status",
+      "file": "reward-trophy.svg",
+      "description": "Two-handled golden trophy cup for RL outcome reward or benchmark win.",
+      "default_color": "#F59E0B"
+    },
+    {
+      "id": "reward-medal",
+      "category": "status",
+      "file": "reward-medal.svg",
+      "description": "Ribboned gold medal badge for high-scoring reference trajectories or top candidates.",
+      "default_color": "#F59E0B"
+    },
+    {
+      "id": "warning-alert",
+      "category": "status",
+      "file": "warning-alert.svg",
+      "description": "Rounded warning triangle with exclamation mark for failure trajectories or alerts.",
+      "default_color": "#DC2626"
+    },
+    {
+      "id": "salient-star",
+      "category": "status",
+      "file": "salient-star.svg",
+      "description": "Five-pointed golden star marking salient error steps, ground truth, or key events.",
+      "default_color": "#F59E0B"
+    },
+    {
+      "id": "goal-target",
+      "category": "status",
+      "file": "goal-target.svg",
+      "description": "Concentric crosshair bullseye for loss anchors, target tasks, or optimization goals.",
+      "default_color": "#DC2626"
+    },
+    {
+      "id": "flag-marker",
+      "category": "status",
+      "file": "flag-marker.svg",
+      "description": "Vertical mast pennant flag for conditioning events, milestones, or trigger signals.",
+      "default_color": "#DC2626"
+    },
+    {
+      "id": "idea-lightbulb",
+      "category": "agent",
+      "file": "idea-lightbulb.svg",
+      "description": "Standalone glowing lightbulb for mechanism insights, heuristics, or phase notes.",
+      "default_color": "#F59E0B"
+    },
+    {
+      "id": "agent-headset",
+      "category": "agent",
+      "file": "agent-headset.svg",
+      "description": "Robot analyzer or external annotator agent wearing a headset microphone.",
+      "default_color": "#6366F1"
+    },
+    {
+      "id": "graduation-cap",
+      "category": "agent",
+      "file": "graduation-cap.svg",
+      "description": "Academic mortarboard cap for teacher models, privileged views, or expert mentors.",
+      "default_color": "#1D4ED8"
+    },
+    {
+      "id": "skill-scroll",
+      "category": "modality",
+      "file": "skill-scroll.svg",
+      "description": "Folded-corner skill document card with structured lines for skills or context items.",
+      "default_color": "#0284C7"
+    },
+    {
+      "id": "chat-bubble",
+      "category": "modality",
+      "file": "chat-bubble.svg",
+      "description": "Rounded dialogue bubble for environment feedback, agent utterances, or VLM captions.",
+      "default_color": "#16A34A"
+    },
+    {
+      "id": "folder-archive",
+      "category": "modality",
+      "file": "folder-archive.svg",
+      "description": "Two-layer open folder for skill libraries, replay archives, or memory repositories.",
+      "default_color": "#F59E0B"
+    },
+    {
+      "id": "data-cube-3d",
+      "category": "modality",
+      "file": "data-cube-3d.svg",
+      "description": "Isometric 3D gridded data cube for hyperspectral volumes, voxels, or 3D tensors.",
+      "default_color": "#0284C7"
+    },
+    {
+      "id": "data-bucket",
+      "category": "modality",
+      "file": "data-bucket.svg",
+      "description": "Open trapezoidal data pool bucket or optimal-transport dustbin container.",
+      "default_color": "#0284C7"
+    },
+    {
+      "id": "tag-label",
+      "category": "modality",
+      "file": "tag-label.svg",
+      "description": "Tilted metadata tag with eyelet for attribute filtering, routing, or class labels.",
+      "default_color": "#D97706"
+    },
+    {
+      "id": "kv-paged",
+      "category": "hardware",
+      "file": "kv-paged.svg",
+      "description": "PagedAttention and KV-cache memory block grid with active and free pages.",
+      "default_color": "#F59E0B"
+    },
+    {
+      "id": "rdma-link",
+      "category": "hardware",
+      "file": "rdma-link.svg",
+      "description": "High-speed RDMA or NVLink interconnect channel between distributed compute nodes.",
+      "default_color": "#0284C7"
     }
   ]
 }

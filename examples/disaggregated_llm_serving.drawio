@@ -1,0 +1,1311 @@
+<mxfile host="app.diagrams.net" agent="drawio-diagram-builder/2.0">
+  <diagram id="diagram-1" name="Disaggregated LLM Serving">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="8" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1640" pageHeight="824" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="conductor_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#CBD5E1;strokeWidth=1.1;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="16" y="20" width="224" height="784" as="geometry"/>
+        </mxCell>
+        <mxCell id="conductor_title" value="Global Conductor" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14.5;fontStyle=1;fontColor=#0F172A;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="24" y="28" width="208" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="arch_divider" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#CBD5E1;strokeWidth=1.3;endArrow=none;endFill=0;startArrow=none;startFill=0;dashed=1;dashPattern=6 4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="256" y="20" as="sourcePoint"/>
+            <mxPoint x="256" y="804" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lane_prefill" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2B6CB0;strokeWidth=1.8;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=12;dashed=1;dashPattern=10 4 2 4;" vertex="1" parent="1">
+          <mxGeometry x="320" y="20" width="1064" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane_prefill_lbl" value="Prefill Cluster · Compute-Bound" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=12.5;fontStyle=1;fontColor=#2B6CB0;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="288" y="28" width="26" height="224" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane_kvfabric" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2F855A;strokeWidth=1.8;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=12;dashed=1;dashPattern=10 4 2 4;" vertex="1" parent="1">
+          <mxGeometry x="320" y="298" width="1064" height="236" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane_kvfabric_lbl" value="Zero-Copy KVCache &amp; RDMA" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=12.5;fontStyle=1;fontColor=#2F855A;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="288" y="306" width="26" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane_decode" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C05621;strokeWidth=1.8;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=12;dashed=1;dashPattern=10 4 2 4;" vertex="1" parent="1">
+          <mxGeometry x="320" y="572" width="1064" height="232" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane_decode_lbl" value="Decode Cluster · Bandwidth-Bound" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=12.5;fontStyle=1;fontColor=#C05621;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="288" y="580" width="26" height="216" as="geometry"/>
+        </mxCell>
+        <mxCell id="cond_radix" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.1;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="62" width="188" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="cond_radix_hdr" value="Prefix Radix Index" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=12.5;fontStyle=1;fontColor=#0F172A;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="48" y="68" width="172" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="rt_root" value="root" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#94A3B8;strokeWidth=1.0;fontSize=10.0;fontColor=#334155;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="116" y="96" width="36" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="rt_sys" value="sys" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.1;fontSize=10.0;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=4;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="66" y="130" width="44" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="rt_raw" value="new" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.0;fontSize=10.0;fontColor=#475569;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="158" y="130" width="44" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="rt_p0" value="p0" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=1.0;fontSize=10.0;fontColor=#065F46;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="52" y="164" width="34" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="rt_p1" value="p1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=1.0;fontSize=10.0;fontColor=#065F46;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="94" y="164" width="34" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="rt_q2" value="miss" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.0;fontSize=9.5;fontColor=#475569;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;dashed=1;dashPattern=3 2;" vertex="1" parent="1">
+          <mxGeometry x="162" y="164" width="36" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="rt_e1" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#2B6CB0;strokeWidth=1.2;endArrow=none;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="126" y="116" as="sourcePoint"/>
+            <mxPoint x="88" y="130" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rt_e2" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#94A3B8;strokeWidth=1.0;endArrow=none;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="142" y="116" as="sourcePoint"/>
+            <mxPoint x="180" y="130" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rt_e3" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#2F855A;strokeWidth=1.2;endArrow=none;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="80" y="150" as="sourcePoint"/>
+            <mxPoint x="69" y="164" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rt_e4" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#2F855A;strokeWidth=1.2;endArrow=none;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="96" y="150" as="sourcePoint"/>
+            <mxPoint x="111" y="164" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rt_e5" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#94A3B8;strokeWidth=1.0;endArrow=none;endFill=0;startArrow=none;startFill=0;dashed=1;dashPattern=3 2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="180" y="150" as="sourcePoint"/>
+            <mxPoint x="180" y="164" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rt_ht_lbl" value="Hash" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10.0;fontStyle=1;fontColor=#475569;fontFamily=Consolas, monospace;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="48" y="196" width="38" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="rt_ht_0" value="h0:P0" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#2F855A;strokeWidth=1.0;fontSize=9.5;fontColor=#065F46;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="86" y="197" width="44" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="rt_ht_1" value="h1:P1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#2F855A;strokeWidth=1.0;fontSize=9.5;fontColor=#065F46;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="130" y="197" width="44" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="rt_ht_2" value="h2:–" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.0;fontSize=9.5;fontColor=#475569;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="174" y="197" width="44" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="cond_place" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.1;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="330" width="188" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="cond_place_hdr" value="KV Placement Policy" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=12.5;fontStyle=1;fontColor=#0F172A;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="48" y="336" width="172" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="pl_lbl_0" value="HBM" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10.5;fontStyle=1;fontColor=#334155;fontFamily=Consolas, monospace;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="50" y="368" width="42" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="pl_trk_0" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#CBD5E1;strokeWidth=0.9;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="94" y="371" width="118" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="pl_bar_0" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#93C5FD;strokeColor=#2B6CB0;strokeWidth=1.0;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="94" y="371" width="92" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="pl_pct_0" value="78%" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=9.5;fontStyle=1;fontColor=#334155;fontFamily=Consolas, monospace;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="189" y="369" width="34" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="pl_lbl_1" value="DRAM" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10.5;fontStyle=1;fontColor=#334155;fontFamily=Consolas, monospace;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="50" y="400" width="42" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="pl_trk_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#CBD5E1;strokeWidth=0.9;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="94" y="403" width="118" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="pl_bar_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDE68A;strokeColor=#B7791F;strokeWidth=1.0;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="94" y="403" width="73" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="pl_pct_1" value="62%" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=9.5;fontStyle=1;fontColor=#334155;fontFamily=Consolas, monospace;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="170" y="401" width="34" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="pl_lbl_2" value="NVMe" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10.5;fontStyle=1;fontColor=#334155;fontFamily=Consolas, monospace;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="50" y="432" width="42" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="pl_trk_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#CBD5E1;strokeWidth=0.9;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="94" y="435" width="118" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="pl_bar_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#6EE7B7;strokeColor=#2F855A;strokeWidth=1.0;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="94" y="435" width="42" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="pl_pct_2" value="36%" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=9.5;fontStyle=1;fontColor=#334155;fontFamily=Consolas, monospace;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="139" y="433" width="34" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="pl_pol_0" value="Pin Hot" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#2F855A;strokeWidth=1.0;fontSize=10.0;fontColor=#065F46;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="52" y="466" width="78" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="pl_pol_1" value="LRU Evict" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEF9E7;strokeColor=#B7791F;strokeWidth=1.0;fontSize=10.0;fontColor=#744210;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="136" y="466" width="78" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="cond_router" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.1;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="598" width="188" height="172" as="geometry"/>
+        </mxCell>
+        <mxCell id="cond_router_hdr" value="SLO-Aware P/D Router" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=12.5;fontStyle=1;fontColor=#0F172A;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="48" y="604" width="172" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="slo_p_lbl" value="TTFT" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10.5;fontStyle=1;fontColor=#2B6CB0;fontFamily=Consolas, monospace;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="48" y="638" width="42" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="slo_p_trk" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=0.9;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="92" y="641" width="120" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="slo_p_fill" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.0;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="92" y="641" width="76" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="slo_p_thr" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#2B6CB0;strokeWidth=1.3;endArrow=none;endFill=0;startArrow=none;startFill=0;dashed=1;dashPattern=3 2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="184" y="636" as="sourcePoint"/>
+            <mxPoint x="184" y="662" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="slo_p_tau" value="&lt;font face=&quot;Times New Roman&quot; color=&quot;#2B6CB0&quot; style=&quot;font-size:11px;&quot;&gt;τ&lt;sub&gt;&lt;i&gt;p&lt;/i&gt;&lt;/sub&gt;&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11.0;fontColor=#2B6CB0;fontFamily=Times New Roman;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="172" y="662" width="26" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="slo_d_lbl" value="TBT" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10.5;fontStyle=1;fontColor=#C05621;fontFamily=Consolas, monospace;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="48" y="686" width="42" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="slo_d_trk" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=0.9;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="92" y="689" width="120" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="slo_d_fill" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#C05621;strokeWidth=1.0;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="92" y="689" width="82" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="slo_d_thr" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#C05621;strokeWidth=1.3;endArrow=none;endFill=0;startArrow=none;startFill=0;dashed=1;dashPattern=3 2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="188" y="684" as="sourcePoint"/>
+            <mxPoint x="188" y="710" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="slo_d_tau" value="&lt;font face=&quot;Times New Roman&quot; color=&quot;#C05621&quot; style=&quot;font-size:11px;&quot;&gt;τ&lt;sub&gt;&lt;i&gt;d&lt;/i&gt;&lt;/sub&gt;&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11.0;fontColor=#C05621;fontFamily=Times New Roman;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="176" y="710" width="26" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="rtr_p_chip" value="P-Dispatch" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2B6CB0;strokeWidth=1.0;fontSize=10.0;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="52" y="736" width="78" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="rtr_d_chip" value="D-Dispatch" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C05621;strokeWidth=1.0;fontSize=10.0;fontColor=#9A3412;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="136" y="736" width="78" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="cond_bus_rtr_radix" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#2B6CB0;strokeWidth=1.35;endArrow=blockThin;endFill=1;startArrow=none;startFill=0;endSize=5.0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="649" as="sourcePoint"/>
+            <mxPoint x="40" y="147" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="26" y="649"/>
+              <mxPoint x="26" y="147"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cond_sync_radix_place" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#2F855A;strokeWidth=1.2;endArrow=blockThin;endFill=1;startArrow=none;startFill=0;endSize=4.5;dashed=1;dashPattern=4 3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="134" y="232" as="sourcePoint"/>
+            <mxPoint x="134" y="330" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cond_sync_lbl1" value="Hit Telemetry" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10.5;fontColor=#065F46;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="140" y="268" width="86" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="cond_sync_place_rtr" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#C05621;strokeWidth=1.2;endArrow=blockThin;endFill=1;startArrow=none;startFill=0;endSize=4.5;dashed=1;dashPattern=4 3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="134" y="500" as="sourcePoint"/>
+            <mxPoint x="134" y="598" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cond_sync_lbl2" value="KV Ready" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10.5;fontColor=#9A3412;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="140" y="538" width="86" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_cond_prefill" value="" style="rounded=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="232" y="139" width="52" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_cond_prefill__ba" value="" style="shape=image;imageAspect=0;aspect=none;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2052%2016%22%3E%3Cpolygon%20points%3D%221.25%2C4.35%2041.12%2C4.35%2041.12%2C1.25%2050.75%2C8.00%2041.12%2C14.75%2041.12%2C11.64%201.25%2C11.64%22%20fill%3D%22%23DBEAFE%22%20stroke%3D%22%232B6CB0%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E;" vertex="1" parent="1">
+          <mxGeometry x="232" y="139" width="52" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_cond_kv" value="" style="rounded=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="232" y="408" width="52" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_cond_kv__ba" value="" style="shape=image;imageAspect=0;aspect=none;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2052%2016%22%3E%3Cpolygon%20points%3D%221.25%2C4.35%2041.12%2C4.35%2041.12%2C1.25%2050.75%2C8.00%2041.12%2C14.75%2041.12%2C11.64%201.25%2C11.64%22%20fill%3D%22%23D1FAE5%22%20stroke%3D%22%232F855A%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E;" vertex="1" parent="1">
+          <mxGeometry x="232" y="408" width="52" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_cond_decode" value="" style="rounded=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="232" y="676" width="52" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_cond_decode__ba" value="" style="shape=image;imageAspect=0;aspect=none;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2052%2016%22%3E%3Cpolygon%20points%3D%221.25%2C4.35%2041.12%2C4.35%2041.12%2C1.25%2050.75%2C8.00%2041.12%2C14.75%2041.12%2C11.64%201.25%2C11.64%22%20fill%3D%22%23FFEDD5%22%20stroke%3D%22%23C05621%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E;" vertex="1" parent="1">
+          <mxGeometry x="232" y="676" width="52" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="prefill_inst_bg2" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#93C5FD;strokeWidth=1.0;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="354" y="38" width="490" height="198" as="geometry"/>
+        </mxCell>
+        <mxCell id="prefill_inst_bg1" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#93C5FD;strokeWidth=1.05;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="347" y="43" width="490" height="198" as="geometry"/>
+        </mxCell>
+        <mxCell id="prefill_inst_front" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2B6CB0;strokeWidth=1.45;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="340" y="48" width="490" height="198" as="geometry"/>
+        </mxCell>
+        <mxCell id="prefill_inst_mult" value="×P" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2B6CB0;strokeWidth=1.1;fontSize=10.5;fontColor=#2B6CB0;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="808" y="33" width="34" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="prefill_gpu_ico" value="" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M6.8%2016.8v2.4h7.8v-2.4M16.5%2016.8v2.4h2.2v-2.4%22%20fill%3D%22%23F59E0B%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22%2F%3E%3Crect%20data-tint%3D%22fill%22%20x%3D%224%22%20y%3D%226.2%22%20width%3D%2217.8%22%20height%3D%2210.6%22%20rx%3D%221.8%22%20fill%3D%22%23DBEAFE%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.7%22%2F%3E%3Cpath%20d%3D%22M2%205h2v14.2%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%229.2%22%20cy%3D%2211.5%22%20r%3D%222.8%22%20fill%3D%22%2360A5FA%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.45%22%2F%3E%3Ccircle%20cx%3D%2216.6%22%20cy%3D%2211.5%22%20r%3D%222.8%22%20fill%3D%22%2360A5FA%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.45%22%2F%3E%3Cpath%20d%3D%22m7.7%2010%203%203m0-3-3%203m7.4-3%203%203m0-3-3%203%22%20stroke%3D%22%23DBEAFE%22%20stroke-width%3D%220.95%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%229.2%22%20cy%3D%2211.5%22%20r%3D%221%22%20fill%3D%22%231E293B%22%2F%3E%3Ccircle%20cx%3D%2216.6%22%20cy%3D%2211.5%22%20r%3D%221%22%20fill%3D%22%231E293B%22%2F%3E%3C%2Fsvg%3E;" vertex="1" parent="1">
+          <mxGeometry x="352" y="56" width="20" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="prefill_inst_hdr" value="Prefill Instances" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=13.5;fontStyle=1;fontColor=#1E3A8A;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="378" y="54" width="150" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="prefill_hw_chip" value="H100×8 · TP=4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#93C5FD;strokeWidth=1.0;fontSize=10.5;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=4;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="658" y="56" width="128" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="chunk_sched_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#93C5FD;strokeWidth=1.1;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="352" y="88" width="128" height="146" as="geometry"/>
+        </mxCell>
+        <mxCell id="chunk_sched_hdr" value="Chunked Prefill" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11.5;fontStyle=1;fontColor=#1E3A8A;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="356" y="94" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="stair_0_2" value="C2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#93C5FD;strokeColor=#2B6CB0;strokeWidth=1.0;fontSize=9.5;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="430" y="122" width="32" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="stair_1_1" value="C1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.0;fontSize=9.5;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="398" y="144" width="32" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="stair_1_2" value="C2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#93C5FD;strokeColor=#2B6CB0;strokeWidth=1.0;fontSize=9.5;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="430" y="144" width="32" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="stair_2_0" value="Hit" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=1.0;fontSize=9.5;fontColor=#065F46;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="366" y="166" width="32" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="stair_2_1" value="C1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.0;fontSize=9.5;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="398" y="166" width="32" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="stair_2_2" value="C2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#93C5FD;strokeColor=#2B6CB0;strokeWidth=1.0;fontSize=9.5;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="430" y="166" width="32" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="chunk_sched_foot" value="Micro-Chunk Batch" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=10.5;fontColor=#334155;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="358" y="200" width="116" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_chunk_tok" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#2B6CB0;strokeWidth=1.4;endArrow=blockThin;endFill=1;startArrow=none;startFill=0;endSize=5.0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="144" as="sourcePoint"/>
+            <mxPoint x="502" y="144" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="prompt_chunks_hdr" value="Prompt Chunks" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=11.5;fontStyle=1;fontColor=#0F172A;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="506" y="88" width="130" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="pk_hit_hatch" value="" style="shape=image;imageAspect=0;aspect=none;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2012%2012%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23ECFDF5%22%2F%3E%3Cpolygon%20points%3D%220.00%2C0.00%201.27%2C0.00%200.00%2C1.27%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%223.23%2C0.00%205.77%2C0.00%200.00%2C5.77%200.00%2C3.23%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%227.73%2C0.00%2010.27%2C0.00%200.00%2C10.27%200.00%2C7.73%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2212.00%2C0.23%2012.00%2C2.77%202.77%2C12.00%200.23%2C12.00%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2212.00%2C4.73%2012.00%2C7.27%207.27%2C12.00%204.73%2C12.00%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2212.00%2C9.23%2012.00%2C11.77%2011.77%2C12.00%209.23%2C12.00%22%20fill%3D%22%2334D399%22%2F%3E%3C%2Fsvg%3E;" vertex="1" parent="1">
+          <mxGeometry x="632" y="91" width="12" height="12" as="geometry"/>
+        </mxCell>
+        <mxCell id="pk_hit_sw" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#2F855A;strokeWidth=1.0;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="632" y="91" width="12" height="12" as="geometry"/>
+        </mxCell>
+        <mxCell id="pk_hit_tx" value="Prefix Hit" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10.0;fontColor=#065F46;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="647" y="88" width="68" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="pk_new_sw" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#93C5FD;strokeColor=#2B6CB0;strokeWidth=1.0;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="716" y="91" width="12" height="12" as="geometry"/>
+        </mxCell>
+        <mxCell id="pk_new_tx" value="Fresh Comp" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10.0;fontColor=#1E3A8A;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="731" y="88" width="88" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="pf_hit_h_0" value="" style="shape=image;imageAspect=0;aspect=none;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2031%2028%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%2231%22%20height%3D%2228%22%20fill%3D%22%23ECFDF5%22%2F%3E%3Cpolygon%20points%3D%220.00%2C0.00%201.70%2C0.00%200.00%2C1.70%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%224.50%2C0.00%207.90%2C0.00%200.00%2C7.90%200.00%2C4.50%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2210.70%2C0.00%2014.10%2C0.00%200.00%2C14.10%200.00%2C10.70%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2216.90%2C0.00%2020.30%2C0.00%200.00%2C20.30%200.00%2C16.90%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2223.10%2C0.00%2026.50%2C0.00%200.00%2C26.50%200.00%2C23.10%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2229.30%2C0.00%2031.00%2C0.00%2031.00%2C1.70%204.70%2C28.00%201.30%2C28.00%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2231.00%2C4.50%2031.00%2C7.90%2010.90%2C28.00%207.50%2C28.00%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2231.00%2C10.70%2031.00%2C14.10%2017.10%2C28.00%2013.70%2C28.00%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2231.00%2C16.90%2031.00%2C20.30%2023.30%2C28.00%2019.90%2C28.00%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2231.00%2C23.10%2031.00%2C26.50%2029.50%2C28.00%2026.10%2C28.00%22%20fill%3D%22%2334D399%22%2F%3E%3C%2Fsvg%3E;" vertex="1" parent="1">
+          <mxGeometry x="506" y="110" width="31" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pf_hit_b_0" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#2F855A;strokeWidth=1.1;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="506" y="110" width="31" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pf_hit_h_1" value="" style="shape=image;imageAspect=0;aspect=none;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2031%2028%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%2231%22%20height%3D%2228%22%20fill%3D%22%23ECFDF5%22%2F%3E%3Cpolygon%20points%3D%220.00%2C0.00%201.70%2C0.00%200.00%2C1.70%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%224.50%2C0.00%207.90%2C0.00%200.00%2C7.90%200.00%2C4.50%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2210.70%2C0.00%2014.10%2C0.00%200.00%2C14.10%200.00%2C10.70%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2216.90%2C0.00%2020.30%2C0.00%200.00%2C20.30%200.00%2C16.90%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2223.10%2C0.00%2026.50%2C0.00%200.00%2C26.50%200.00%2C23.10%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2229.30%2C0.00%2031.00%2C0.00%2031.00%2C1.70%204.70%2C28.00%201.30%2C28.00%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2231.00%2C4.50%2031.00%2C7.90%2010.90%2C28.00%207.50%2C28.00%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2231.00%2C10.70%2031.00%2C14.10%2017.10%2C28.00%2013.70%2C28.00%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2231.00%2C16.90%2031.00%2C20.30%2023.30%2C28.00%2019.90%2C28.00%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2231.00%2C23.10%2031.00%2C26.50%2029.50%2C28.00%2026.10%2C28.00%22%20fill%3D%22%2334D399%22%2F%3E%3C%2Fsvg%3E;" vertex="1" parent="1">
+          <mxGeometry x="540" y="110" width="31" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pf_hit_b_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#2F855A;strokeWidth=1.1;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="540" y="110" width="31" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pf_hit_h_2" value="" style="shape=image;imageAspect=0;aspect=none;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2031%2028%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%2231%22%20height%3D%2228%22%20fill%3D%22%23ECFDF5%22%2F%3E%3Cpolygon%20points%3D%220.00%2C0.00%201.70%2C0.00%200.00%2C1.70%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%224.50%2C0.00%207.90%2C0.00%200.00%2C7.90%200.00%2C4.50%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2210.70%2C0.00%2014.10%2C0.00%200.00%2C14.10%200.00%2C10.70%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2216.90%2C0.00%2020.30%2C0.00%200.00%2C20.30%200.00%2C16.90%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2223.10%2C0.00%2026.50%2C0.00%200.00%2C26.50%200.00%2C23.10%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2229.30%2C0.00%2031.00%2C0.00%2031.00%2C1.70%204.70%2C28.00%201.30%2C28.00%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2231.00%2C4.50%2031.00%2C7.90%2010.90%2C28.00%207.50%2C28.00%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2231.00%2C10.70%2031.00%2C14.10%2017.10%2C28.00%2013.70%2C28.00%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2231.00%2C16.90%2031.00%2C20.30%2023.30%2C28.00%2019.90%2C28.00%22%20fill%3D%22%2334D399%22%2F%3E%3Cpolygon%20points%3D%2231.00%2C23.10%2031.00%2C26.50%2029.50%2C28.00%2026.10%2C28.00%22%20fill%3D%22%2334D399%22%2F%3E%3C%2Fsvg%3E;" vertex="1" parent="1">
+          <mxGeometry x="574" y="110" width="31" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pf_hit_b_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#2F855A;strokeWidth=1.1;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="574" y="110" width="31" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="prompt_token_strip" value="" style="rounded=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="608" y="110" width="201" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="prompt_token_strip__t0" value="" style="rounded=0;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.1;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="608" y="110" width="31" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="prompt_token_strip__t1" value="" style="rounded=0;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.1;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="642" y="110" width="31" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="prompt_token_strip__t2" value="" style="rounded=0;fillColor=#93C5FD;strokeColor=#2B6CB0;strokeWidth=1.1;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="676" y="110" width="31" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="prompt_token_strip__t3" value="" style="rounded=0;fillColor=#93C5FD;strokeColor=#2B6CB0;strokeWidth=1.1;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="710" y="110" width="31" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="prompt_token_strip__t4" value="" style="rounded=0;fillColor=#60A5FA;strokeColor=#2B6CB0;strokeWidth=1.1;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="744" y="110" width="31" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="prompt_token_strip__t5" value="" style="rounded=0;fillColor=#60A5FA;strokeColor=#2B6CB0;strokeWidth=1.1;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="778" y="110" width="31" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="tok_lbl_hit" value="Cached Prefix (Skip)" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=9.8;fontStyle=2;fontColor=#065F46;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="506" y="140" width="99" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="tok_lbl_new" value="New Suffix Tokens (Compute KV)" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=9.8;fontStyle=2;fontColor=#1E3A8A;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="608" y="140" width="201" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_tok_att_148" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#2B6CB0;strokeWidth=1.2;endArrow=blockThin;endFill=1;startArrow=none;startFill=0;endSize=4.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="654" y="158" as="sourcePoint"/>
+            <mxPoint x="654" y="182" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr_tok_att_202" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#2B6CB0;strokeWidth=1.2;endArrow=blockThin;endFill=1;startArrow=none;startFill=0;endSize=4.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="708" y="158" as="sourcePoint"/>
+            <mxPoint x="708" y="182" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr_tok_att_256" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#2B6CB0;strokeWidth=1.2;endArrow=blockThin;endFill=1;startArrow=none;startFill=0;endSize=4.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="762" y="158" as="sourcePoint"/>
+            <mxPoint x="762" y="182" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="prefill_attn_bar" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2B6CB0;strokeWidth=1.15;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="506" y="184" width="304" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="prefill_attn_lbl" value="Prefill FlashAttn&lt;br&gt;Layer-wise KV Gen" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=11.5;fontStyle=1;fontColor=#1E3A8A;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="516" y="188" width="150" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="pf_l_0" value="L1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.0;fontSize=10.5;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="674" y="195" width="28" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="pf_l_1" value="L2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.0;fontSize=10.5;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="706" y="195" width="28" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="pf_l_2" value="L3" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.0;fontSize=10.5;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="738" y="195" width="28" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="pf_l_3" value="…" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#93C5FD;strokeWidth=1.0;fontSize=10.5;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="770" y="195" width="28" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_pf_pagetable" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#2B6CB0;strokeWidth=1.5;endArrow=blockThin;endFill=1;startArrow=none;startFill=0;endSize=5.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="844" y="146" as="sourcePoint"/>
+            <mxPoint x="892" y="146" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr_pf_pt_lbl" value="Alloc KV" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=10.5;fontStyle=1;fontColor=#2B6CB0;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="838" y="122" width="60" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="pagetable_card" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.1;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="894" y="36" width="472" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_ico" value="" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%3E%3Crect%20x%3D%222.6%22%20y%3D%224%22%20width%3D%2218.8%22%20height%3D%2216%22%20rx%3D%222.4%22%20fill%3D%22%23F8FAFC%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Crect%20data-tint%3D%22fill%22%20x%3D%225%22%20y%3D%226.6%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%23FDE047%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%226.6%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%2393C5FD%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%226.6%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%2386EFAC%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20data-tint%3D%22fill%22%20x%3D%225%22%20y%3D%2213%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%23FDE047%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2213%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%2393C5FD%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%2213%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%23E2E8F0%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%221.2%22%20stroke-dasharray%3D%222%201.5%22%2F%3E%3C%2Fsvg%3E;" vertex="1" parent="1">
+          <mxGeometry x="906" y="45" width="18" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_hdr" value="Paged KV Page Table" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=13.0;fontStyle=1;fontColor=#0F172A;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="930" y="43" width="210" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_blk_chip" value="Page = 16 tok" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=0.95;fontSize=10.0;fontColor=#334155;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=4;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1238" y="44" width="114" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_rlbl_0" value="Seq A" style="text;html=1;whiteSpace=wrap;align=right;verticalAlign=middle;fontSize=10.5;fontStyle=1;fontColor=#334155;fontFamily=Consolas, monospace;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="904" y="78" width="46" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_0_0" value="P0" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=1.0;fontSize=10.0;fontColor=#065F46;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="954" y="78" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_0_1" value="P1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=1.0;fontSize=10.0;fontColor=#065F46;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="993" y="78" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_0_2" value="P2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=1.0;fontSize=10.0;fontColor=#065F46;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1032" y="78" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_0_3" value="P3" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.0;fontSize=10.0;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1071" y="78" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_0_4" value="P4" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.0;fontSize=10.0;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="78" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_0_5" value="P5" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.0;fontSize=10.0;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1149" y="78" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_0_6" value="P6" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.0;fontSize=10.0;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1188" y="78" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_0_7" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.0;fontSize=10.0;fontColor=#94A3B8;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1227" y="78" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_0_8" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.0;fontSize=10.0;fontColor=#94A3B8;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1266" y="78" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_0_9" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.0;fontSize=10.0;fontColor=#94A3B8;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1305" y="78" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_rlbl_1" value="Seq B" style="text;html=1;whiteSpace=wrap;align=right;verticalAlign=middle;fontSize=10.5;fontStyle=1;fontColor=#334155;fontFamily=Consolas, monospace;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="904" y="110" width="46" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_1_0" value="P0" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=1.0;fontSize=10.0;fontColor=#065F46;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="954" y="110" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_1_1" value="P1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=1.0;fontSize=10.0;fontColor=#065F46;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="993" y="110" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_1_2" value="P2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.0;fontSize=10.0;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1032" y="110" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_1_3" value="P3" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.0;fontSize=10.0;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1071" y="110" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_1_4" value="P4" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.0;fontSize=10.0;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="110" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_1_5" value="×" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.0;fontSize=10.0;fontColor=#94A3B8;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;dashed=1;dashPattern=3 2;opacity=58;" vertex="1" parent="1">
+          <mxGeometry x="1149" y="110" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_1_6" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.0;fontSize=10.0;fontColor=#94A3B8;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1188" y="110" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_1_7" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.0;fontSize=10.0;fontColor=#94A3B8;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1227" y="110" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_1_8" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.0;fontSize=10.0;fontColor=#94A3B8;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1266" y="110" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_1_9" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.0;fontSize=10.0;fontColor=#94A3B8;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1305" y="110" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_rlbl_2" value="Seq C" style="text;html=1;whiteSpace=wrap;align=right;verticalAlign=middle;fontSize=10.5;fontStyle=1;fontColor=#334155;fontFamily=Consolas, monospace;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="904" y="142" width="46" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_2_0" value="P0" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=1.0;fontSize=10.0;fontColor=#065F46;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="954" y="142" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_2_1" value="P1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=1.0;fontSize=10.0;fontColor=#065F46;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="993" y="142" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_2_2" value="P2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=1.0;fontSize=10.0;fontColor=#065F46;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1032" y="142" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_2_3" value="P3" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=1.0;fontSize=10.0;fontColor=#065F46;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1071" y="142" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_2_4" value="P4" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.0;fontSize=10.0;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="142" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_2_5" value="P5" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.0;fontSize=10.0;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1149" y="142" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_2_6" value="×" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.0;fontSize=10.0;fontColor=#94A3B8;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;dashed=1;dashPattern=3 2;opacity=58;" vertex="1" parent="1">
+          <mxGeometry x="1188" y="142" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_2_7" value="×" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.0;fontSize=10.0;fontColor=#94A3B8;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;dashed=1;dashPattern=3 2;opacity=58;" vertex="1" parent="1">
+          <mxGeometry x="1227" y="142" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_2_8" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.0;fontSize=10.0;fontColor=#94A3B8;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1266" y="142" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_2_9" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.0;fontSize=10.0;fontColor=#94A3B8;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1305" y="142" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_rlbl_3" value="Pool" style="text;html=1;whiteSpace=wrap;align=right;verticalAlign=middle;fontSize=10.5;fontStyle=1;fontColor=#334155;fontFamily=Consolas, monospace;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="904" y="174" width="46" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_3_0" value="P0" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=1.0;fontSize=10.0;fontColor=#065F46;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="954" y="174" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_3_1" value="P1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=1.0;fontSize=10.0;fontColor=#065F46;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="993" y="174" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_3_2" value="P2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.0;fontSize=10.0;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1032" y="174" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_3_3" value="P3" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.0;fontSize=10.0;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1071" y="174" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_3_4" value="P4" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.0;fontSize=10.0;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="174" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_3_5" value="×" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.0;fontSize=10.0;fontColor=#94A3B8;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;dashed=1;dashPattern=3 2;opacity=58;" vertex="1" parent="1">
+          <mxGeometry x="1149" y="174" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_3_6" value="×" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.0;fontSize=10.0;fontColor=#94A3B8;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;dashed=1;dashPattern=3 2;opacity=58;" vertex="1" parent="1">
+          <mxGeometry x="1188" y="174" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_3_7" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.0;fontSize=10.0;fontColor=#94A3B8;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1227" y="174" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_3_8" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.0;fontSize=10.0;fontColor=#94A3B8;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1266" y="174" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_c_3_9" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.0;fontSize=10.0;fontColor=#94A3B8;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1305" y="174" width="39" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_k_0" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=1.0;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="912" y="217" width="13" height="13" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_kt_0" value="Hit (Prefix Reuse)" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10.5;fontColor=#334155;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="930" y="214" width="112" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_k_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.0;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1044" y="217" width="13" height="13" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_kt_1" value="New (Prefilled)" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10.5;fontColor=#334155;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1062" y="214" width="112" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_k_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.0;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;dashed=1;dashPattern=3 2;opacity=65;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="217" width="13" height="13" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_kt_2" value="Evicted (Ghost)" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10.5;fontColor=#334155;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1178" y="214" width="112" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_k_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.0;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1276" y="217" width="13" height="13" as="geometry"/>
+        </mxCell>
+        <mxCell id="pt_kt_3" value="Free" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10.5;fontColor=#334155;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1294" y="214" width="112" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_prefill_rdma" value="" style="rounded=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="412" y="246" width="28" height="79" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_prefill_rdma__ba" value="" style="shape=image;imageAspect=0;aspect=none;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2028%2079%22%3E%3Cpolygon%20points%3D%227.13%2C1.28%2020.87%2C1.28%2020.87%2C59.96%2026.72%2C59.96%2014.00%2C77.72%201.28%2C59.96%207.13%2C59.96%22%20fill%3D%22%23D1FAE5%22%20stroke%3D%22%232F855A%22%20stroke-width%3D%221.30%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E;" vertex="1" parent="1">
+          <mxGeometry x="412" y="246" width="28" height="79" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_prefill_rdma_lbl" value="Layer-wise RDMA Write" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=12.0;fontStyle=1;fontColor=#065F46;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="446" y="267" width="172" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_pt_mem" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#2F855A;strokeWidth=1.35;endArrow=blockThin;endFill=1;startArrow=blockThin;startFill=1;endSize=4.8;startSize=4.8;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="956" y="246" as="sourcePoint"/>
+            <mxPoint x="956" y="314" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr_pt_mem_lbl" value="Page Addr &amp; Tiering" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=11.0;fontStyle=1;fontColor=#065F46;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="964" y="267" width="134" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="rdma_port_top" value="RoCEv2 · 400G" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#2F855A;strokeWidth=1.15;fontSize=11.0;fontColor=#065F46;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=4;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="326" width="132" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="rdma_hub" value="" style="ellipse;fillColor=#ECFDF5;strokeColor=#2F855A;strokeWidth=1.7;" vertex="1" parent="1">
+          <mxGeometry x="392" y="382" width="68" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="rdma_hub_ico" value="" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%3E%3Crect%20x%3D%222.4%22%20y%3D%226.6%22%20width%3D%224.4%22%20height%3D%2210.8%22%20rx%3D%221.2%22%20fill%3D%22%23DBEAFE%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Crect%20x%3D%2217.2%22%20y%3D%226.6%22%20width%3D%224.4%22%20height%3D%2210.8%22%20rx%3D%221.2%22%20fill%3D%22%23DBEAFE%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M6.8%209.4h10.4M6.8%2014.6h10.4%22%20stroke%3D%22%2364748B%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20data-tint%3D%22fill%22%20d%3D%22M13%206.2L9.4%2012.2h2.8L11%2017.8l3.6-6h-2.8L13%206.2Z%22%20fill%3D%22%2338BDF8%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E;" vertex="1" parent="1">
+          <mxGeometry x="408" y="398" width="36" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="rdma_port_bot" value="GPUDirect RDMA" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#2F855A;strokeWidth=1.15;fontSize=11.0;fontColor=#065F46;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=4;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="482" width="132" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="rdma_top_link" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#2F855A;strokeWidth=1.5;endArrow=blockThin;endFill=1;startArrow=none;startFill=0;endSize=4.8;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="426" y="350" as="sourcePoint"/>
+            <mxPoint x="426" y="382" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rdma_bot_link" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#2F855A;strokeWidth=1.5;endArrow=blockThin;endFill=1;startArrow=none;startFill=0;endSize=4.8;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="426" y="450" as="sourcePoint"/>
+            <mxPoint x="426" y="482" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rdma_sw_lbl" value="Zero-&lt;br&gt;Copy&lt;br&gt;Switch" style="text;html=1;whiteSpace=wrap;align=right;verticalAlign=middle;fontSize=10.5;fontStyle=1;fontColor=#065F46;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="328" y="394" width="56" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_rdma_mem" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#2F855A;strokeWidth=1.5;endArrow=blockThin;endFill=1;startArrow=blockThin;startFill=1;endSize=5.0;startSize=5.0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="460" y="416" as="sourcePoint"/>
+            <mxPoint x="528" y="416" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr_rdma_mem_lbl" value="KV Sync" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=10.5;fontStyle=1;fontColor=#065F46;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="462" y="394" width="64" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="mem_hier_card" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.1;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="528" y="314" width="496" height="204" as="geometry"/>
+        </mxCell>
+        <mxCell id="mh_hdr_ico" value="" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%3E%3Crect%20x%3D%222.6%22%20y%3D%224%22%20width%3D%2218.8%22%20height%3D%2216%22%20rx%3D%222.4%22%20fill%3D%22%23F8FAFC%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Crect%20data-tint%3D%22fill%22%20x%3D%225%22%20y%3D%226.6%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%23FDE047%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%226.6%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%2393C5FD%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%226.6%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%2386EFAC%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20data-tint%3D%22fill%22%20x%3D%225%22%20y%3D%2213%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%23FDE047%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2213%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%2393C5FD%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%2213%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%23E2E8F0%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%221.2%22%20stroke-dasharray%3D%222%201.5%22%2F%3E%3C%2Fsvg%3E;" vertex="1" parent="1">
+          <mxGeometry x="540" y="323" width="18" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="mh_hdr" value="4-Tier KVCache Memory Hierarchy" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=13.0;fontStyle=1;fontColor=#0F172A;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="564" y="321" width="290" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="mh_tag" value="Tiered Offload" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#6EE7B7;strokeWidth=0.95;fontSize=10.0;fontColor=#065F46;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=4;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="898" y="322" width="114" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_0" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.2;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="543" y="356" width="100" height="128" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_ico_0" value="" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%3E%3Crect%20x%3D%222.6%22%20y%3D%224%22%20width%3D%2218.8%22%20height%3D%2216%22%20rx%3D%222.4%22%20fill%3D%22%23F8FAFC%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Crect%20data-tint%3D%22fill%22%20x%3D%225%22%20y%3D%226.6%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%23FDE047%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%226.6%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%2393C5FD%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%226.6%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%2386EFAC%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20data-tint%3D%22fill%22%20x%3D%225%22%20y%3D%2213%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%23FDE047%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2213%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%2393C5FD%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%2213%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%23E2E8F0%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%221.2%22%20stroke-dasharray%3D%222%201.5%22%2F%3E%3C%2Fsvg%3E;" vertex="1" parent="1">
+          <mxGeometry x="582" y="364" width="22" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_nm_0" value="HBM3e" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=12.0;fontStyle=1;fontColor=#1E3A8A;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="546" y="390" width="94" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_0_blk_0" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#2B6CB0;strokeColor=#2B6CB0;strokeWidth=0.9;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;opacity=82;" vertex="1" parent="1">
+          <mxGeometry x="557" y="418" width="16" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_0_blk_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#2B6CB0;strokeColor=#2B6CB0;strokeWidth=0.9;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;opacity=82;" vertex="1" parent="1">
+          <mxGeometry x="575" y="418" width="16" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_0_blk_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#2B6CB0;strokeColor=#2B6CB0;strokeWidth=0.9;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;opacity=82;" vertex="1" parent="1">
+          <mxGeometry x="593" y="418" width="16" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_0_blk_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#2B6CB0;strokeColor=#2B6CB0;strokeWidth=0.9;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;opacity=82;" vertex="1" parent="1">
+          <mxGeometry x="611" y="418" width="16" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_bw_0" value="3.3 TB/s" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2B6CB0;strokeWidth=0.95;fontSize=10.8;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="553" y="448" width="80" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_arr_0" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#2F855A;strokeWidth=1.4;endArrow=blockThin;endFill=1;startArrow=blockThin;startFill=1;endSize=4.5;startSize=4.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="644" y="420" as="sourcePoint"/>
+            <mxPoint x="664" y="420" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tier_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEF9E7;strokeColor=#B7791F;strokeWidth=1.2;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="665" y="356" width="100" height="128" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_ico_1" value="" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%3E%3Crect%20x%3D%222.6%22%20y%3D%224%22%20width%3D%2218.8%22%20height%3D%2216%22%20rx%3D%222.4%22%20fill%3D%22%23F8FAFC%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Crect%20data-tint%3D%22fill%22%20x%3D%225%22%20y%3D%226.6%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%23FDE047%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%226.6%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%2393C5FD%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%226.6%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%2386EFAC%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20data-tint%3D%22fill%22%20x%3D%225%22%20y%3D%2213%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%23FDE047%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2213%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%2393C5FD%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%2213%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%23E2E8F0%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%221.2%22%20stroke-dasharray%3D%222%201.5%22%2F%3E%3C%2Fsvg%3E;" vertex="1" parent="1">
+          <mxGeometry x="704" y="364" width="22" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_nm_1" value="Host DRAM" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=12.0;fontStyle=1;fontColor=#744210;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="668" y="390" width="94" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_1_blk_0" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#B7791F;strokeColor=#B7791F;strokeWidth=0.9;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;opacity=82;" vertex="1" parent="1">
+          <mxGeometry x="679" y="418" width="16" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_1_blk_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#B7791F;strokeColor=#B7791F;strokeWidth=0.9;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;opacity=82;" vertex="1" parent="1">
+          <mxGeometry x="697" y="418" width="16" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_1_blk_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#B7791F;strokeColor=#B7791F;strokeWidth=0.9;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;opacity=82;" vertex="1" parent="1">
+          <mxGeometry x="715" y="418" width="16" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_1_blk_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B7791F;strokeWidth=0.9;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;dashed=1;dashPattern=2 2;opacity=55;" vertex="1" parent="1">
+          <mxGeometry x="733" y="418" width="16" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_bw_1" value="100 GB/s" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B7791F;strokeWidth=0.95;fontSize=10.8;fontColor=#744210;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="675" y="448" width="80" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_arr_1" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#2F855A;strokeWidth=1.4;endArrow=blockThin;endFill=1;startArrow=blockThin;startFill=1;endSize=4.5;startSize=4.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="766" y="420" as="sourcePoint"/>
+            <mxPoint x="786" y="420" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tier_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=1.2;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="787" y="356" width="100" height="128" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_ico_2" value="" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%3E%3Crect%20x%3D%222.6%22%20y%3D%224%22%20width%3D%2218.8%22%20height%3D%2216%22%20rx%3D%222.4%22%20fill%3D%22%23F8FAFC%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Crect%20data-tint%3D%22fill%22%20x%3D%225%22%20y%3D%226.6%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%23FDE047%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%226.6%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%2393C5FD%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%226.6%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%2386EFAC%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20data-tint%3D%22fill%22%20x%3D%225%22%20y%3D%2213%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%23FDE047%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2213%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%2393C5FD%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%2213%22%20width%3D%224%22%20height%3D%224.4%22%20rx%3D%220.8%22%20fill%3D%22%23E2E8F0%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%221.2%22%20stroke-dasharray%3D%222%201.5%22%2F%3E%3C%2Fsvg%3E;" vertex="1" parent="1">
+          <mxGeometry x="826" y="364" width="22" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_nm_2" value="NVMe Pool" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=12.0;fontStyle=1;fontColor=#065F46;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="790" y="390" width="94" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_2_blk_0" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#2F855A;strokeColor=#2F855A;strokeWidth=0.9;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;opacity=82;" vertex="1" parent="1">
+          <mxGeometry x="801" y="418" width="16" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_2_blk_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#2F855A;strokeColor=#2F855A;strokeWidth=0.9;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;opacity=82;" vertex="1" parent="1">
+          <mxGeometry x="819" y="418" width="16" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_2_blk_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2F855A;strokeWidth=0.9;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;dashed=1;dashPattern=2 2;opacity=55;" vertex="1" parent="1">
+          <mxGeometry x="837" y="418" width="16" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_2_blk_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2F855A;strokeWidth=0.9;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;dashed=1;dashPattern=2 2;opacity=55;" vertex="1" parent="1">
+          <mxGeometry x="855" y="418" width="16" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_bw_2" value="24 GB/s" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2F855A;strokeWidth=0.95;fontSize=10.8;fontColor=#065F46;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="797" y="448" width="80" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_arr_2" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#2F855A;strokeWidth=1.4;endArrow=blockThin;endFill=1;startArrow=blockThin;startFill=1;endSize=4.5;startSize=4.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="888" y="420" as="sourcePoint"/>
+            <mxPoint x="908" y="420" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tier_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=1.2;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="909" y="356" width="100" height="128" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_ico_3" value="" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%3E%3Cpath%20data-tint%3D%22fill%22%20d%3D%22M5.4%2010.6c2.2%201.1%204.4-1.1%206.6%200s4.4%201.1%206.6%200l-1.4%209.2a1.2%201.2%200%200%201-1.2%201H8a1.2%201.2%200%200%201-1.2-1l-1.4-9.2Z%22%20fill%3D%22%23BAE6FD%22%2F%3E%3Cpath%20d%3D%22M4.6%206.2l2.2%2013.6a1.2%201.2%200%200%200%201.2%201h8a1.2%201.2%200%200%200%201.2-1l2.2-13.6%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%226.2%22%20rx%3D%227.4%22%20ry%3D%222.4%22%20fill%3D%22%23E0F2FE%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.75%22%2F%3E%3Cpath%20d%3D%22M5.8%2011.4c2%20.9%204.1-.9%206.2%200s4.2.9%206.2%200%22%20stroke%3D%22%230284C7%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E;" vertex="1" parent="1">
+          <mxGeometry x="948" y="364" width="22" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_nm_3" value="Cold Archive" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=12.0;fontStyle=1;fontColor=#334155;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="912" y="390" width="94" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_3_blk_0" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=0.9;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;dashed=1;dashPattern=2 2;opacity=55;" vertex="1" parent="1">
+          <mxGeometry x="923" y="418" width="16" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_3_blk_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=0.9;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;dashed=1;dashPattern=2 2;opacity=55;" vertex="1" parent="1">
+          <mxGeometry x="941" y="418" width="16" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_3_blk_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=0.9;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;dashed=1;dashPattern=2 2;opacity=55;" vertex="1" parent="1">
+          <mxGeometry x="959" y="418" width="16" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_3_blk_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=0.9;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;dashed=1;dashPattern=2 2;opacity=55;" vertex="1" parent="1">
+          <mxGeometry x="977" y="418" width="16" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_bw_3" value="4 GB/s" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=0.95;fontSize=10.8;fontColor=#334155;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="919" y="448" width="80" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="mh_hot_lbl" value="Hot Active KV" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10.5;fontStyle=1;fontColor=#1E3A8A;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="543" y="492" width="110" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="mh_grad_arr" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#94A3B8;strokeWidth=1.1;endArrow=blockThin;endFill=1;startArrow=none;startFill=0;endSize=4.5;dashed=1;dashPattern=4 3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="657" y="501" as="sourcePoint"/>
+            <mxPoint x="902" y="501" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mh_cold_lbl" value="Cold Offload" style="text;html=1;whiteSpace=wrap;align=right;verticalAlign=middle;fontSize=10.5;fontStyle=1;fontColor=#475569;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="906" y="492" width="104" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="gantt_card" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.1;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="1042" y="314" width="324" height="204" as="geometry"/>
+        </mxCell>
+        <mxCell id="gantt_hdr" value="Layer-Pipelined Overlap" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=13.0;fontStyle=1;fontColor=#0F172A;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1054" y="321" width="194" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="gantt_tag" value="Comm Hidden" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#6EE7B7;strokeWidth=0.95;fontSize=10.0;fontColor=#065F46;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=4;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1252" y="322" width="102" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="gn_guide_1" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#94A3B8;strokeWidth=0.95;endArrow=none;endFill=0;startArrow=none;startFill=0;dashed=1;dashPattern=3 2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1154" y="374" as="sourcePoint"/>
+            <mxPoint x="1154" y="475" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gn_guide_2" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#94A3B8;strokeWidth=0.95;endArrow=none;endFill=0;startArrow=none;startFill=0;dashed=1;dashPattern=3 2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1220" y="374" as="sourcePoint"/>
+            <mxPoint x="1220" y="475" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gn_guide_3" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#94A3B8;strokeWidth=0.95;endArrow=none;endFill=0;startArrow=none;startFill=0;dashed=1;dashPattern=3 2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1286" y="374" as="sourcePoint"/>
+            <mxPoint x="1286" y="475" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gn_ov_bracket" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#2F855A;strokeWidth=1.2;endArrow=none;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1154" y="375" as="sourcePoint"/>
+            <mxPoint x="1286" y="375" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="1154" y="371"/>
+              <mxPoint x="1286" y="371"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gn_ov_lbl" value="Overlap Hidden" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=10.2;fontStyle=1;fontColor=#065F46;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1154" y="352" width="132" height="17" as="geometry"/>
+        </mxCell>
+        <mxCell id="gn_lbl_0" value="L1" style="text;html=1;whiteSpace=wrap;align=right;verticalAlign=middle;fontSize=11.5;fontStyle=1;fontColor=#334155;fontFamily=Consolas, monospace;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1052" y="378" width="30" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="gn_comp_0" value="Comp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.15;fontSize=10.8;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1088" y="378" width="66" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="gn_rdma_0" value="RDMA" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=1.15;fontSize=10.8;fontColor=#065F46;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1154" y="378" width="66" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="gn_lbl_1" value="L2" style="text;html=1;whiteSpace=wrap;align=right;verticalAlign=middle;fontSize=11.5;fontStyle=1;fontColor=#334155;fontFamily=Consolas, monospace;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1052" y="412" width="30" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="gn_comp_1" value="Comp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.15;fontSize=10.8;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1154" y="412" width="66" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="gn_rdma_1" value="RDMA" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=1.15;fontSize=10.8;fontColor=#065F46;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="412" width="66" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="gn_lbl_2" value="L3" style="text;html=1;whiteSpace=wrap;align=right;verticalAlign=middle;fontSize=11.5;fontStyle=1;fontColor=#334155;fontFamily=Consolas, monospace;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1052" y="446" width="30" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="gn_comp_2" value="Comp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.15;fontSize=10.8;fontColor=#1E3A8A;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="446" width="66" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="gn_rdma_2" value="RDMA" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=1.15;fontSize=10.8;fontColor=#065F46;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1286" y="446" width="66" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="gn_time_axis" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#334155;strokeWidth=1.35;endArrow=blockThin;endFill=1;startArrow=none;startFill=0;endSize=5.0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1086" y="484" as="sourcePoint"/>
+            <mxPoint x="1352" y="484" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gn_time_lbl" value="Time" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11.0;fontStyle=1;fontColor=#334155;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1088" y="487" width="264" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_rdma_decode" value="" style="rounded=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="412" y="506" width="28" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_rdma_decode__ba" value="" style="shape=image;imageAspect=0;aspect=none;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2028%2082%22%3E%3Cpolygon%20points%3D%227.13%2C1.28%2020.87%2C1.28%2020.87%2C62.96%2026.72%2C62.96%2014.00%2C80.72%201.28%2C62.96%207.13%2C62.96%22%20fill%3D%22%23FFEDD5%22%20stroke%3D%22%23C05621%22%20stroke-width%3D%221.30%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E;" vertex="1" parent="1">
+          <mxGeometry x="412" y="506" width="28" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_rdma_decode_lbl" value="Async Prefetch" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=12.0;fontStyle=1;fontColor=#9A3412;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="446" y="541" width="134" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_hbm_decode" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#2F855A;strokeWidth=1.35;endArrow=blockThin;endFill=1;startArrow=none;startFill=0;endSize=5.0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="593" y="518" as="sourcePoint"/>
+            <mxPoint x="593" y="588" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr_hbm_decode_lbl" value="Zero-Copy KV Read" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=11.0;fontStyle=1;fontColor=#065F46;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="601" y="541" width="134" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="decode_inst_bg2" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#FDBA74;strokeWidth=1.0;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="354" y="588" width="444" height="192" as="geometry"/>
+        </mxCell>
+        <mxCell id="decode_inst_bg1" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#FDBA74;strokeWidth=1.05;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="347" y="593" width="444" height="192" as="geometry"/>
+        </mxCell>
+        <mxCell id="decode_inst_front" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C05621;strokeWidth=1.45;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="340" y="598" width="444" height="192" as="geometry"/>
+        </mxCell>
+        <mxCell id="decode_inst_mult" value="×D" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C05621;strokeWidth=1.1;fontSize=10.5;fontColor=#C05621;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="762" y="583" width="34" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="decode_gpu_ico" value="" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M6.8%2016.8v2.4h7.8v-2.4M16.5%2016.8v2.4h2.2v-2.4%22%20fill%3D%22%23F59E0B%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22%2F%3E%3Crect%20data-tint%3D%22fill%22%20x%3D%224%22%20y%3D%226.2%22%20width%3D%2217.8%22%20height%3D%2210.6%22%20rx%3D%221.8%22%20fill%3D%22%23DBEAFE%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.7%22%2F%3E%3Cpath%20d%3D%22M2%205h2v14.2%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%229.2%22%20cy%3D%2211.5%22%20r%3D%222.8%22%20fill%3D%22%2360A5FA%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.45%22%2F%3E%3Ccircle%20cx%3D%2216.6%22%20cy%3D%2211.5%22%20r%3D%222.8%22%20fill%3D%22%2360A5FA%22%20stroke%3D%22%231E293B%22%20stroke-width%3D%221.45%22%2F%3E%3Cpath%20d%3D%22m7.7%2010%203%203m0-3-3%203m7.4-3%203%203m0-3-3%203%22%20stroke%3D%22%23DBEAFE%22%20stroke-width%3D%220.95%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%229.2%22%20cy%3D%2211.5%22%20r%3D%221%22%20fill%3D%22%231E293B%22%2F%3E%3Ccircle%20cx%3D%2216.6%22%20cy%3D%2211.5%22%20r%3D%221%22%20fill%3D%22%231E293B%22%2F%3E%3C%2Fsvg%3E;" vertex="1" parent="1">
+          <mxGeometry x="352" y="606" width="20" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="decode_inst_hdr" value="Decode Instances" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=13.5;fontStyle=1;fontColor=#9A3412;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="378" y="604" width="150" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="decode_hw_chip" value="H100×8 · GQA" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#FDBA74;strokeWidth=1.0;fontSize=10.5;fontColor=#9A3412;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=4;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="618" y="606" width="122" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="cont_batch_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#FDBA74;strokeWidth=1.1;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="352" y="636" width="148" height="142" as="geometry"/>
+        </mxCell>
+        <mxCell id="cont_batch_hdr" value="Continuous Batch" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=11.5;fontStyle=1;fontColor=#9A3412;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="356" y="642" width="140" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="cb_r_0" value="B1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10.0;fontStyle=1;fontColor=#9A3412;fontFamily=Consolas, monospace;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="358" y="670" width="22" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="cb_c_0_0" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#C05621;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="382" y="671" width="18" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="cb_c_0_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#C05621;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="400" y="671" width="18" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="cb_c_0_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#C05621;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="418" y="671" width="18" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="cb_c_0_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#C05621;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="436" y="671" width="18" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="cb_c_0_4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FB923C;strokeColor=#C05621;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="454" y="671" width="18" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="cb_r_1" value="B2" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10.0;fontStyle=1;fontColor=#9A3412;fontFamily=Consolas, monospace;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="358" y="698" width="22" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="cb_c_1_0" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#C05621;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="400" y="699" width="18" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="cb_c_1_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#C05621;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="418" y="699" width="18" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="cb_c_1_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#C05621;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="436" y="699" width="18" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="cb_c_1_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#C05621;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="454" y="699" width="18" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="cb_c_1_4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FB923C;strokeColor=#C05621;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="472" y="699" width="18" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="cb_r_2" value="B3" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10.0;fontStyle=1;fontColor=#9A3412;fontFamily=Consolas, monospace;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="358" y="726" width="22" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="cb_c_2_0" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#C05621;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="382" y="727" width="18" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="cb_c_2_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#C05621;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="400" y="727" width="18" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="cb_c_2_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#C05621;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="418" y="727" width="18" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="cb_c_2_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FB923C;strokeColor=#C05621;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="436" y="727" width="18" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="cont_batch_foot" value="Iter-Level Slot Pack" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=10.0;fontColor=#334155;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="356" y="752" width="140" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_cb_gqa" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#C05621;strokeWidth=1.4;endArrow=blockThin;endFill=1;startArrow=none;startFill=0;endSize=5.0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="500" y="706" as="sourcePoint"/>
+            <mxPoint x="522" y="706" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dec_kv_hdr" value="Prefetched KV Pages (HBM3e)" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=11.0;fontStyle=1;fontColor=#0F172A;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="524" y="638" width="246" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="dec_kv_c_0" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#34D399;strokeColor=#2F855A;strokeWidth=1.05;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="524" y="660" width="28" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="dec_kv_c_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=1.05;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="555" y="660" width="28" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="dec_kv_c_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.05;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;dashed=1;dashPattern=3 2;opacity=70;" vertex="1" parent="1">
+          <mxGeometry x="586" y="660" width="28" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="dec_kv_c_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#34D399;strokeColor=#2F855A;strokeWidth=1.05;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="617" y="660" width="28" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="dec_kv_c_4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.05;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;dashed=1;dashPattern=3 2;opacity=70;" vertex="1" parent="1">
+          <mxGeometry x="648" y="660" width="28" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="dec_kv_c_5" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=1.05;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="679" y="660" width="28" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="dec_kv_c_6" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDBA74;strokeColor=#C05621;strokeWidth=1.05;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="710" y="660" width="28" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="dec_kv_c_7" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FB923C;strokeColor=#9A3412;strokeWidth=1.05;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="741" y="660" width="28" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_kv_gqa_42" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#C05621;strokeWidth=1.2;endArrow=blockThin;endFill=1;startArrow=none;startFill=0;endSize=4.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="566" y="686" as="sourcePoint"/>
+            <mxPoint x="566" y="714" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr_kv_gqa_122" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#C05621;strokeWidth=1.2;endArrow=blockThin;endFill=1;startArrow=none;startFill=0;endSize=4.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="646" y="686" as="sourcePoint"/>
+            <mxPoint x="646" y="714" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr_kv_gqa_202" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#C05621;strokeWidth=1.2;endArrow=blockThin;endFill=1;startArrow=none;startFill=0;endSize=4.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="726" y="686" as="sourcePoint"/>
+            <mxPoint x="726" y="714" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fused_gqa_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#C05621;strokeWidth=1.25;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="524" y="716" width="246" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="fused_gqa_txt" value="Fused Paged-GQA Decode&lt;br&gt;&lt;font face=&quot;Times New Roman&quot; color=&quot;#9A3412&quot; style=&quot;font-size:12.5px;&quot;&gt;&lt;i&gt;q&lt;/i&gt;&lt;sub&gt;&lt;i&gt;t&lt;/i&gt;&lt;/sub&gt; · &lt;i&gt;K&lt;/i&gt;&lt;sub&gt;sel&lt;/sub&gt;&lt;sup&gt;⊤&lt;/sup&gt; → GEMV&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=12.0;fontStyle=1;fontColor=#9A3412;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="532" y="720" width="230" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_dec_mask" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#C05621;strokeWidth=1.5;endArrow=blockThin;endFill=1;startArrow=none;startFill=0;endSize=5.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="798" y="692" as="sourcePoint"/>
+            <mxPoint x="836" y="692" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mask_card" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.1;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="838" y="588" width="300" height="202" as="geometry"/>
+        </mxCell>
+        <mxCell id="mask_hdr" value="Block-Sparse Decode Mask" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=12.5;fontStyle=1;fontColor=#0F172A;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="848" y="594" width="186" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="mask_tag" value="Sink + Top-k" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#6EE7B7;strokeWidth=0.95;fontSize=9.8;fontColor=#065F46;fontFamily=Consolas, monospace;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=4;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1036" y="595" width="92" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_rl_0" value="&lt;font face=&quot;Times New Roman&quot; color=&quot;#334155&quot; style=&quot;font-size:10.5px;&quot;&gt;&lt;i&gt;q&lt;/i&gt;&lt;sub&gt;&lt;i&gt;t&lt;/i&gt;-5&lt;/sub&gt;&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=right;verticalAlign=middle;fontSize=10.5;fontColor=#334155;fontFamily=Times New Roman;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="844" y="628" width="36" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_0_0" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#34D399;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="884" y="628" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_0_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;dashed=1;dashPattern=2 2;opacity=76;" vertex="1" parent="1">
+          <mxGeometry x="908" y="628" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_0_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="932" y="628" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_0_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="956" y="628" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_0_4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="980" y="628" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_0_5" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1004" y="628" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_0_6" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1028" y="628" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_0_7" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1052" y="628" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_0_8" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1076" y="628" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_0_9" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="628" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_rl_1" value="&lt;font face=&quot;Times New Roman&quot; color=&quot;#334155&quot; style=&quot;font-size:10.5px;&quot;&gt;&lt;i&gt;q&lt;/i&gt;&lt;sub&gt;&lt;i&gt;t&lt;/i&gt;-4&lt;/sub&gt;&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=right;verticalAlign=middle;fontSize=10.5;fontColor=#334155;fontFamily=Times New Roman;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="844" y="647" width="36" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_1_0" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#34D399;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="884" y="647" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_1_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;dashed=1;dashPattern=2 2;opacity=76;" vertex="1" parent="1">
+          <mxGeometry x="908" y="647" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_1_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;dashed=1;dashPattern=2 2;opacity=76;" vertex="1" parent="1">
+          <mxGeometry x="932" y="647" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_1_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="956" y="647" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_1_4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="980" y="647" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_1_5" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1004" y="647" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_1_6" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1028" y="647" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_1_7" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1052" y="647" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_1_8" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1076" y="647" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_1_9" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="647" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_rl_2" value="&lt;font face=&quot;Times New Roman&quot; color=&quot;#334155&quot; style=&quot;font-size:10.5px;&quot;&gt;&lt;i&gt;q&lt;/i&gt;&lt;sub&gt;&lt;i&gt;t&lt;/i&gt;-3&lt;/sub&gt;&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=right;verticalAlign=middle;fontSize=10.5;fontColor=#334155;fontFamily=Times New Roman;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="844" y="666" width="36" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_2_0" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#34D399;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="884" y="666" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_2_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;dashed=1;dashPattern=2 2;opacity=76;" vertex="1" parent="1">
+          <mxGeometry x="908" y="666" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_2_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#34D399;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="932" y="666" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_2_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;dashed=1;dashPattern=2 2;opacity=76;" vertex="1" parent="1">
+          <mxGeometry x="956" y="666" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_2_4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="980" y="666" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_2_5" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1004" y="666" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_2_6" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1028" y="666" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_2_7" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1052" y="666" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_2_8" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1076" y="666" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_2_9" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="666" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_rl_3" value="&lt;font face=&quot;Times New Roman&quot; color=&quot;#334155&quot; style=&quot;font-size:10.5px;&quot;&gt;&lt;i&gt;q&lt;/i&gt;&lt;sub&gt;&lt;i&gt;t&lt;/i&gt;-2&lt;/sub&gt;&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=right;verticalAlign=middle;fontSize=10.5;fontColor=#334155;fontFamily=Times New Roman;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="844" y="685" width="36" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_3_0" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#34D399;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="884" y="685" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_3_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;dashed=1;dashPattern=2 2;opacity=76;" vertex="1" parent="1">
+          <mxGeometry x="908" y="685" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_3_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#34D399;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="932" y="685" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_3_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;dashed=1;dashPattern=2 2;opacity=76;" vertex="1" parent="1">
+          <mxGeometry x="956" y="685" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_3_4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;dashed=1;dashPattern=2 2;opacity=76;" vertex="1" parent="1">
+          <mxGeometry x="980" y="685" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_3_5" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1004" y="685" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_3_6" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1028" y="685" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_3_7" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1052" y="685" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_3_8" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1076" y="685" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_3_9" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="685" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_rl_4" value="&lt;font face=&quot;Times New Roman&quot; color=&quot;#334155&quot; style=&quot;font-size:10.5px;&quot;&gt;&lt;i&gt;q&lt;/i&gt;&lt;sub&gt;&lt;i&gt;t&lt;/i&gt;-1&lt;/sub&gt;&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=right;verticalAlign=middle;fontSize=10.5;fontColor=#334155;fontFamily=Times New Roman;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="844" y="704" width="36" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_4_0" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#34D399;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="884" y="704" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_4_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;dashed=1;dashPattern=2 2;opacity=76;" vertex="1" parent="1">
+          <mxGeometry x="908" y="704" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_4_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#34D399;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="932" y="704" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_4_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;dashed=1;dashPattern=2 2;opacity=76;" vertex="1" parent="1">
+          <mxGeometry x="956" y="704" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_4_4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#34D399;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="980" y="704" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_4_5" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;dashed=1;dashPattern=2 2;opacity=76;" vertex="1" parent="1">
+          <mxGeometry x="1004" y="704" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_4_6" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1028" y="704" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_4_7" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1052" y="704" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_4_8" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1076" y="704" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_4_9" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="704" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_rl_5" value="&lt;font face=&quot;Times New Roman&quot; color=&quot;#334155&quot; style=&quot;font-size:10.5px;&quot;&gt;&lt;i&gt;q&lt;/i&gt;&lt;sub&gt;&lt;i&gt;t&lt;/i&gt;&lt;/sub&gt;&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=right;verticalAlign=middle;fontSize=10.5;fontColor=#334155;fontFamily=Times New Roman;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="844" y="723" width="36" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_5_0" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#34D399;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="884" y="723" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_5_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;dashed=1;dashPattern=2 2;opacity=76;" vertex="1" parent="1">
+          <mxGeometry x="908" y="723" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_5_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#34D399;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="932" y="723" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_5_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;dashed=1;dashPattern=2 2;opacity=76;" vertex="1" parent="1">
+          <mxGeometry x="956" y="723" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_5_4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#34D399;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="980" y="723" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_5_5" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;dashed=1;dashPattern=2 2;opacity=76;" vertex="1" parent="1">
+          <mxGeometry x="1004" y="723" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_5_6" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;dashed=1;dashPattern=2 2;opacity=76;" vertex="1" parent="1">
+          <mxGeometry x="1028" y="723" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_5_7" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1052" y="723" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_5_8" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1076" y="723" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_c_5_9" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=0.95;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="723" width="24" height="19" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_k_0" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#34D399;strokeColor=#2F855A;strokeWidth=1.0;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="852" y="761" width="12" height="12" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_kt_0" value="Sink / Top-k" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10.0;fontColor=#334155;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="868" y="758" width="86" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_k_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#2F855A;strokeWidth=1.0;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="952" y="761" width="12" height="12" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_kt_1" value="Window" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10.0;fontColor=#334155;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="968" y="758" width="86" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_k_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.0;fontSize=12.0;fontColor=#0F172A;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;dashed=1;dashPattern=2 2;opacity=65;" vertex="1" parent="1">
+          <mxGeometry x="1032" y="761" width="12" height="12" as="geometry"/>
+        </mxCell>
+        <mxCell id="mk_kt_2" value="Pruned KV" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10.0;fontColor=#334155;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1048" y="758" width="86" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="arr_mask_out" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#C05621;strokeWidth=1.5;endArrow=blockThin;endFill=1;startArrow=none;startFill=0;endSize=5.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1138" y="680" as="sourcePoint"/>
+            <mxPoint x="1170" y="680" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="out_tok_hdr" value="Decoded Token Stream" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=12.0;fontStyle=1;fontColor=#9A3412;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1168" y="636" width="198" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="out_y_0" value="&lt;font face=&quot;Times New Roman&quot; color=&quot;#9A3412&quot; style=&quot;font-size:13px;&quot;&gt;&lt;i&gt;y&lt;/i&gt;&lt;sub&gt;1&lt;/sub&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C05621;strokeWidth=1.15;fontSize=13.0;fontColor=#9A3412;fontFamily=Times New Roman;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="1172" y="665" width="34" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="out_y_1" value="&lt;font face=&quot;Times New Roman&quot; color=&quot;#9A3412&quot; style=&quot;font-size:13px;&quot;&gt;&lt;i&gt;y&lt;/i&gt;&lt;sub&gt;2&lt;/sub&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#C05621;strokeWidth=1.15;fontSize=13.0;fontColor=#9A3412;fontFamily=Times New Roman;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="665" width="34" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="out_y_2" value="&lt;font face=&quot;Times New Roman&quot; color=&quot;#9A3412&quot; style=&quot;font-size:13px;&quot;&gt;&lt;i&gt;y&lt;/i&gt;&lt;sub&gt;3&lt;/sub&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDBA74;strokeColor=#C05621;strokeWidth=1.15;fontSize=13.0;fontColor=#9A3412;fontFamily=Times New Roman;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="1248" y="665" width="34" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="out_y_dots" value="&lt;font face=&quot;Times New Roman&quot; color=&quot;#9A3412&quot; style=&quot;font-size:14px;&quot;&gt;…&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14.0;fontColor=#9A3412;fontFamily=Times New Roman;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1286" y="665" width="28" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="out_y_T" value="&lt;font face=&quot;Times New Roman&quot; color=&quot;#FFFFFF&quot; style=&quot;font-size:13px;&quot;&gt;&lt;i&gt;y&lt;/i&gt;&lt;sub&gt;&lt;i&gt;T&lt;/i&gt;&lt;/sub&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FB923C;strokeColor=#9A3412;strokeWidth=1.25;fontSize=13.0;fontColor=#FFFFFF;fontFamily=Times New Roman;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="1316" y="665" width="44" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="out_seq_br" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#C05621;strokeWidth=1.15;endArrow=none;endFill=0;startArrow=none;startFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1176" y="698" as="sourcePoint"/>
+            <mxPoint x="1356" y="698" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="1176" y="703"/>
+              <mxPoint x="1356" y="703"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr_tok_sse" value="" style="edgeStyle=none;rounded=1;html=1;strokeColor=#C05621;strokeWidth=1.5;endArrow=blockThin;endFill=1;startArrow=none;startFill=0;endSize=5.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1266" y="703" as="sourcePoint"/>
+            <mxPoint x="1266" y="734" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr_tok_sse_lbl" value="Stream Out" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=10.5;fontStyle=1;fontColor=#9A3412;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1274" y="709" width="78" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="sse_out_pill" value="Zero-Stall SSE Stream" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C05621;strokeWidth=1.5;fontSize=12.5;fontColor=#9A3412;fontFamily=Helvetica, Arial;align=center;verticalAlign=middle;absoluteArcSize=1;arcSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1174" y="736" width="186" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="br_prefill_opt" value="" style="rounded=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1396" y="20" width="230" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="br_prefill_opt__spine" value="" style="edgeStyle=none;endArrow=none;startArrow=none;strokeColor=#2B6CB0;strokeWidth=2.0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1396" y="20" as="sourcePoint"/>
+            <mxPoint x="1396" y="260" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="1406" y="20"/>
+              <mxPoint x="1406" y="260"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="br_prefill_opt__lbl" value="&lt;div style=&quot;padding-left:6px;line-height:1.38;&quot;&gt;&lt;span style=&quot;font-family:Helvetica, Arial;font-size:13.5px;font-weight:700;color:#2B6CB0;&quot;&gt;Prefill Optimization&lt;/span&gt;&lt;br&gt;&lt;font face=&quot;Times New Roman&quot; color=&quot;#0F172A&quot; style=&quot;font-size:14px;&quot;&gt;max &lt;i&gt;Prefix Reuse&lt;/i&gt;&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Times New Roman&quot; color=&quot;#0F172A&quot; style=&quot;font-size:13.5px;&quot;&gt;s.t. &lt;i&gt;TTFT&lt;/i&gt; ≤ τ&lt;sub&gt;&lt;i&gt;p&lt;/i&gt;&lt;/sub&gt;&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Times New Roman&quot; color=&quot;#334155&quot; style=&quot;font-size:13px;&quot;&gt;&lt;i&gt;KVCache&lt;/i&gt;&lt;sub&gt;&lt;i&gt;p&lt;/i&gt;&lt;/sub&gt; ≤ &lt;i&gt;HBM&lt;/i&gt;&lt;/font&gt;&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=13.5;fontColor=#2B6CB0;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="20" width="216" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="br_decode_opt" value="" style="rounded=0;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1396" y="572" width="230" height="232" as="geometry"/>
+        </mxCell>
+        <mxCell id="br_decode_opt__spine" value="" style="edgeStyle=none;endArrow=none;startArrow=none;strokeColor=#C05621;strokeWidth=2.0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1396" y="572" as="sourcePoint"/>
+            <mxPoint x="1396" y="804" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="1406" y="572"/>
+              <mxPoint x="1406" y="804"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="br_decode_opt__lbl" value="&lt;div style=&quot;padding-left:6px;line-height:1.38;&quot;&gt;&lt;span style=&quot;font-family:Helvetica, Arial;font-size:13.5px;font-weight:700;color:#C05621;&quot;&gt;Decode Optimization&lt;/span&gt;&lt;br&gt;&lt;font face=&quot;Times New Roman&quot; color=&quot;#0F172A&quot; style=&quot;font-size:14px;&quot;&gt;max &lt;i&gt;Batch Throughput&lt;/i&gt;&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Times New Roman&quot; color=&quot;#0F172A&quot; style=&quot;font-size:13.5px;&quot;&gt;s.t. &lt;i&gt;TBT&lt;/i&gt; ≤ τ&lt;sub&gt;&lt;i&gt;d&lt;/i&gt;&lt;/sub&gt;&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;Times New Roman&quot; color=&quot;#334155&quot; style=&quot;font-size:13px;&quot;&gt;&lt;i&gt;Stall&lt;/i&gt;&lt;sub&gt;KV&lt;/sub&gt; = 0&lt;/font&gt;&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=13.5;fontColor=#C05621;fontFamily=Helvetica, Arial;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="572" width="216" height="232" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

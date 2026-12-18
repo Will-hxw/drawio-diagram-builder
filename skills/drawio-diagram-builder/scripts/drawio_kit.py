@@ -1,18 +1,24 @@
 #!/usr/bin/env python3
 """Zero-dependency CCF-A publication-grade draw.io parametric authoring engine.
 
-Provides 5 zero-AI-taste top-conference Surface Profiles (plus 6 backward-compatible
-legacy aliases), spatial NodeRef anchors, 8px grid-snapped layout helpers
-(fit_zone, align_row, align_col, auto_spread_ports), deterministic Times New Roman
-LaTeX-to-HTML math_label(), 18 composite visual primitives (including borderless
-backing_slab, 45-deg hatched_strip, colorbar, mini_histogram, stacked_media,
-bracket_label, and borderless inline_key), native multi-tone academic SVG icon
-embedding, transparent offset edge labels, and atomic .drawio serialization.
+Provides composable design axes (`theme_overrides`), 8 calibrated open Starter
+Seeds (5 canonical profiles + 3 v2 seeds: scholarly_minimalist,
+isometric_morandi, editorial_narrative; plus 6 backward-compatible legacy
+aliases), Bang Wong's color-blind-safe OKABE_ITO_PALETTE, spatial NodeRef
+anchors, 8px grid-snapped layout helpers (fit_zone, align_row, align_col,
+auto_spread_ports), deterministic Times New Roman LaTeX-to-HTML math_label(),
+27 high-density scientific primitives (including 3D isometric cuboids/cylinders/
+prisms, bowtie adapters, chevron timelines, trajectory node chains, inline
+sparkplots, residual skip rails, hollow block arrows, and smooth bezier curly
+braces), 80 native multi-tone academic SVG icons, transparent offset edge
+labels, and atomic .drawio serialization.
 """
 
 from __future__ import annotations
 
 import base64
+import colorsys
+import copy
 import html
 import importlib
 import importlib.util
@@ -32,8 +38,9 @@ SKILL_DIR = SCRIPT_DIR.parent
 ICONS_DIR = SKILL_DIR / "assets" / "icons"
 
 # ---------------------------------------------------------------------------
-# 5 Zero-AI-Taste Top-Conference Surface Profiles + 6 Legacy Aliases
-# Calibrated from pixel-level sampling of 13 S-tier CCF-A / Gold figures.
+# Composable Starter Seeds (NOT a closed fixed set; override any design axis
+# via Diagram(..., theme_overrides={...})) + 6 Backward-Compatible Aliases.
+# Calibrated from pixel-level sampling of 25 S-tier top-venue figures.
 # ---------------------------------------------------------------------------
 
 CANONICAL_PROFILES: Tuple[str, ...] = (
@@ -43,6 +50,26 @@ CANONICAL_PROFILES: Tuple[str, ...] = (
     "clean_modern",
     "crisp_systems",
 )
+
+V2_STARTER_SEEDS: Tuple[str, ...] = (
+    "scholarly_minimalist",
+    "isometric_morandi",
+    "editorial_narrative",
+)
+
+STARTER_SEEDS: Tuple[str, ...] = CANONICAL_PROFILES + V2_STARTER_SEEDS
+
+# Bang Wong / Okabe-Ito 8-color color-blind-safe palette (Nature Methods, 2011).
+OKABE_ITO_PALETTE: Dict[str, str] = {
+    "orange": "#E69F00",
+    "sky_blue": "#56B4E9",
+    "bluish_green": "#009E73",
+    "yellow": "#F0E442",
+    "blue": "#0072B2",
+    "vermilion": "#D55E00",
+    "reddish_purple": "#CC79A7",
+    "black": "#000000",
+}
 
 LEGACY_PROFILE_ALIASES: Dict[str, str] = {
     "ccf_precision": "vivid_academic",
@@ -371,6 +398,198 @@ PROFILES: Dict[str, Dict[str, Any]] = {
             "innovation": "#9EDB95",
             "control": "#2D75B6",
             "gradient": "#C00000",
+        },
+    },
+    # ------------------------------------------------------------------
+    # 6. scholarly_minimalist -- Gold #8 (GLIC) / Kimi K3 / Transformer
+    #    Open starter seed: 70-84% white ground, regular serif, 1.1px ink.
+    # ------------------------------------------------------------------
+    "scholarly_minimalist": {
+        "canvas_bg": "#FFFFFF",
+        "font_family": "Times New Roman",
+        "math_font": "Times New Roman",
+        "mono_font": "Consolas, Courier New, monospace",
+        "text_primary": "#111827",
+        "text_secondary": "#4B5563",
+        "edge_color": "#1F2937",
+        "edge_label_bg": "none",
+        "default_stroke_width": 1.1,
+        "stroke_width": 1.1,
+        "zone_stroke_width": 1.0,
+        "corner_mode": "geometric",
+        "arc_size": 8,
+        "zone_arc_size": 8,
+        "pill_arc_size": 50,
+        "default_bold": False,
+        "soft_shadow": False,
+        "font_scale": {
+            "L1_panel": 18,
+            "L2_node": 14,
+            "L3_edge": 12,
+            "L4_card": 11,
+        },
+        "backing_colors": {
+            "neutral": "#F8FAFC",
+            "cool": "#F3F8FD",
+            "blue": "#F3F8FD",
+            "warm": "#FDF7F3",
+            "green": "#F3F9F2",
+            "amber": "#FDFBF0",
+            "lavender": "#F6F4FC",
+            "white": "#FFFFFF",
+        },
+        "roles": {
+            "primary": {"fill": "#DCEBF8", "stroke": "#2D3748", "font": "#111827"},
+            "secondary": {"fill": "#FCE4D6", "stroke": "#2D3748", "font": "#111827"},
+            "accent": {"fill": "#FFF3CC", "stroke": "#2D3748", "font": "#111827"},
+            "success": {"fill": "#E2F0D9", "stroke": "#2D3748", "font": "#111827"},
+            "purple": {"fill": "#E6E2F5", "stroke": "#2D3748", "font": "#111827"},
+            "rose": {"fill": "#F6D2CE", "stroke": "#2D3748", "font": "#111827"},
+            "neutral": {"fill": "#F2F4F7", "stroke": "#2D3748", "font": "#111827"},
+            "baseline": {"fill": "#FFFFFF", "stroke": "#2D3748", "font": "#111827"},
+            "danger": {"fill": "#FEF2F2", "stroke": "#991B1B", "font": "#991B1B"},
+            "zone": {"fill": "#FFFFFF", "stroke": "#64748B", "font": "#111827"},
+            "zone_cool": {"fill": "#F7FAFD", "stroke": "#64748B", "font": "#111827"},
+            "zone_warm": {"fill": "#FDF9F6", "stroke": "#8B6F63", "font": "#111827"},
+            "zone_green": {"fill": "#F6FAF5", "stroke": "#5F7A61", "font": "#111827"},
+            "card": {"fill": "#FFFFFF", "stroke": "#2D3748", "font": "#111827"},
+            "code": {"fill": "#F8FAFC", "stroke": "#64748B", "font": "#111827"},
+        },
+        "semantic_arrows": {
+            "residual": "#7C3A45",
+            "main": "#1F2937",
+            "ghost": "#9CA3AF",
+            "accent": "#3B6E9C",
+        },
+    },
+    # ------------------------------------------------------------------
+    # 7. isometric_morandi -- Gold #7 (SEGD TIR) / Gold #9 / Gold #6 / DeepMind
+    #    Open starter seed: muted Morandi palette + tinted 1.1px strokes.
+    # ------------------------------------------------------------------
+    "isometric_morandi": {
+        "canvas_bg": "#FFFFFF",
+        "font_family": "Times New Roman",
+        "math_font": "Times New Roman",
+        "mono_font": "Consolas, Courier New, monospace",
+        "text_primary": "#273036",
+        "text_secondary": "#5A6770",
+        "edge_color": "#4A5568",
+        "edge_label_bg": "none",
+        "default_stroke_width": 1.1,
+        "stroke_width": 1.1,
+        "zone_stroke_width": 1.1,
+        "corner_mode": "geometric",
+        "arc_size": 8,
+        "zone_arc_size": 12,
+        "pill_arc_size": 50,
+        "soft_shadow": False,
+        "font_scale": {
+            "L1_panel": 18,
+            "L2_node": 14,
+            "L3_edge": 12.5,
+            "L4_card": 11.5,
+        },
+        "backing_colors": {
+            "warm": "#FBF7F3",
+            "cool": "#EFF4F7",
+            "blue": "#EFF4F7",
+            "sage": "#EEF3EE",
+            "green": "#EEF3EE",
+            "rose": "#F9F0F0",
+            "lavender": "#F3F1F8",
+            "sand": "#FAF5EA",
+            "neutral": "#F3F4F5",
+        },
+        "roles": {
+            "primary": {"fill": "#D3E7E3", "stroke": "#6E9A92", "font": "#233A36"},
+            "secondary": {"fill": "#D6B8B8", "stroke": "#A87B7C", "font": "#3D2425"},
+            "steel": {"fill": "#BBC8D4", "stroke": "#6C8499", "font": "#243442"},
+            "terracotta": {"fill": "#E6C3A5", "stroke": "#B88156", "font": "#4A2E19"},
+            "olive": {"fill": "#D7DAB9", "stroke": "#8C9464", "font": "#363B1F"},
+            "accent": {"fill": "#F5E2A8", "stroke": "#BA9B4F", "font": "#453612"},
+            "success": {"fill": "#D2E5D0", "stroke": "#789C75", "font": "#253D24"},
+            "purple": {"fill": "#D9D4E7", "stroke": "#8C82AD", "font": "#322B47"},
+            "neutral": {"fill": "#E6E8EA", "stroke": "#7B858E", "font": "#273036"},
+            "danger": {"fill": "#F5DFDF", "stroke": "#B56565", "font": "#7C2D2D"},
+            "zone": {"fill": "#FFFFFF", "stroke": "#8A99A6", "font": "#273036"},
+            "zone_cool": {"fill": "#EFF5F8", "stroke": "#6D8CA6", "font": "#2B465E"},
+            "zone_warm": {"fill": "#FAF2EC", "stroke": "#B98A8B", "font": "#6E3F40"},
+            "zone_green": {"fill": "#EFF5EF", "stroke": "#7DA8A0", "font": "#2D544D"},
+            "card": {"fill": "#FFFFFF", "stroke": "#8A99A6", "font": "#273036"},
+            "code": {"fill": "#F5F6F7", "stroke": "#8A99A6", "font": "#273036"},
+        },
+        "semantic_arrows": {
+            "sage": "#6E9A92",
+            "terracotta": "#B88156",
+            "steel": "#6C8499",
+            "rose": "#A87B7C",
+            "olive": "#8C9464",
+        },
+    },
+    # ------------------------------------------------------------------
+    # 8. editorial_narrative -- Gold #4 (SBSD) / Gold #5 (AlignOPSD)
+    #    Open starter seed: emerald-teal & royal violet banners + soft cards.
+    # ------------------------------------------------------------------
+    "editorial_narrative": {
+        "canvas_bg": "#FFFFFF",
+        "font_family": "Trebuchet MS, Segoe UI, Arial",
+        "math_font": "Times New Roman",
+        "mono_font": "Consolas, JetBrains Mono, monospace",
+        "text_primary": "#1F2937",
+        "text_secondary": "#4B5563",
+        "edge_color": "#475569",
+        "edge_label_bg": "none",
+        "default_stroke_width": 1.15,
+        "stroke_width": 1.15,
+        "zone_stroke_width": 1.4,
+        "corner_mode": "apple",
+        "arc_size": 14,
+        "zone_arc_size": 16,
+        "pill_arc_size": 50,
+        "soft_shadow": True,
+        "font_scale": {
+            "L1_panel": 18,
+            "L2_node": 14,
+            "L3_edge": 12,
+            "L4_card": 11.5,
+        },
+        "backing_colors": {
+            "emerald": "#EBF5F0",
+            "green": "#EBF5F0",
+            "teal": "#EBF6F7",
+            "cool": "#EBF6F7",
+            "blue": "#EEF4FB",
+            "violet": "#F3EFFA",
+            "purple": "#F3EFFA",
+            "warm": "#FBF5EE",
+            "neutral": "#F4F6F8",
+        },
+        "roles": {
+            "primary": {"fill": "#E9F4EE", "stroke": "#346959", "font": "#1E4337"},
+            "primary_banner": {"fill": "#346959", "stroke": "#285447", "font": "#FFFFFF"},
+            "secondary": {"fill": "#F3EDF9", "stroke": "#6B4C88", "font": "#3E2854"},
+            "secondary_banner": {"fill": "#6B4C88", "stroke": "#553B6E", "font": "#FFFFFF"},
+            "accent": {"fill": "#EBF6F7", "stroke": "#2B7A78", "font": "#1C4F4E"},
+            "lavender_pill": {"fill": "#A48CBC", "stroke": "#6B4C88", "font": "#FFFFFF"},
+            "success": {"fill": "#DCFCE7", "stroke": "#16A34A", "font": "#14532D"},
+            "warm": {"fill": "#FEF3E6", "stroke": "#C4844D", "font": "#6B3F1B"},
+            "purple": {"fill": "#F3F0FA", "stroke": "#634B96", "font": "#3B2963"},
+            "neutral": {"fill": "#F3F4F6", "stroke": "#94A3B8", "font": "#1F2937"},
+            "danger": {"fill": "#FEE2E2", "stroke": "#DC2626", "font": "#991B1B"},
+            "zone": {"fill": "#FFFFFF", "stroke": "#CBD5E1", "font": "#1F2937"},
+            "zone_green": {"fill": "#F4FAF7", "stroke": "#346959", "font": "#346959"},
+            "zone_cool": {"fill": "#EBF6F7", "stroke": "#79B4B7", "font": "#2B7A78"},
+            "zone_purple": {"fill": "#F7F3FC", "stroke": "#6B4C88", "font": "#6B4C88"},
+            "zone_warm": {"fill": "#FDF7F0", "stroke": "#C8946B", "font": "#8C532A"},
+            "card": {"fill": "#FFFFFF", "stroke": "#CBD5E1", "font": "#1F2937"},
+            "code": {"fill": "#F8FAFC", "stroke": "#94A3B8", "font": "#1F2937"},
+        },
+        "semantic_arrows": {
+            "emerald": "#346959",
+            "violet": "#6B4C88",
+            "teal": "#2B7A78",
+            "pass": "#16A34A",
+            "fail": "#DC2626",
         },
     },
 }
@@ -870,11 +1089,100 @@ def _build_hatched_svg_uri(
     return "data:image/svg+xml," + urllib.parse.quote(svg, safe="")
 
 
+def _build_hatched_circle_svg_uri(
+    d: float,
+    fill: str,
+    stripe: str,
+    stroke: str = "#475569",
+    stroke_width: float = 1.2,
+    stripe_gap: float = 4.2,
+) -> str:
+    """Build a crisp 45-degree diagonally hatched circle SVG using exact chord math (zero clipPath)."""
+    r = max(2.0, d / 2.0 - stroke_width / 2.0 - 0.3)
+    cx = d / 2.0
+    cy = d / 2.0
+    inv_s2 = 1.0 / math.sqrt(2.0)
+    lines: List[str] = []
+    step = max(2.4, stripe_gap)
+    u = -r + step * 0.5
+    while u < r:
+        chord = math.sqrt(max(0.0, r * r - u * u))
+        if chord > 0.6:
+            # Perpendicular normal (1,-1)/sqrt(2), tangent (1,1)/sqrt(2) -> 45-deg hatch lines.
+            px = cx + u * inv_s2
+            py = cy - u * inv_s2
+            dx = chord * inv_s2
+            dy = chord * inv_s2
+            lines.append(
+                f'<line x1="{px - dx:.2f}" y1="{py - dy:.2f}" x2="{px + dx:.2f}" y2="{py + dy:.2f}" '
+                f'stroke="{stripe}" stroke-width="1.35"/>'
+            )
+        u += step
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {_fmt(d)} {_fmt(d)}">'
+        f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{r:.2f}" fill="{fill}"/>'
+        + "".join(lines)
+        + f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{r:.2f}" fill="none" stroke="{stroke}" stroke-width="{_fmt(stroke_width)}"/>'
+        + "</svg>"
+    )
+    return "data:image/svg+xml," + urllib.parse.quote(svg, safe="")
+
+
 def _gray_hex(val: float) -> str:
     """Interpolate a float in [0.0, 1.0] (0=white, 1=charcoal/black) to hex."""
     v = max(0.0, min(1.0, float(val)))
     lum = int(round(255.0 * (1.0 - v * 0.78)))
     return f"#{lum:02X}{lum:02X}{lum:02X}"
+
+
+def _parse_hex_rgb(color: str) -> Optional[Tuple[int, int, int]]:
+    s = (color or "").strip()
+    if not s.startswith("#"):
+        return None
+    h = s[1:]
+    if len(h) == 3:
+        h = "".join(ch * 2 for ch in h)
+    if len(h) != 6 or not re.fullmatch(r"[0-9A-Fa-f]{6}", h):
+        return None
+    return int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+
+
+def _adjust_hex_luminance(color: str, delta_v: float) -> str:
+    """Lighten (+delta_v) or darken (-delta_v) a hex color using HSV value/saturation."""
+    rgb = _parse_hex_rgb(color)
+    if rgb is None:
+        return color
+    r, g, b = rgb[0] / 255.0, rgb[1] / 255.0, rgb[2] / 255.0
+    h, s, v = colorsys.rgb_to_hsv(r, g, b)
+    if delta_v >= 0:
+        v_new = min(1.0, v + delta_v)
+        s_new = max(0.0, s * (1.0 - delta_v * 0.55))
+    else:
+        v_new = max(0.0, v + delta_v)
+        s_new = min(1.0, s * (1.0 + abs(delta_v) * 0.35))
+    nr, ng, nb = colorsys.hsv_to_rgb(h, s_new, v_new)
+    return f"#{int(round(nr * 255)):02X}{int(round(ng * 255)):02X}{int(round(nb * 255)):02X}"
+
+
+def _blend_hex(hex_a: str, hex_b: str, t: float) -> str:
+    """Linearly blend two hex colors with weight t in [0, 1] toward hex_b."""
+    ra, rb = _parse_hex_rgb(hex_a), _parse_hex_rgb(hex_b)
+    if ra is None or rb is None:
+        return hex_a
+    u = max(0.0, min(1.0, float(t)))
+    r = int(round(ra[0] * (1.0 - u) + rb[0] * u))
+    g = int(round(ra[1] * (1.0 - u) + rb[1] * u))
+    b = int(round(ra[2] * (1.0 - u) + rb[2] * u))
+    return f"#{r:02X}{g:02X}{b:02X}"
+
+
+def _deep_merge_dict(base: Dict[str, Any], overrides: Dict[str, Any]) -> Dict[str, Any]:
+    for key, val in overrides.items():
+        if isinstance(val, dict) and isinstance(base.get(key), dict):
+            _deep_merge_dict(base[key], val)
+        else:
+            base[key] = copy.deepcopy(val)
+    return base
 
 
 def _import_sibling(name: str) -> Any:
@@ -952,21 +1260,43 @@ class Diagram:
         profile: str = "vivid_academic",
         page_name: str = "Page-1",
         grid_size: int = 8,
+        theme_overrides: Optional[Dict[str, Any]] = None,
     ) -> None:
         if profile not in PROFILES:
-            valid = ", ".join(CANONICAL_PROFILES)
-            raise ValueError(f"Unknown profile '{profile}'. Canonical profiles: {valid}")
+            valid = ", ".join(STARTER_SEEDS)
+            raise ValueError(f"Unknown profile '{profile}'. Starter seeds: {valid}")
         self.width = int(width)
         self.height = int(height)
         self.requested_profile = profile
         self.profile_name = LEGACY_PROFILE_ALIASES.get(profile, profile)
-        self.profile = PROFILES[self.profile_name]
+        self.profile = copy.deepcopy(PROFILES[self.profile_name])
+        self._explicit_arc_override = False
+        if theme_overrides:
+            self._apply_theme_overrides(theme_overrides)
         self.page_name = page_name
         self.grid_size = int(grid_size)
         self._cells: List[Dict[str, Any]] = []
         self._refs: Dict[str, NodeRef] = {}
         self._used_ids: set = {"0", "1"}
         self._sub_counter = 0
+
+    def _apply_theme_overrides(self, overrides: Dict[str, Any]) -> None:
+        """Apply composable design-axis overrides cleanly without mutating global PROFILES."""
+        ov = dict(overrides)
+        if "stroke_color" in ov and ov["stroke_color"] is not None:
+            sc = str(ov.pop("stroke_color"))
+            self.profile["edge_color"] = sc
+            for role_tok in self.profile.get("roles", {}).values():
+                if isinstance(role_tok, dict) and role_tok.get("stroke") not in (None, "none"):
+                    role_tok["stroke"] = sc
+        if "stroke_width" in ov and ov["stroke_width"] is not None:
+            sw = float(ov["stroke_width"])
+            self.profile["stroke_width"] = sw
+            if "default_stroke_width" not in ov:
+                self.profile["default_stroke_width"] = sw
+        if "arc_size" in ov and ov["arc_size"] is not None:
+            self._explicit_arc_override = True
+        _deep_merge_dict(self.profile, ov)
 
     def role_style(self, role: str) -> Dict[str, str]:
         """Look up fill, stroke, and font hex tokens for a semantic role."""
@@ -1019,14 +1349,41 @@ class Diagram:
                     if arc > 0:
                         return {"rounded": 1, "absoluteArcSize": 1, "arcSize": arc}
                     return {"rounded": 0}
+                if p_mode == "geometric" or self._explicit_arc_override:
+                    arc = default_arc if default_arc is not None else self.profile["arc_size"]
+                    if arc > 0:
+                        return {"rounded": 1, "absoluteArcSize": 1, "arcSize": arc}
+                    return {"rounded": 0}
                 mode = p_mode
 
         if mode == "sharp":
             return {"rounded": 0}
         if mode == "pill":
             return {"rounded": 1, "arcSize": self.profile.get("pill_arc_size", 50)}
+        if mode == "geometric":
+            arc = default_arc if default_arc is not None else self.profile["arc_size"]
+            return {"rounded": 1, "absoluteArcSize": 1, "arcSize": arc if arc > 0 else 8}
         arc = default_arc if default_arc is not None else self.profile["arc_size"]
         return {"rounded": 1, "absoluteArcSize": 1, "arcSize": arc if arc >= 12 else 16}
+
+    def _soft_shadow_cell(
+        self,
+        owner_id: str,
+        x: float,
+        y: float,
+        w: float,
+        h: float,
+        corner_style: Dict[str, Any],
+        layer: int = 2,
+    ) -> Dict[str, Any]:
+        """Emit a subtle soft elevation backdrop behind a card without harsh black shadows."""
+        sh_st: Dict[str, Any] = {
+            **corner_style,
+            "fillColor": "#1E293B",
+            "strokeColor": "none",
+            "opacity": 8,
+        }
+        return self._v(self._sub_id(owner_id, "sh"), x + 2.0, y + 3.0, w, h, sh_st, layer=layer)
 
     def _claim_id(self, cid: str) -> str:
         if cid in self._used_ids:
@@ -1306,10 +1663,19 @@ class Diagram:
         font_color: Optional[str] = None,
         font_size: Optional[float] = None,
         corner: str = "auto",
+        header_style: Optional[str] = None,
+        soft_shadow: bool = False,
+        header_color: Optional[str] = None,
     ) -> NodeRef:
-        """Grouped container panel with crisp title, optional underline, and border-break header."""
+        """Grouped container panel supporting plain, underline, border, pill_banner, and left_bar headers."""
         self._claim_id(id)
-        vmap = {"neutral": "zone", "warm": "zone_warm", "cool": "zone_cool", "green": "zone_green"}
+        vmap = {
+            "neutral": "zone",
+            "warm": "zone_warm",
+            "cool": "zone_cool",
+            "green": "zone_green",
+            "purple": "zone_purple",
+        }
         tok = self.role_style(vmap.get(variant, variant))
         fill_c = fill if fill is not None else tok["fill"]
         stroke_c = stroke if stroke is not None else tok["stroke"]
@@ -1326,8 +1692,18 @@ class Diagram:
         }
         va, ha = amap.get(title_pos, ("top", "left"))
 
+        h_mode = (
+            header_style.lower()
+            if header_style
+            else ("border" if title_on_border else ("underline" if title_underline else "plain"))
+        )
+        eff_border = h_mode == "border"
+        eff_pill = h_mode == "pill_banner"
+        eff_left_bar = h_mode == "left_bar"
+        eff_underline = h_mode == "underline" or (title_underline and h_mode in ("plain", "border"))
+
         title_html = title
-        if title_underline and title and "<u>" not in title.lower():
+        if eff_underline and title and "<u>" not in title.lower():
             title_html = f"<u>{title}</u>"
 
         if corner == "sharp":
@@ -1342,6 +1718,12 @@ class Diagram:
                 else {"rounded": 0}
             )
 
+        owned: List[Dict[str, Any]] = []
+        shadow_cell: Optional[Dict[str, Any]] = None
+        if soft_shadow and fill_c != "none":
+            shadow_cell = self._soft_shadow_cell(id, x, y, w, h, c_st, layer=0)
+            owned.append(shadow_cell)
+
         main_st: Dict[str, Any] = {
             **c_st,
             "whiteSpace": "wrap",
@@ -1355,50 +1737,98 @@ class Diagram:
             "align": ha,
             "spacingTop": 8 if va == "top" else 2,
             "spacingBottom": 8 if va == "bottom" else 2,
-            "spacingLeft": 14,
+            "spacingLeft": 26 if (eff_left_bar and ha == "left") else 14,
             "spacingRight": 14,
             "fontSize": fsize,
             "fontStyle": 1,
             "fontColor": font_c,
             "fontFamily": self.profile["font_family"],
         }
-        main = self._v(id, x, y, w, h, main_st, "" if title_on_border else title_html, layer=0)
-        owned: List[Dict[str, Any]] = [main]
+        inline_title = "" if (eff_border or eff_pill) else title_html
+        main = self._v(id, x, y, w, h, main_st, inline_title, layer=0)
+        owned.append(main)
         title_cell: Optional[Dict[str, Any]] = None
+        bar_cell: Optional[Dict[str, Any]] = None
 
-        if title_on_border and title_html:
-            tw_lbl = min(w - 32.0, max(120.0, _visible_text_len(title_html) * fsize * 0.62 + 24.0))
-            th_lbl = max(26.0, fsize + 10.0)
-            if ha == "left":
+        if eff_left_bar and title:
+            accent_c = header_color or (font_c if font_c != "#000000" else stroke_c)
+            if accent_c in (None, "none"):
+                accent_c = self.profile["text_primary"]
+            bar_h = max(18.0, fsize + 2.0)
+            bar_y = (y + 10.0) if va == "top" else (y + h - bar_h - 10.0)
+            bar_cell = self._v(
+                self._sub_id(id, "lbar"),
+                x + 14.0,
+                bar_y,
+                4.0,
+                bar_h,
+                {
+                    "rounded": 1,
+                    "arcSize": 50,
+                    "fillColor": accent_c,
+                    "strokeColor": "none",
+                },
+                layer=0,
+            )
+            owned.append(bar_cell)
+
+        if (eff_border or eff_pill) and title_html:
+            tw_lbl = min(w - 32.0, max(120.0, _visible_text_len(title_html) * fsize * 0.62 + (34.0 if eff_pill else 24.0)))
+            th_lbl = max(28.0 if eff_pill else 26.0, fsize + (12.0 if eff_pill else 10.0))
+            eff_ha = "center" if (eff_pill and title_pos == "top_left") else ha
+            if eff_ha == "left":
                 tx_lbl = x + 18.0
-            elif ha == "right":
+            elif eff_ha == "right":
                 tx_lbl = x + w - tw_lbl - 18.0
             else:
                 tx_lbl = x + (w - tw_lbl) / 2.0
             ty_lbl = (y - th_lbl / 2.0) if va == "top" else (y + h - th_lbl / 2.0)
+            if eff_pill:
+                pill_bg = header_color or (stroke_c if stroke_c not in (None, "none") else font_c)
+                if pill_bg in (None, "none"):
+                    pill_bg = self.profile["text_primary"]
+                t_style: Dict[str, Any] = {
+                    "rounded": 1,
+                    "arcSize": 50,
+                    "whiteSpace": "wrap",
+                    "html": 1,
+                    "fillColor": pill_bg,
+                    "strokeColor": "none",
+                    "align": "center",
+                    "verticalAlign": "middle",
+                    "spacingLeft": 12,
+                    "spacingRight": 12,
+                    "fontSize": max(13.0, fsize - 1.5),
+                    "fontStyle": 1,
+                    "fontColor": "#FFFFFF",
+                    "fontFamily": self.profile["font_family"],
+                }
+            else:
+                t_style = {
+                    "rounded": 0,
+                    "whiteSpace": "wrap",
+                    "html": 1,
+                    "fillColor": self.profile["canvas_bg"],
+                    "strokeColor": "none",
+                    "align": eff_ha,
+                    "verticalAlign": "middle",
+                    "fontSize": fsize,
+                    "fontStyle": 1,
+                    "fontColor": font_c,
+                    "fontFamily": self.profile["font_family"],
+                }
             title_cell = self._v(
                 self._sub_id(id, "title"),
                 tx_lbl,
                 ty_lbl,
                 tw_lbl,
                 th_lbl,
-                {
-                    "rounded": 0,
-                    "whiteSpace": "wrap",
-                    "html": 1,
-                    "fillColor": self.profile["canvas_bg"],
-                    "strokeColor": "none",
-                    "align": ha,
-                    "verticalAlign": "middle",
-                    "fontSize": fsize,
-                    "fontStyle": 1,
-                    "fontColor": font_c,
-                    "fontFamily": self.profile["font_family"],
-                },
+                t_style,
                 title_html,
                 layer=0,
             )
             owned.append(title_cell)
+            ha = eff_ha
 
         tag_cell, tag_side = None, "right"
         if section_tag:
@@ -1439,6 +1869,8 @@ class Diagram:
                 h,
                 meta={
                     "main_cell": main,
+                    "shadow_cell": shadow_cell,
+                    "bar_cell": bar_cell,
                     "tag_cell": tag_cell,
                     "tag_side": tag_side,
                     "title_cell": title_cell,
@@ -1460,7 +1892,7 @@ class Diagram:
         role: str = "primary",
         rounded: Optional[bool] = None,
         font_size: Optional[float] = None,
-        bold: bool = True,
+        bold: Optional[bool] = None,
         icon: Optional[str] = None,
         badge: Optional[str] = None,
         step_num: Optional[Union[int, str]] = None,
@@ -1476,15 +1908,22 @@ class Diagram:
         stroke_width: Optional[float] = None,
         dash_pattern: Optional[str] = None,
         valign: str = "middle",
+        gradient_color: Optional[str] = None,
+        gradient_direction: str = "south",
+        soft_shadow: Optional[bool] = None,
+        left_bar_color: Optional[str] = None,
+        ghost: bool = False,
     ) -> NodeRef:
-        """Primary functional node with sharp/apple/pill corners and direct full-color badges."""
+        """Primary functional node with composable surface options (gradient, soft shadow, left bar, ghost)."""
         self._claim_id(id)
         tok = self.role_style(role)
         fill_c = fill if fill is not None else tok["fill"]
-        stroke_c = stroke if stroke is not None else tok["stroke"]
+        stroke_c = stroke if stroke is not None else ("#94A3B8" if ghost else tok["stroke"])
         font_c = font_color if font_color is not None else tok["font"]
         sw = stroke_width if stroke_width is not None else self.profile["default_stroke_width"]
         fsize = font_size if font_size is not None else self._fsize("L2_node", 14.5)
+        eff_bold = bool(self.profile.get("default_bold", True)) if bold is None else bool(bold)
+        eff_dashed = bool(dashed or ghost)
 
         icon_uri = self._icon_uri(icon, icon_color) if icon else None
         icon_sz = min(22, max(16, int(h * 0.45))) if icon_uri else 0
@@ -1500,6 +1939,8 @@ class Diagram:
         )
         bpos = (badge_pos or "tr").lower()
         sp_left = (icon_sz + 14) if icon_uri else 8
+        if left_bar_color:
+            sp_left = max(sp_left, 16)
         sp_right = 8
         if badge:
             if bpos == "ml" or (h <= 42 and bpos in ("tl", "bl")):
@@ -1507,28 +1948,59 @@ class Diagram:
             elif bpos == "mr" or (h <= 42 and bpos in ("tr", "br")):
                 sp_right = max(sp_right, int(bsz_est + (10 if is_pill else 8)))
 
+        owned: List[Dict[str, Any]] = []
+        use_shadow = (
+            (bool(self.profile.get("soft_shadow", False)) and not ghost and fill_c != "none")
+            if soft_shadow is None
+            else bool(soft_shadow)
+        )
+        if use_shadow and fill_c != "none":
+            owned.append(self._soft_shadow_cell(id, x, y, w, h, c_st, layer=2))
+
+        eff_grad = "#FFFFFF" if gradient_color == "white" else gradient_color
         main_st: Dict[str, Any] = {
             **c_st,
             "whiteSpace": "wrap",
             "html": 1,
             "fillColor": fill_c,
+            "gradientColor": eff_grad if eff_grad else None,
+            "gradientDirection": gradient_direction if eff_grad else None,
             "strokeColor": stroke_c,
             "strokeWidth": sw,
-            "dashed": 1 if dashed else 0,
-            "dashPattern": (dash_pattern or "5 4") if dashed else None,
+            "dashed": 1 if eff_dashed else 0,
+            "dashPattern": (dash_pattern or ("4 3" if ghost else "5 4")) if eff_dashed else None,
+            "opacity": 50 if ghost else None,
             "align": align,
             "verticalAlign": valign,
             "spacingLeft": sp_left,
             "spacingRight": sp_right,
             "fontSize": fsize,
-            "fontStyle": 1 if bold else 0,
+            "fontStyle": 1 if eff_bold else 0,
             "fontColor": font_c,
             "fontFamily": self.profile["font_family"],
         }
         main = self._v(id, x, y, w, h, main_st, label)
-        owned = [main]
+        owned.append(main)
+        if left_bar_color:
+            bar_h = max(12.0, h - 12.0)
+            owned.append(
+                self._v(
+                    self._sub_id(id, "lbar"),
+                    x + 6.0,
+                    y + (h - bar_h) / 2.0,
+                    4.0,
+                    bar_h,
+                    {
+                        "rounded": 1,
+                        "arcSize": 50,
+                        "fillColor": left_bar_color,
+                        "strokeColor": "none",
+                        "opacity": 50 if ghost else None,
+                    },
+                )
+            )
         if icon_uri:
-            ix = x + (max(10.0, h * 0.25) if is_pill else 10.0)
+            ix = x + (max(10.0, h * 0.25) if is_pill else (14.0 if left_bar_color else 10.0))
             owned.append(
                 self._img(
                     self._sub_id(id, "icon"),
@@ -1591,8 +2063,10 @@ class Diagram:
         corner: str = "auto",
         font_size: Optional[float] = None,
         label_pos: str = "top",
+        hatched_indices: Optional[Sequence[int]] = None,
+        ghost_indices: Optional[Sequence[int]] = None,
     ) -> NodeRef:
-        """Equally spaced (or contiguous) token sequence with optional ellipsis and labels."""
+        """Equally spaced (or contiguous) token sequence with optional ellipsis, hatching, and ghost cells."""
         self._claim_id(id)
         n = len(colors)
         has_ell = ellipsis_after is not None and 0 < ellipsis_after < n
@@ -1648,7 +2122,9 @@ class Diagram:
         else:
             cell_corner = {"rounded": 1, "absoluteArcSize": 1, "arcSize": 6}
 
-        c_sw = stroke_width if stroke_width is not None else max(1.2, self.profile["default_stroke_width"] - 0.2)
+        c_sw = stroke_width if stroke_width is not None else max(1.0, self.profile["default_stroke_width"] - 0.2)
+        hatched_set = set(hatched_indices or ())
+        ghost_set = set(ghost_indices or ())
         cur = 0.0
         for idx, col in enumerate(colors):
             if has_ell and idx == ellipsis_after:
@@ -1667,21 +2143,53 @@ class Diagram:
                 )
                 cur += ell_span + gap
             tok = self.role_style(col)
-            owned.append(
-                self._v(
-                    self._sub_id(id, f"t{idx}"),
-                    ox + cur if not vertical else ox,
-                    oy if not vertical else oy + cur,
-                    cell_w,
-                    cell_h,
-                    {
-                        **cell_corner,
-                        "fillColor": tok["fill"],
-                        "strokeColor": stroke if stroke is not None else tok["stroke"],
-                        "strokeWidth": c_sw,
-                    },
+            cx_cell = ox + cur if not vertical else ox
+            cy_cell = oy if not vertical else oy + cur
+            is_ghost = idx in ghost_set
+            is_hatched = idx in hatched_set
+            c_stroke = stroke if stroke is not None else ("#94A3B8" if is_ghost else tok["stroke"])
+
+            if is_hatched:
+                h_bg = _blend_hex(tok["fill"], "#FFFFFF", 0.78)
+                h_uri = _build_hatched_svg_uri(cell_w, cell_h, h_bg, tok["fill"], stripe_width=1.6, stripe_gap=4.2)
+                owned.append(self._img(self._sub_id(id, f"th{idx}"), cx_cell, cy_cell, cell_w, cell_h, h_uri, aspect_fixed=False))
+                owned.append(
+                    self._v(
+                        self._sub_id(id, f"t{idx}"),
+                        cx_cell,
+                        cy_cell,
+                        cell_w,
+                        cell_h,
+                        {
+                            "rounded": 0,
+                            "fillColor": "none",
+                            "strokeColor": c_stroke,
+                            "strokeWidth": c_sw,
+                            "dashed": 1 if is_ghost else 0,
+                            "dashPattern": "3 2" if is_ghost else None,
+                            "opacity": 48 if is_ghost else None,
+                        },
+                    )
                 )
-            )
+            else:
+                owned.append(
+                    self._v(
+                        self._sub_id(id, f"t{idx}"),
+                        cx_cell,
+                        cy_cell,
+                        cell_w,
+                        cell_h,
+                        {
+                            **cell_corner,
+                            "fillColor": tok["fill"],
+                            "strokeColor": c_stroke,
+                            "strokeWidth": c_sw,
+                            "dashed": 1 if is_ghost else 0,
+                            "dashPattern": "3 2" if is_ghost else None,
+                            "opacity": 48 if is_ghost else None,
+                        },
+                    )
+                )
             cur += (cell_w if not vertical else cell_h) + gap
 
         if dim_label:
@@ -3783,6 +4291,1224 @@ class Diagram:
         )
 
     # -----------------------------------------------------------------------
+    # High-Density Scientific Primitives (V2.1 — Pure Vector, Zero clipPath)
+    # -----------------------------------------------------------------------
+
+    def divider_line(
+        self,
+        id: str,
+        x1: float,
+        y1: float,
+        x2: float,
+        y2: float,
+        color: str = "#475569",
+        stroke_width: float = 1.3,
+        dashed: bool = True,
+        dash_pattern: str = "6 5",
+    ) -> NodeRef:
+        """Open-canvas column or stage divider line (eliminates heavy outer box cages)."""
+        self._claim_id(id)
+        cell = self._e(
+            id,
+            {
+                "edgeStyle": "none",
+                "endArrow": "none",
+                "startArrow": "none",
+                "strokeColor": color,
+                "strokeWidth": stroke_width,
+                "dashed": 1 if dashed else 0,
+                "dashPattern": dash_pattern if dashed else None,
+            },
+            source_pt=(x1, y1),
+            target_pt=(x2, y2),
+            layer=1,
+        )
+        bx, by = min(x1, x2), min(y1, y2)
+        return self._reg(
+            NodeRef(
+                id,
+                bx,
+                by,
+                max(1.0, abs(x2 - x1)),
+                max(1.0, abs(y2 - y1)),
+                _owned_cells=[cell],
+            )
+        )
+
+    def tensor_cuboid(
+        self,
+        id: str,
+        x: float,
+        y: float,
+        w: float,
+        h: float,
+        depth: float = 14,
+        count: int = 1,
+        gap: float = 6,
+        role: str = "primary",
+        fill: Optional[str] = None,
+        stroke: Optional[str] = None,
+        label: str = "",
+        vertical_label: bool = False,
+        shape: str = "cuboid",
+        dim_labels: Optional[Sequence[str]] = None,
+        font_size: Optional[float] = None,
+    ) -> NodeRef:
+        """3D isometric tensor cuboid/multi-slice stack, horizontal Morandi cylinder, or tapered prism."""
+        self._claim_id(id)
+        tok = self.role_style(role)
+        fill_c = fill if fill is not None else tok["fill"]
+        stroke_c = stroke if stroke is not None else tok["stroke"]
+        font_c = tok["font"]
+        fsize = font_size if font_size is not None else self._fsize("L3_edge", 12.5)
+        top_c = _adjust_hex_luminance(fill_c, 0.08)
+        side_c = _adjust_hex_luminance(fill_c, -0.10)
+        hi_c = _adjust_hex_luminance(fill_c, 0.11)
+        sh_kind = (shape or "cuboid").lower()
+        sw_3d = max(0.9, min(1.25, self.profile.get("default_stroke_width", 1.2) * 0.85))
+        pad = 1.0
+        vw, vh = max(12.0, float(w)), max(12.0, float(h))
+        elems: List[str] = []
+
+        def _cuboid_faces(fx: float, fy: float, fw: float, fh: float, dx: float, dy: float, base_f: str) -> str:
+            t_col = _adjust_hex_luminance(base_f, 0.08)
+            s_col = _adjust_hex_luminance(base_f, -0.10)
+            top_pts = f"{fx:.2f},{fy:.2f} {fx + dx:.2f},{fy - dy:.2f} {fx + fw + dx:.2f},{fy - dy:.2f} {fx + fw:.2f},{fy:.2f}"
+            side_pts = f"{fx + fw:.2f},{fy:.2f} {fx + fw + dx:.2f},{fy - dy:.2f} {fx + fw + dx:.2f},{fy + fh - dy:.2f} {fx + fw:.2f},{fy + fh:.2f}"
+            front_pts = f"{fx:.2f},{fy:.2f} {fx + fw:.2f},{fy:.2f} {fx + fw:.2f},{fy + fh:.2f} {fx:.2f},{fy + fh:.2f}"
+            return (
+                f'<polygon points="{top_pts}" fill="{t_col}" stroke="{stroke_c}" stroke-width="{sw_3d:.2f}" stroke-linejoin="round"/>'
+                f'<polygon points="{side_pts}" fill="{s_col}" stroke="{stroke_c}" stroke-width="{sw_3d:.2f}" stroke-linejoin="round"/>'
+                f'<polygon points="{front_pts}" fill="{base_f}" stroke="{stroke_c}" stroke-width="{sw_3d:.2f}" stroke-linejoin="round"/>'
+            )
+
+        lbl_box = (x, y, vw, vh)
+        if sh_kind == "cylinder":
+            rx = min(max(5.0, abs(depth) * 0.58), vw * 0.18)
+            ry = max(4.0, (vh - 2.0 * pad) / 2.0)
+            cy_c = vh / 2.0
+            x_l = pad + rx
+            x_r = vw - pad - rx
+            body_d = (
+                f"M {x_l:.2f},{cy_c - ry:.2f} L {x_r:.2f},{cy_c - ry:.2f} "
+                f"A {rx:.2f},{ry:.2f} 0 0 1 {x_r:.2f},{cy_c + ry:.2f} "
+                f"L {x_l:.2f},{cy_c + ry:.2f} A {rx:.2f},{ry:.2f} 0 0 1 {x_l:.2f},{cy_c - ry:.2f} Z"
+            )
+            hi_y1 = cy_c - ry * 0.72
+            hi_y2 = cy_c - ry * 0.25
+            lo_y1 = cy_c + ry * 0.42
+            lo_y2 = cy_c + ry * 0.85
+            elems.append(f'<path d="{body_d}" fill="{fill_c}" stroke="{stroke_c}" stroke-width="{sw_3d:.2f}" stroke-linejoin="round"/>')
+            elems.append(
+                f'<rect x="{x_l - rx * 0.45:.2f}" y="{hi_y1:.2f}" width="{max(2.0, x_r - x_l + rx * 0.2):.2f}" '
+                f'height="{max(1.0, hi_y2 - hi_y1):.2f}" rx="2" fill="{hi_c}" opacity="0.58"/>'
+            )
+            elems.append(
+                f'<rect x="{x_l - rx * 0.45:.2f}" y="{lo_y1:.2f}" width="{max(2.0, x_r - x_l + rx * 0.2):.2f}" '
+                f'height="{max(1.0, lo_y2 - lo_y1):.2f}" rx="2" fill="{side_c}" opacity="0.35"/>'
+            )
+            elems.append(f'<path d="{body_d}" fill="none" stroke="{stroke_c}" stroke-width="{sw_3d:.2f}" stroke-linejoin="round"/>')
+            elems.append(
+                f'<ellipse cx="{x_r:.2f}" cy="{cy_c:.2f}" rx="{rx:.2f}" ry="{ry:.2f}" '
+                f'fill="{side_c}" stroke="{stroke_c}" stroke-width="{sw_3d:.2f}"/>'
+            )
+            lbl_box = (x + rx * 0.35, y, max(12.0, vw - rx * 2.1), vh)
+        elif sh_kind == "prism":
+            n_sl = max(3, int(count) if count > 1 else 4)
+            taper_up = depth < 0
+            eff_dx = min(max(4.0, abs(depth) * 0.45), vw * 0.12)
+            eff_dy = min(max(3.5, abs(depth) * 0.36), vh * 0.14)
+            outer_bg = _blend_hex(fill_c, "#FFFFFF", 0.72)
+            h_start = (vh - 2 * pad) * (0.48 if taper_up else 0.92)
+            h_end = (vh - 2 * pad) * (0.92 if taper_up else 0.48)
+            cy_m = vh / 2.0
+            outer_pts = (
+                f"{pad:.2f},{cy_m - h_start / 2:.2f} {vw - pad:.2f},{cy_m - h_end / 2:.2f} "
+                f"{vw - pad:.2f},{cy_m + h_end / 2:.2f} {pad:.2f},{cy_m + h_start / 2:.2f}"
+            )
+            elems.append(
+                f'<polygon points="{outer_pts}" fill="{outer_bg}" fill-opacity="0.55" '
+                f'stroke="{stroke_c}" stroke-width="0.95" stroke-dasharray="4 3" stroke-linejoin="round"/>'
+            )
+            inner_l = pad + 6.0
+            inner_w = max(16.0, vw - 2 * pad - 12.0 - eff_dx)
+            sl_gap = min(gap, max(3.0, inner_w * 0.08))
+            sl_w = max(5.0, (inner_w - (n_sl - 1) * sl_gap) / n_sl)
+            for idx in range(n_sl):
+                frac = idx / max(1, n_sl - 1)
+                sh_i = max(12.0, h_start + (h_end - h_start) * frac - eff_dy)
+                fx_i = inner_l + idx * (sl_w + sl_gap)
+                fy_i = cy_m - sh_i / 2.0 + eff_dy * 0.5
+                shade = _adjust_hex_luminance(fill_c, (frac - 0.5) * 0.08)
+                elems.append(_cuboid_faces(fx_i, fy_i, sl_w, sh_i, eff_dx, eff_dy, shade))
+            lbl_box = (x, y, vw, vh)
+        else:  # "cuboid"
+            n_sl = max(1, int(count))
+            eff_dx = min(max(4.0, abs(depth) * 0.72), vw * (0.34 if n_sl == 1 else 0.20))
+            eff_dy = min(max(4.0, abs(depth) * 0.56), vh * 0.28)
+            fh = max(10.0, vh - eff_dy - 2.0 * pad)
+            fy = pad + eff_dy
+            if n_sl == 1:
+                fw = max(10.0, vw - eff_dx - 2.0 * pad)
+                elems.append(_cuboid_faces(pad, fy, fw, fh, eff_dx, eff_dy, fill_c))
+                lbl_box = (x + pad, y + fy, fw, fh)
+            else:
+                avail_w = max(12.0, vw - eff_dx - 2.0 * pad)
+                eff_gap = min(float(gap), max(2.0, avail_w / (n_sl * 2.5)))
+                sl_w = max(5.0, (avail_w - (n_sl - 1) * eff_gap) / n_sl)
+                for idx in range(n_sl):
+                    fx_i = pad + idx * (sl_w + eff_gap)
+                    shade = _adjust_hex_luminance(fill_c, (idx / max(1, n_sl - 1) - 0.5) * 0.06)
+                    elems.append(_cuboid_faces(fx_i, fy, sl_w, fh, eff_dx, eff_dy, shade))
+                lbl_box = (x + pad, y + fy, avail_w, fh)
+
+        svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {_fmt(vw)} {_fmt(vh)}">' + "".join(elems) + "</svg>"
+        uri = "data:image/svg+xml," + urllib.parse.quote(svg, safe="")
+        owned: List[Dict[str, Any]] = [
+            self._v(id, x, y, vw, vh, "rounded=0;fillColor=none;strokeColor=none;"),
+            self._img(self._sub_id(id, "vol"), x, y, vw, vh, uri, aspect_fixed=False),
+        ]
+        if label:
+            lx, ly, lw, lh = lbl_box
+            owned.append(
+                self._txt(
+                    self._sub_id(id, "lbl"),
+                    lx,
+                    ly,
+                    lw,
+                    lh,
+                    label,
+                    size=fsize,
+                    bold=bool(self.profile.get("default_bold", True)),
+                    color=font_c,
+                    extra={"horizontal": 0} if vertical_label else None,
+                )
+            )
+        if dim_labels:
+            dims = list(dim_labels)
+            dim_sz = max(10.5, fsize - 1.0)
+            if len(dims) >= 1 and dims[0]:
+                owned.append(
+                    self._txt(
+                        self._sub_id(id, "dim_h"),
+                        x - 32.0,
+                        y + vh * 0.15,
+                        28.0,
+                        vh * 0.75,
+                        str(dims[0]),
+                        size=dim_sz,
+                        align="right",
+                        color=self.profile["text_primary"],
+                    )
+                )
+            if len(dims) >= 2 and dims[1]:
+                owned.append(
+                    self._txt(
+                        self._sub_id(id, "dim_w"),
+                        x,
+                        y + vh + 1.0,
+                        vw,
+                        18.0,
+                        str(dims[1]),
+                        size=dim_sz,
+                        valign="top",
+                        color=self.profile["text_primary"],
+                    )
+                )
+            if len(dims) >= 3 and dims[2]:
+                owned.append(
+                    self._txt(
+                        self._sub_id(id, "dim_c"),
+                        x + vw - 14.0,
+                        y - 16.0,
+                        36.0,
+                        16.0,
+                        str(dims[2]),
+                        size=dim_sz,
+                        align="left",
+                        valign="bottom",
+                        color=self.profile["text_primary"],
+                    )
+                )
+        return self._reg(NodeRef(id, x, y, vw, vh, _owned_cells=owned))
+
+    def bowtie_adapter(
+        self,
+        id: str,
+        x: float,
+        y: float,
+        w: float,
+        h: float,
+        orientation: str = "horizontal",
+        left_label: str = "",
+        right_label: str = "",
+        bottleneck_label: str = "",
+        role: str = "primary",
+        fill: Optional[str] = None,
+        stroke: Optional[str] = None,
+        font_size: Optional[float] = None,
+    ) -> NodeRef:
+        """Symmetric LoRA / bottleneck adapter hourglass (large labeled or compact status glyph)."""
+        self._claim_id(id)
+        tok = self.role_style(role)
+        fill_c = fill if fill is not None else tok["fill"]
+        fill_c2 = _adjust_hex_luminance(fill_c, 0.05) if (left_label or right_label) else fill_c
+        stroke_c = stroke if stroke is not None else tok["stroke"]
+        font_c = tok["font"]
+        fsize = font_size if font_size is not None else self._fsize("L3_edge", 12.0)
+        sw_b = max(1.0, min(1.5, self.profile.get("default_stroke_width", 1.25)))
+        vw, vh = max(16.0, float(w)), max(16.0, float(h))
+        pad = 1.2
+        is_vert = (orientation or "horizontal").lower().startswith("v")
+        has_mid = bool(bottleneck_label) and ((vh if is_vert else vw) >= 68.0)
+        mid_span = 14.0 if has_mid else 0.0
+
+        elems: List[str] = []
+        if not is_vert:
+            cx_m = vw / 2.0
+            half_mid = mid_span / 2.0
+            waist_h = max(6.0, (vh - 2 * pad) * 0.34)
+            wy1, wy2 = (vh - waist_h) / 2.0, (vh + waist_h) / 2.0
+            p_left = f"{pad:.2f},{pad:.2f} {cx_m - half_mid:.2f},{wy1:.2f} {cx_m - half_mid:.2f},{wy2:.2f} {pad:.2f},{vh - pad:.2f}"
+            p_right = f"{vw - pad:.2f},{pad:.2f} {cx_m + half_mid:.2f},{wy1:.2f} {cx_m + half_mid:.2f},{wy2:.2f} {vw - pad:.2f},{vh - pad:.2f}"
+            elems.append(f'<polygon points="{p_left}" fill="{fill_c}" stroke="{stroke_c}" stroke-width="{sw_b:.2f}" stroke-linejoin="round"/>')
+            elems.append(f'<polygon points="{p_right}" fill="{fill_c2}" stroke="{stroke_c}" stroke-width="{sw_b:.2f}" stroke-linejoin="round"/>')
+            if has_mid:
+                mid_bg = _blend_hex(fill_c, "#FFFFFF", 0.55)
+                elems.append(
+                    f'<rect x="{cx_m - half_mid:.2f}" y="{wy1:.2f}" width="{mid_span:.2f}" height="{waist_h:.2f}" '
+                    f'fill="{mid_bg}" stroke="{stroke_c}" stroke-width="{sw_b:.2f}"/>'
+                )
+        else:
+            cy_m = vh / 2.0
+            half_mid = mid_span / 2.0
+            waist_w = max(6.0, (vw - 2 * pad) * 0.34)
+            if has_mid and _visible_text_len(bottleneck_label) >= 2:
+                waist_w = max(waist_w, min((vw - 2 * pad) * 0.62, _visible_text_len(bottleneck_label) * 7.2 + 10.0))
+            wx1, wx2 = (vw - waist_w) / 2.0, (vw + waist_w) / 2.0
+            p_top = f"{pad:.2f},{pad:.2f} {vw - pad:.2f},{pad:.2f} {wx2:.2f},{cy_m - half_mid:.2f} {wx1:.2f},{cy_m - half_mid:.2f}"
+            p_bot = f"{wx1:.2f},{cy_m + half_mid:.2f} {wx2:.2f},{cy_m + half_mid:.2f} {vw - pad:.2f},{vh - pad:.2f} {pad:.2f},{vh - pad:.2f}"
+            elems.append(f'<polygon points="{p_top}" fill="{fill_c}" stroke="{stroke_c}" stroke-width="{sw_b:.2f}" stroke-linejoin="round"/>')
+            elems.append(f'<polygon points="{p_bot}" fill="{fill_c2}" stroke="{stroke_c}" stroke-width="{sw_b:.2f}" stroke-linejoin="round"/>')
+            if has_mid:
+                mid_bg = _blend_hex(fill_c, "#FFFFFF", 0.55)
+                elems.append(
+                    f'<rect x="{wx1:.2f}" y="{cy_m - half_mid:.2f}" width="{waist_w:.2f}" height="{mid_span:.2f}" '
+                    f'fill="{mid_bg}" stroke="{stroke_c}" stroke-width="{sw_b:.2f}"/>'
+                )
+
+        svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {_fmt(vw)} {_fmt(vh)}">' + "".join(elems) + "</svg>"
+        uri = "data:image/svg+xml," + urllib.parse.quote(svg, safe="")
+        owned: List[Dict[str, Any]] = [
+            self._v(id, x, y, vw, vh, "rounded=0;fillColor=none;strokeColor=none;"),
+            self._img(self._sub_id(id, "bt"), x, y, vw, vh, uri, aspect_fixed=False),
+        ]
+        if not is_vert:
+            half_w = (vw - mid_span) / 2.0
+            if left_label:
+                owned.append(self._txt(self._sub_id(id, "llbl"), x + 2, y, max(16.0, half_w - 4), vh, left_label, size=fsize, color=font_c))
+            if right_label:
+                owned.append(self._txt(self._sub_id(id, "rlbl"), x + vw - half_w + 2, y, max(16.0, half_w - 4), vh, right_label, size=fsize, color=font_c))
+            if bottleneck_label:
+                if has_mid and _visible_text_len(bottleneck_label) <= 3:
+                    owned.append(self._txt(self._sub_id(id, "mlbl"), x + (vw - 24) / 2.0, y, 24.0, vh, bottleneck_label, size=max(10.0, fsize - 1.5), color=font_c))
+                else:
+                    owned.append(self._txt(self._sub_id(id, "mlbl"), x + (vw - 56) / 2.0, y + vh + 1, 56.0, 18.0, bottleneck_label, size=max(10.5, fsize - 1.0), valign="top", color=self.profile["text_primary"]))
+        else:
+            half_h = (vh - mid_span) / 2.0
+            if left_label:
+                owned.append(self._txt(self._sub_id(id, "llbl"), x, y + 2, vw, max(14.0, half_h - 4), left_label, size=fsize, color=font_c))
+            if right_label:
+                owned.append(self._txt(self._sub_id(id, "rlbl"), x, y + vh - half_h + 2, vw, max(14.0, half_h - 4), right_label, size=fsize, color=font_c))
+            if bottleneck_label:
+                if has_mid and _visible_text_len(bottleneck_label) <= 4:
+                    owned.append(self._txt(self._sub_id(id, "mlbl"), x, y + (vh - 18) / 2.0, vw, 18.0, bottleneck_label, size=max(10.0, fsize - 1.5), color=font_c))
+                else:
+                    owned.append(self._txt(self._sub_id(id, "mlbl"), x + vw + 3, y + (vh - 18) / 2.0, 48.0, 18.0, bottleneck_label, size=max(10.5, fsize - 1.0), align="left", color=self.profile["text_primary"]))
+        return self._reg(NodeRef(id, x, y, vw, vh, _owned_cells=owned))
+
+    def chevron_step(
+        self,
+        id: str,
+        label: str,
+        x: float,
+        y: float,
+        w: float,
+        h: float,
+        tip: float = 14,
+        role: str = "primary",
+        fill: Optional[str] = None,
+        stroke: Optional[str] = None,
+        font_size: Optional[float] = None,
+        bold: bool = False,
+        align: str = "left",
+    ) -> NodeRef:
+        """Chevron continual-task arrow block with crisp pointed right tip."""
+        self._claim_id(id)
+        tok = self.role_style(role)
+        fill_c = fill if fill is not None else tok["fill"]
+        stroke_c = stroke if stroke is not None else tok["stroke"]
+        font_c = tok["font"]
+        fsize = font_size if font_size is not None else self._fsize("L2_node", 13.5)
+        sw_c = max(1.0, self.profile.get("default_stroke_width", 1.25))
+        vw, vh = max(28.0, float(w)), max(20.0, float(h))
+        eff_tip = min(max(6.0, float(tip)), vw * 0.35)
+        pad = sw_c * 0.6 + 0.5
+        pts = (
+            f"{pad:.2f},{pad:.2f} {vw - eff_tip:.2f},{pad:.2f} {vw - pad:.2f},{vh / 2.0:.2f} "
+            f"{vw - eff_tip:.2f},{vh - pad:.2f} {pad:.2f},{vh - pad:.2f}"
+        )
+        svg = (
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {_fmt(vw)} {_fmt(vh)}">'
+            f'<polygon points="{pts}" fill="{fill_c}" stroke="{stroke_c}" stroke-width="{sw_c:.2f}" stroke-linejoin="round"/>'
+            "</svg>"
+        )
+        uri = "data:image/svg+xml," + urllib.parse.quote(svg, safe="")
+        owned: List[Dict[str, Any]] = [
+            self._v(id, x, y, vw, vh, "rounded=0;fillColor=none;strokeColor=none;"),
+            self._img(self._sub_id(id, "chv"), x, y, vw, vh, uri, aspect_fixed=False),
+        ]
+        if label:
+            owned.append(
+                self._txt(
+                    self._sub_id(id, "lbl"),
+                    x,
+                    y,
+                    vw,
+                    vh,
+                    label,
+                    size=fsize,
+                    bold=bold,
+                    align=align,
+                    color=font_c,
+                    extra={"spacingLeft": 10, "spacingRight": int(eff_tip + 6)},
+                )
+            )
+        return self._reg(NodeRef(id, x, y, vw, vh, _owned_cells=owned))
+
+    def node_chain(
+        self,
+        id: str,
+        x: float,
+        y: float,
+        nodes: Sequence[Union[str, Dict[str, Any]]],
+        style: str = "circles",
+        capsule_bg: Optional[str] = None,
+        node_size: float = 18,
+        gap: float = 14,
+        show_arrows: bool = True,
+        row_label: Optional[str] = None,
+        end_icon: Optional[str] = None,
+        font_size: Optional[float] = None,
+    ) -> NodeRef:
+        """Trajectory rollout strip, masked error chain (with salient star), or teacher-student chain."""
+        self._claim_id(id)
+        fsize = font_size if font_size is not None else self._fsize("L3_edge", 12.0)
+        parsed: List[Dict[str, Any]] = []
+        for nd in nodes:
+            if isinstance(nd, dict):
+                parsed.append(dict(nd))
+            else:
+                parsed.append({"color": str(nd)})
+
+        has_star = any(bool(p.get("star")) for p in parsed)
+        has_top_box = any(p.get("top_box") for p in parsed)
+        top_pad = 22.0 if has_top_box else (18.0 if has_star else 0.0)
+        nsz = float(node_size)
+        max_nsz = max((nsz * float(p.get("scale", 1.0)) for p in parsed), default=nsz)
+        cap_pad_x = 8.0 if capsule_bg else 0.0
+        cap_pad_y = 4.0 if capsule_bg else 0.0
+        row_lbl_w = (max(26.0, _visible_text_len(row_label) * fsize * 0.62 + 8.0) if row_label else 0.0)
+        end_sz = max(14.0, min(20.0, max_nsz + 2.0)) if end_icon else 0.0
+        end_gap = 8.0 if end_icon else 0.0
+
+        n = len(parsed)
+        chain_inner_w = sum(nsz * float(p.get("scale", 1.0)) for p in parsed) + max(0, n - 1) * float(gap)
+        track_w = chain_inner_w + 2.0 * cap_pad_x
+        track_h = max_nsz + 2.0 * cap_pad_y
+        total_w = row_lbl_w + track_w + end_gap + end_sz
+        total_h = top_pad + track_h
+
+        owned: List[Dict[str, Any]] = [
+            self._v(id, x, y, total_w, total_h, "rounded=0;fillColor=none;strokeColor=none;")
+        ]
+        track_x = x + row_lbl_w
+        track_y = y + top_pad
+        mid_y = track_y + track_h / 2.0
+
+        if row_label:
+            owned.append(
+                self._txt(
+                    self._sub_id(id, "rlbl"),
+                    x,
+                    track_y,
+                    row_lbl_w - 4.0,
+                    track_h,
+                    row_label,
+                    size=fsize,
+                    align="right",
+                    color=self.profile["text_primary"],
+                )
+            )
+
+        if capsule_bg:
+            owned.append(
+                self._v(
+                    self._sub_id(id, "cap"),
+                    track_x,
+                    track_y,
+                    track_w,
+                    track_h,
+                    {
+                        "rounded": 1,
+                        "arcSize": 50,
+                        "fillColor": capsule_bg,
+                        "strokeColor": "none",
+                    },
+                )
+            )
+
+        cur_x = track_x + cap_pad_x
+        node_boxes: List[Tuple[float, float, float, float]] = []
+        default_shape = "square" if (style or "").lower().startswith("sq") else "circle"
+
+        for idx, nd in enumerate(parsed):
+            d_i = nsz * float(nd.get("scale", 1.0))
+            nx = cur_x
+            ny = mid_y - d_i / 2.0
+            node_boxes.append((nx, ny, d_i, d_i))
+
+            col_spec = nd.get("fill") or nd.get("color") or "primary"
+            tok = self.role_style(str(col_spec))
+            fill_c = str(col_spec) if str(col_spec).startswith("#") else tok["fill"]
+            stroke_c = nd.get("stroke")
+            if stroke_c is None:
+                stroke_c = "#94A3B8" if nd.get("ghost") else (_adjust_hex_luminance(fill_c, -0.22) if capsule_bg else tok["stroke"])
+            sw_n = 1.0 if d_i <= 12 else 1.25
+            n_shape = (nd.get("shape") or default_shape).lower()
+            lbl = str(nd.get("label", ""))
+
+            if nd.get("hatched"):
+                h_bg = _blend_hex(fill_c, "#FFFFFF", 0.80)
+                h_stripe = "#CBD5E1" if lbl else "#94A3B8"
+                if n_shape == "square":
+                    h_uri = _build_hatched_svg_uri(d_i, d_i, h_bg, h_stripe, stripe_width=1.35, stripe_gap=4.2)
+                    owned.append(self._img(self._sub_id(id, f"nh{idx}"), nx, ny, d_i, d_i, h_uri, aspect_fixed=False))
+                    owned.append(self._v(self._sub_id(id, f"n{idx}"), nx, ny, d_i, d_i, {"rounded": 1, "absoluteArcSize": 1, "arcSize": 3, "fillColor": "none", "strokeColor": stroke_c, "strokeWidth": sw_n}))
+                else:
+                    h_uri = _build_hatched_circle_svg_uri(d_i, h_bg, h_stripe, stroke=stroke_c, stroke_width=sw_n, stripe_gap=4.4)
+                    owned.append(self._img(self._sub_id(id, f"n{idx}"), nx, ny, d_i, d_i, h_uri, aspect_fixed=True))
+                if lbl:
+                    owned.append(self._txt(self._sub_id(id, f"nl{idx}"), nx - 2, ny - 1, d_i + 4, d_i + 2, lbl, size=max(9.5, fsize - 1.5), color=self.profile["text_primary"]))
+            else:
+                st_n: Dict[str, Any] = {
+                    "whiteSpace": "wrap",
+                    "html": 1,
+                    "fillColor": fill_c,
+                    "strokeColor": stroke_c,
+                    "strokeWidth": sw_n,
+                    "dashed": 1 if nd.get("ghost") else 0,
+                    "dashPattern": "3 2" if nd.get("ghost") else None,
+                    "opacity": 48 if nd.get("ghost") else None,
+                    "fontSize": max(9.5, fsize - 1.5),
+                    "fontColor": nd.get("font_color") or tok["font"],
+                    "fontFamily": self.profile["font_family"],
+                }
+                if n_shape == "square":
+                    st_n.update({"rounded": 1, "absoluteArcSize": 1, "arcSize": 3})
+                else:
+                    st_n["ellipse"] = ""
+                owned.append(self._v(self._sub_id(id, f"n{idx}"), nx, ny, d_i, d_i, st_n, lbl))
+
+            if nd.get("star"):
+                star_sz = 14.0
+                s_uri = self._icon_uri("salient-star", None)
+                if s_uri:
+                    owned.append(self._img(self._sub_id(id, f"st{idx}"), nx + (d_i - star_sz) / 2.0, ny - star_sz - 2.0, star_sz, star_sz, s_uri))
+
+            if nd.get("top_box"):
+                tb = nd["top_box"]
+                tb_fill = tb if isinstance(tb, str) else (tb.get("color", fill_c) if isinstance(tb, dict) else fill_c)
+                tb_lbl = tb.get("label", "") if isinstance(tb, dict) else ""
+                tb_sz = max(9.0, min(13.0, d_i * 0.65))
+                tb_x = nx + (d_i - tb_sz) / 2.0
+                tb_y = ny - tb_sz - 7.0
+                owned.append(
+                    self._e(
+                        self._sub_id(id, f"tbs{idx}"),
+                        {"edgeStyle": "none", "endArrow": "none", "startArrow": "none", "strokeColor": stroke_c, "strokeWidth": 1.1},
+                        source_pt=(nx + d_i / 2.0, tb_y + tb_sz),
+                        target_pt=(nx + d_i / 2.0, ny),
+                    )
+                )
+                owned.append(
+                    self._v(
+                        self._sub_id(id, f"tb{idx}"),
+                        tb_x,
+                        tb_y,
+                        tb_sz,
+                        tb_sz,
+                        {
+                            "rounded": 1,
+                            "absoluteArcSize": 1,
+                            "arcSize": 2,
+                            "fillColor": tb_fill,
+                            "strokeColor": stroke_c,
+                            "strokeWidth": 1.0,
+                            "fontSize": 9,
+                            "fontColor": "#FFFFFF",
+                        },
+                        tb_lbl,
+                    )
+                )
+
+            cur_x += d_i + float(gap)
+
+        if show_arrows and n > 1:
+            arr_col = self.profile["edge_color"]
+            for idx in range(n - 1):
+                x0, _, w0, _ = node_boxes[idx]
+                x1, _, _, _ = node_boxes[idx + 1]
+                p_start = x0 + w0 + 1.5
+                p_end = x1 - 1.5
+                if p_end > p_start + 2.0:
+                    owned.append(
+                        self._e(
+                            self._sub_id(id, f"ar{idx}"),
+                            {
+                                "edgeStyle": "none",
+                                "endArrow": "blockThin",
+                                "endFill": 1,
+                                "endSize": 4,
+                                "startArrow": "none",
+                                "strokeColor": arr_col,
+                                "strokeWidth": 1.15,
+                            },
+                            source_pt=(p_start, mid_y),
+                            target_pt=(p_end, mid_y),
+                        )
+                    )
+
+        if end_icon:
+            e_uri = self._icon_uri(end_icon, None)
+            if e_uri:
+                owned.append(
+                    self._img(
+                        self._sub_id(id, "end"),
+                        track_x + track_w + end_gap,
+                        mid_y - end_sz / 2.0,
+                        end_sz,
+                        end_sz,
+                        e_uri,
+                    )
+                )
+
+        return self._reg(NodeRef(id, x, y, total_w, total_h, meta={"node_boxes": node_boxes}, _owned_cells=owned))
+
+    def mini_sparkplot(
+        self,
+        id: str,
+        x: float,
+        y: float,
+        w: float,
+        h: float,
+        kind: str = "bar",
+        values: Optional[Sequence[Any]] = None,
+        colors: Optional[Sequence[str]] = None,
+        spans: Optional[Sequence[Any]] = None,
+        title: Optional[str] = None,
+        x_label: Optional[str] = None,
+        y_label: Optional[str] = None,
+        stroke: str = "#1F2937",
+        fill: str = "#FFFFFF",
+        font_size: Optional[float] = None,
+    ) -> NodeRef:
+        """Crisp inline micro-plot supporting bar, sigmoid, gaussian, decision_spans, and waveform."""
+        self._claim_id(id)
+        fsize = font_size if font_size is not None else self._fsize("L4_card", 11.0)
+        k_mode = (kind or "bar").lower()
+        vw, vh = max(36.0, float(w)), max(28.0, float(h))
+        title_h = max(16.0, fsize + 5.0) if title else 0.0
+        xlbl_h = max(14.0, fsize + 3.0) if x_label else 0.0
+        ylbl_w = max(16.0, _visible_text_len(y_label) * fsize * 0.55 + 4.0) if y_label else 0.0
+
+        px = x + ylbl_w
+        py = y + title_h
+        pw = max(24.0, vw - ylbl_w)
+        ph = max(20.0, vh - title_h - xlbl_h)
+
+        owned: List[Dict[str, Any]] = [
+            self._v(id, x, y, vw, vh, "rounded=0;fillColor=none;strokeColor=none;")
+        ]
+        if fill and fill != "none":
+            is_sharp = self.profile.get("corner_mode") == "sharp"
+            owned.append(
+                self._v(
+                    self._sub_id(id, "bg"),
+                    px,
+                    py,
+                    pw,
+                    ph,
+                    {
+                        "rounded": 0 if is_sharp else 1,
+                        "absoluteArcSize": None if is_sharp else 1,
+                        "arcSize": None if is_sharp else 6,
+                        "fillColor": fill,
+                        "strokeColor": _blend_hex(stroke, "#FFFFFF", 0.55),
+                        "strokeWidth": 1.0,
+                    },
+                )
+            )
+
+        pad_l, pad_r, pad_t, pad_b = 7.0, 6.0, 6.0, 6.0
+        ax_x0, ax_x1 = pad_l, pw - pad_r
+        ax_y0, ax_y1 = pad_t, ph - pad_b
+        inner_w = max(8.0, ax_x1 - ax_x0)
+        inner_h = max(8.0, ax_y1 - ax_y0)
+        elems: List[str] = []
+        span_labels_to_draw: List[Tuple[float, float, float, float, str]] = []
+
+        if k_mode == "bar":
+            vals = [max(0.0, float(v)) for v in (values or [0.32, 0.85, 0.52, 0.94, 0.40])]
+            vmax = max(vals) or 1.0
+            n = len(vals)
+            slot = inner_w / max(1, n)
+            bw = max(3.0, slot * 0.66)
+            elems.append(f'<path d="M {ax_x0:.1f},{ax_y0:.1f} V {ax_y1:.1f} H {ax_x1:.1f}" fill="none" stroke="{stroke}" stroke-width="1.2" stroke-linecap="round"/>')
+            def_col = colors[0] if (colors and len(colors) == 1) else "#5B8FC9"
+            for i, v in enumerate(vals):
+                bh = max(2.0, (v / vmax) * (inner_h - 3.0))
+                bx = ax_x0 + i * slot + (slot - bw) / 2.0
+                by = ax_y1 - bh
+                bc = colors[i] if (colors and i < len(colors)) else def_col
+                elems.append(f'<rect x="{bx:.2f}" y="{by:.2f}" width="{bw:.2f}" height="{bh:.2f}" rx="1.2" fill="{bc}"/>')
+        elif k_mode == "sigmoid":
+            curve_col = (colors[0] if colors else "#3B6E9C")
+            mid_y = ax_y0 + inner_h * 0.5
+            elems.append(f'<path d="M {ax_x0:.1f},{ax_y0:.1f} V {ax_y1:.1f} H {ax_x1:.1f}" fill="none" stroke="{stroke}" stroke-width="1.15" stroke-linecap="round"/>')
+            elems.append(f'<line x1="{ax_x0:.1f}" y1="{mid_y:.1f}" x2="{ax_x1:.1f}" y2="{mid_y:.1f}" stroke="#94A3B8" stroke-width="1.0" stroke-dasharray="3 2.5"/>')
+            pts: List[str] = []
+            for k in range(25):
+                t = k / 24.0
+                z = (t - 0.5) * 10.0
+                sv = 1.0 / (1.0 + math.exp(-z))
+                sx = ax_x0 + t * inner_w
+                sy = ax_y1 - (0.08 + 0.84 * sv) * inner_h
+                pts.append(f"{sx:.2f},{sy:.2f}")
+            elems.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="{curve_col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>')
+            elems.append(f'<circle cx="{ax_x0 + inner_w * 0.5:.2f}" cy="{mid_y:.2f}" r="2.2" fill="{curve_col}"/>')
+        elif k_mode == "gaussian":
+            curve_col = (colors[0] if colors else "#0D9488")
+            area_col = _blend_hex(curve_col, "#FFFFFF", 0.72)
+            pts_c: List[str] = []
+            for k in range(29):
+                t = k / 28.0
+                z = (t - 0.5) * 6.0
+                gv = math.exp(-0.5 * z * z)
+                sx = ax_x0 + t * inner_w
+                sy = ax_y1 - gv * (inner_h - 3.0)
+                pts_c.append(f"{sx:.2f},{sy:.2f}")
+            poly_pts = f"{ax_x0:.2f},{ax_y1:.2f} " + " ".join(pts_c) + f" {ax_x1:.2f},{ax_y1:.2f}"
+            elems.append(f'<polygon points="{poly_pts}" fill="{area_col}" opacity="0.85"/>')
+            elems.append(f'<line x1="{ax_x0 + inner_w * 0.5:.2f}" y1="{ax_y0 + 2:.2f}" x2="{ax_x0 + inner_w * 0.5:.2f}" y2="{ax_y1:.2f}" stroke="{curve_col}" stroke-width="1.0" stroke-dasharray="2.5 2"/>')
+            elems.append(f'<polyline points="{" ".join(pts_c)}" fill="none" stroke="{curve_col}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>')
+            elems.append(f'<line x1="{ax_x0:.1f}" y1="{ax_y1:.1f}" x2="{ax_x1:.1f}" y2="{ax_y1:.1f}" stroke="{stroke}" stroke-width="1.15" stroke-linecap="round"/>')
+        elif k_mode == "decision_spans":
+            # Gold #5 AlignOPSD signature: continuous multi-peak curve + vertical red cut lines + contiguous S_1..S_4 ribbon.
+            rib_h = max(13.0, inner_h * 0.30)
+            curve_h = max(12.0, inner_h - rib_h - 4.0)
+            curve_y1 = ax_y0 + curve_h
+            rib_y = curve_y1 + 4.0
+            raw_spans = list(spans) if spans else [
+                ("S1", 0.24, "#6BB5A8"),
+                ("S2", 0.28, "#7FA6D6"),
+                ("S3", 0.26, "#A78BC9"),
+                ("S4", 0.22, "#D8B384"),
+            ]
+            parsed_spans: List[Tuple[str, float, str]] = []
+            for idx_s, sp in enumerate(raw_spans):
+                if isinstance(sp, dict):
+                    parsed_spans.append((str(sp.get("label", f"S{idx_s + 1}")), float(sp.get("weight", 1.0)), str(sp.get("color", "#7FA6D6"))))
+                elif isinstance(sp, (tuple, list)):
+                    lbl_s = str(sp[0]) if len(sp) > 0 else f"S{idx_s + 1}"
+                    wt_s = float(sp[1]) if len(sp) > 1 else 1.0
+                    col_s = str(sp[2]) if len(sp) > 2 else "#7FA6D6"
+                    parsed_spans.append((lbl_s, wt_s, col_s))
+                else:
+                    parsed_spans.append((str(sp), 1.0, "#7FA6D6"))
+            tot_w = sum(max(0.05, s[1]) for s in parsed_spans) or 1.0
+
+            if values and len(values) >= 2:
+                ys = [float(v) for v in values]
+                ymin, ymax = min(ys), max(ys)
+                yrng = (ymax - ymin) or 1.0
+                pts_d = [
+                    f"{ax_x0 + (i / (len(ys) - 1)) * inner_w:.2f},{curve_y1 - ((v - ymin) / yrng) * (curve_h - 3.0) - 1.5:.2f}"
+                    for i, v in enumerate(ys)
+                ]
+            else:
+                pts_d = []
+                for k in range(37):
+                    t = k / 36.0
+                    v = (
+                        0.15
+                        + 0.72 * math.exp(-((t - 0.24) / 0.08) ** 2)
+                        + 0.85 * math.exp(-((t - 0.52) / 0.09) ** 2)
+                        + 0.68 * math.exp(-((t - 0.78) / 0.08) ** 2)
+                    )
+                    v = min(1.0, v)
+                    pts_d.append(f"{ax_x0 + t * inner_w:.2f},{curve_y1 - v * (curve_h - 3.0) - 1.0:.2f}")
+            curve_col = (colors[0] if colors else "#475569")
+            area_c = _blend_hex(curve_col, "#FFFFFF", 0.82)
+            elems.append(f'<polygon points="{ax_x0:.2f},{curve_y1:.2f} {" ".join(pts_d)} {ax_x1:.2f},{curve_y1:.2f}" fill="{area_c}"/>')
+            elems.append(f'<polyline points="{" ".join(pts_d)}" fill="none" stroke="{curve_col}" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>')
+            elems.append(f'<line x1="{ax_x0:.1f}" y1="{curve_y1:.1f}" x2="{ax_x1:.1f}" y2="{curve_y1:.1f}" stroke="{stroke}" stroke-width="1.0"/>')
+
+            cur_sx = ax_x0
+            for idx_s, (lbl_s, wt_s, col_s) in enumerate(parsed_spans):
+                seg_w = (max(0.05, wt_s) / tot_w) * inner_w
+                elems.append(f'<rect x="{cur_sx:.2f}" y="{rib_y:.2f}" width="{seg_w:.2f}" height="{rib_h:.2f}" fill="{col_s}" stroke="#FFFFFF" stroke-width="0.9"/>')
+                if lbl_s:
+                    span_labels_to_draw.append((px + cur_sx, py + rib_y, seg_w, rib_h, lbl_s))
+                if idx_s > 0:
+                    elems.append(f'<line x1="{cur_sx:.2f}" y1="{ax_y0:.2f}" x2="{cur_sx:.2f}" y2="{curve_y1:.2f}" stroke="#DC2626" stroke-width="1.15" stroke-dasharray="3 2"/>')
+                cur_sx += seg_w
+        else:  # "waveform"
+            mid_y = ax_y0 + inner_h * 0.5
+            elems.append(f'<line x1="{ax_x0:.1f}" y1="{mid_y:.1f}" x2="{ax_x1:.1f}" y2="{mid_y:.1f}" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="2.5 2"/>')
+            series_list: List[List[float]] = []
+            if values:
+                if isinstance(values[0], (list, tuple)):
+                    series_list = [[float(v) for v in seq] for seq in values if seq]
+                else:
+                    series_list = [[float(v) for v in values]]
+            else:
+                series_list = [[math.sin(k * 0.55) * 0.65 + math.cos(k * 1.15) * 0.30 for k in range(25)]]
+            all_v = [v for seq in series_list for v in seq]
+            vmin, vmax = min(all_v), max(all_v)
+            vrng = (vmax - vmin) or 1.0
+            def_cols = list(colors) if colors else ["#2563EB", "#DC2626", "#0D9488"]
+            for s_idx, seq in enumerate(series_list):
+                scol = def_cols[s_idx % len(def_cols)]
+                wpts = [
+                    f"{ax_x0 + (i / max(1, len(seq) - 1)) * inner_w:.2f},{ax_y1 - ((v - vmin) / vrng) * (inner_h - 4.0) - 2.0:.2f}"
+                    for i, v in enumerate(seq)
+                ]
+                elems.append(f'<polyline points="{" ".join(wpts)}" fill="none" stroke="{scol}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>')
+
+        svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {_fmt(pw)} {_fmt(ph)}">' + "".join(elems) + "</svg>"
+        uri = "data:image/svg+xml," + urllib.parse.quote(svg, safe="")
+        owned.append(self._img(self._sub_id(id, "plt"), px, py, pw, ph, uri, aspect_fixed=False))
+
+        for s_idx, (sx, sy, sw_s, sh_s, s_lbl) in enumerate(span_labels_to_draw):
+            owned.append(
+                self._txt(
+                    self._sub_id(id, f"sp{s_idx}"),
+                    sx,
+                    sy,
+                    sw_s,
+                    sh_s,
+                    s_lbl,
+                    size=max(9.5, fsize - 1.0),
+                    bold=True,
+                    color="#FFFFFF",
+                )
+            )
+        if title:
+            owned.append(self._txt(self._sub_id(id, "title"), px, y, pw, title_h, title, size=fsize, bold=True, valign="bottom", color=self.profile["text_primary"]))
+        if x_label:
+            owned.append(self._txt(self._sub_id(id, "xlbl"), px, py + ph + 1, pw, xlbl_h, x_label, size=max(9.5, fsize - 1.0), valign="top", color=self.profile["text_secondary"]))
+        if y_label:
+            owned.append(self._txt(self._sub_id(id, "ylbl"), x, py, ylbl_w - 2, ph, y_label, size=max(9.5, fsize - 1.0), align="right", color=self.profile["text_secondary"]))
+
+        return self._reg(NodeRef(id, x, y, vw, vh, _owned_cells=owned))
+
+    def residual_skip(
+        self,
+        id: str,
+        src: Union[NodeRef, str],
+        dst: Union[NodeRef, str],
+        op: str = "add",
+        side: str = "left",
+        offset: float = 28,
+        color: Optional[str] = None,
+        stroke_width: Optional[float] = None,
+        op_size: float = 18,
+        curved: bool = False,
+    ) -> NodeRef:
+        """Clean Transformer/Anthropic residual bypass rail with split dot and circled operator."""
+        self._claim_id(id)
+        s_ref = src if isinstance(src, NodeRef) else self._refs[str(src)]
+        t_ref = dst if isinstance(dst, NodeRef) else self._refs[str(dst)]
+        rcol = self.profile.get("semantic_arrows", {}).get(color or "", None) or color or self.profile["edge_color"]
+        rsw = stroke_width if stroke_width is not None else max(1.15, self.profile["default_stroke_width"])
+        sd = (side or "left").lower()
+        osz = float(op_size)
+        op_key = (op or "none").lower()
+        op_glyph = {
+            "add": "+",
+            "plus": "+",
+            "sub": "\u2212",
+            "minus": "\u2212",
+            "mul": "\u00d7",
+            "hadamard": "\u00b7",
+            "dot": "\u00b7",
+            "concat": "\u2016",
+        }.get(op_key, op if op_key != "none" else "")
+        has_op = bool(op_glyph)
+
+        eff_off = max(float(offset), (osz / 2.0 + 14.0) if has_op else 16.0)
+        if sd == "left":
+            rail_x = min(s_ref.x, t_ref.x) - eff_off
+            dot_pt = (s_ref.x, s_ref.cy)
+            op_c = (rail_x, t_ref.cy)
+            src_exit, dst_entry = (0.0, 0.5), (0.0, 0.5)
+            op_entry = (0.5, 0.0 if s_ref.cy <= t_ref.cy else 1.0)
+            op_exit = (1.0, 0.5)
+            wps = [(rail_x, s_ref.cy)]
+        elif sd == "right":
+            rail_x = max(s_ref.right, t_ref.right) + eff_off
+            dot_pt = (s_ref.right, s_ref.cy)
+            op_c = (rail_x, t_ref.cy)
+            src_exit, dst_entry = (1.0, 0.5), (1.0, 0.5)
+            op_entry = (0.5, 0.0 if s_ref.cy <= t_ref.cy else 1.0)
+            op_exit = (0.0, 0.5)
+            wps = [(rail_x, s_ref.cy)]
+        elif sd == "top":
+            rail_y = min(s_ref.y, t_ref.y) - eff_off
+            dot_pt = (s_ref.cx, s_ref.y)
+            op_c = (t_ref.cx, rail_y)
+            src_exit, dst_entry = (0.5, 0.0), (0.5, 0.0)
+            op_entry = (0.0 if s_ref.cx <= t_ref.cx else 1.0, 0.5)
+            op_exit = (0.5, 1.0)
+            wps = [(s_ref.cx, rail_y)]
+        else:  # "bottom"
+            rail_y = max(s_ref.bottom, t_ref.bottom) + eff_off
+            dot_pt = (s_ref.cx, s_ref.bottom)
+            op_c = (t_ref.cx, rail_y)
+            src_exit, dst_entry = (0.5, 1.0), (0.5, 1.0)
+            op_entry = (0.0 if s_ref.cx <= t_ref.cx else 1.0, 0.5)
+            op_exit = (0.5, 0.0)
+            wps = [(s_ref.cx, rail_y)]
+
+        owned: List[Dict[str, Any]] = [
+            self._v(
+                self._sub_id(id, "dot"),
+                dot_pt[0] - 2.5,
+                dot_pt[1] - 2.5,
+                5.0,
+                5.0,
+                {"ellipse": "", "fillColor": rcol, "strokeColor": rcol, "strokeWidth": 0.5},
+            )
+        ]
+
+        if has_op:
+            op_id = self._sub_id(id, "op")
+            owned.append(
+                self._v(
+                    op_id,
+                    op_c[0] - osz / 2.0,
+                    op_c[1] - osz / 2.0,
+                    osz,
+                    osz,
+                    {
+                        "ellipse": "",
+                        "whiteSpace": "wrap",
+                        "html": 1,
+                        "fillColor": "#FFFFFF",
+                        "strokeColor": rcol,
+                        "strokeWidth": max(1.2, rsw),
+                        "fontSize": max(12.0, osz * 0.78),
+                        "fontStyle": 1,
+                        "fontColor": rcol,
+                        "fontFamily": self.profile["math_font"],
+                    },
+                    op_glyph,
+                )
+            )
+            e1_st: Dict[str, Any] = {
+                "edgeStyle": "none" if curved else "orthogonalEdgeStyle",
+                "curved": 1 if curved else None,
+                "rounded": 1,
+                "strokeColor": rcol,
+                "strokeWidth": rsw,
+                "startArrow": "none",
+                "endArrow": "blockThin",
+                "endFill": 1,
+                "endSize": 5,
+                "exitX": _fmt(src_exit[0]),
+                "exitY": _fmt(src_exit[1]),
+                "exitDx": 0,
+                "exitDy": 0,
+                "entryX": _fmt(op_entry[0]),
+                "entryY": _fmt(op_entry[1]),
+                "entryDx": 0,
+                "entryDy": 0,
+            }
+            owned.append(
+                self._e(
+                    id,
+                    e1_st,
+                    source=s_ref.id,
+                    target=op_id,
+                    points=wps,
+                    explicit_exit=True,
+                    explicit_entry=True,
+                )
+            )
+            e2_st: Dict[str, Any] = {
+                "edgeStyle": "none",
+                "strokeColor": rcol,
+                "strokeWidth": rsw,
+                "startArrow": "none",
+                "endArrow": "blockThin",
+                "endFill": 1,
+                "endSize": 5,
+                "exitX": _fmt(op_exit[0]),
+                "exitY": _fmt(op_exit[1]),
+                "exitDx": 0,
+                "exitDy": 0,
+                "entryX": _fmt(dst_entry[0]),
+                "entryY": _fmt(dst_entry[1]),
+                "entryDx": 0,
+                "entryDy": 0,
+            }
+            owned.append(
+                self._e(
+                    self._sub_id(id, "into"),
+                    e2_st,
+                    source=op_id,
+                    target=t_ref.id,
+                    explicit_exit=True,
+                    explicit_entry=True,
+                )
+            )
+        else:
+            wps_direct = list(wps) + [op_c]
+            e_st: Dict[str, Any] = {
+                "edgeStyle": "none" if curved else "orthogonalEdgeStyle",
+                "curved": 1 if curved else None,
+                "rounded": 1,
+                "strokeColor": rcol,
+                "strokeWidth": rsw,
+                "startArrow": "none",
+                "endArrow": "blockThin",
+                "endFill": 1,
+                "endSize": 5,
+                "exitX": _fmt(src_exit[0]),
+                "exitY": _fmt(src_exit[1]),
+                "exitDx": 0,
+                "exitDy": 0,
+                "entryX": _fmt(dst_entry[0]),
+                "entryY": _fmt(dst_entry[1]),
+                "entryDx": 0,
+                "entryDy": 0,
+            }
+            owned.append(
+                self._e(
+                    id,
+                    e_st,
+                    source=s_ref.id,
+                    target=t_ref.id,
+                    points=wps_direct,
+                    explicit_exit=True,
+                    explicit_entry=True,
+                )
+            )
+
+        xs = [s_ref.x, s_ref.right, t_ref.x, t_ref.right, op_c[0] - osz / 2.0, op_c[0] + osz / 2.0]
+        ys = [s_ref.y, s_ref.bottom, t_ref.y, t_ref.bottom, op_c[1] - osz / 2.0, op_c[1] + osz / 2.0]
+        bx, by = min(xs), min(ys)
+        return self._reg(NodeRef(id, bx, by, max(4.0, max(xs) - bx), max(4.0, max(ys) - by), meta={"op_center": op_c}, _owned_cells=owned))
+
+    def block_arrow(
+        self,
+        id: str,
+        x: float,
+        y: float,
+        w: float,
+        h: float,
+        direction: str = "right",
+        fill: str = "#E8EEF8",
+        stroke: str = "#7F99C2",
+        stroke_width: float = 1.2,
+        label: str = "",
+        font_size: Optional[float] = None,
+    ) -> NodeRef:
+        """Clean hollow or soft-tinted macro transition block arrow (right, left, down, up)."""
+        self._claim_id(id)
+        fill_c = fill if (fill.startswith("#") or fill == "none") else self.role_style(fill)["fill"]
+        stroke_c = stroke if (stroke.startswith("#") or stroke == "none") else self.role_style(stroke)["stroke"]
+        fsize = font_size if font_size is not None else self._fsize("L3_edge", 12.0)
+        vw, vh = max(14.0, float(w)), max(14.0, float(h))
+        pad = stroke_width * 0.6 + 0.5
+        dcode = (direction or "right").lower()
+
+        if dcode in ("right", "left"):
+            head_l = min(vw * 0.42, max(10.0, vh * 0.68))
+            shaft_h = max(6.0, (vh - 2 * pad) * 0.54)
+            sy1, sy2 = (vh - shaft_h) / 2.0, (vh + shaft_h) / 2.0
+            if dcode == "right":
+                hx = vw - head_l
+                pts = f"{pad:.2f},{sy1:.2f} {hx:.2f},{sy1:.2f} {hx:.2f},{pad:.2f} {vw - pad:.2f},{vh / 2:.2f} {hx:.2f},{vh - pad:.2f} {hx:.2f},{sy2:.2f} {pad:.2f},{sy2:.2f}"
+                lbox = (x + pad, y, max(12.0, hx - pad + head_l * 0.35), vh)
+            else:
+                hx = head_l
+                pts = f"{vw - pad:.2f},{sy1:.2f} {hx:.2f},{sy1:.2f} {hx:.2f},{pad:.2f} {pad:.2f},{vh / 2:.2f} {hx:.2f},{vh - pad:.2f} {hx:.2f},{sy2:.2f} {vw - pad:.2f},{sy2:.2f}"
+                lbox = (x + hx * 0.65, y, max(12.0, vw - hx * 0.65 - pad), vh)
+        else:
+            head_l = min(vh * 0.42, max(10.0, vw * 0.68))
+            shaft_w = max(6.0, (vw - 2 * pad) * 0.54)
+            sx1, sx2 = (vw - shaft_w) / 2.0, (vw + shaft_w) / 2.0
+            if dcode == "down":
+                hy = vh - head_l
+                pts = f"{sx1:.2f},{pad:.2f} {sx2:.2f},{pad:.2f} {sx2:.2f},{hy:.2f} {vw - pad:.2f},{hy:.2f} {vw / 2:.2f},{vh - pad:.2f} {pad:.2f},{hy:.2f} {sx1:.2f},{hy:.2f}"
+                lbox = (x, y + pad, vw, max(12.0, hy - pad + head_l * 0.35))
+            else:
+                hy = head_l
+                pts = f"{sx1:.2f},{vh - pad:.2f} {sx2:.2f},{vh - pad:.2f} {sx2:.2f},{hy:.2f} {vw - pad:.2f},{hy:.2f} {vw / 2:.2f},{pad:.2f} {pad:.2f},{hy:.2f} {sx1:.2f},{hy:.2f}"
+                lbox = (x, y + hy * 0.65, vw, max(12.0, vh - hy * 0.65 - pad))
+
+        svg = (
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {_fmt(vw)} {_fmt(vh)}">'
+            f'<polygon points="{pts}" fill="{fill_c}" stroke="{stroke_c}" stroke-width="{stroke_width:.2f}" stroke-linejoin="round"/>'
+            "</svg>"
+        )
+        uri = "data:image/svg+xml," + urllib.parse.quote(svg, safe="")
+        owned: List[Dict[str, Any]] = [
+            self._v(id, x, y, vw, vh, "rounded=0;fillColor=none;strokeColor=none;"),
+            self._img(self._sub_id(id, "ba"), x, y, vw, vh, uri, aspect_fixed=False),
+        ]
+        if label:
+            owned.append(
+                self._txt(
+                    self._sub_id(id, "lbl"),
+                    lbox[0],
+                    lbox[1],
+                    lbox[2],
+                    lbox[3],
+                    label,
+                    size=fsize,
+                    bold=True,
+                    color=self.profile["text_primary"],
+                )
+            )
+        return self._reg(NodeRef(id, x, y, vw, vh, _owned_cells=owned))
+
+    def curly_brace(
+        self,
+        id: str,
+        x: float,
+        y: float,
+        w: float,
+        h: float,
+        side: str = "left",
+        label: str = "",
+        color: str = "#1F2937",
+        stroke_width: float = 1.4,
+        font_size: Optional[float] = None,
+        rotated: bool = False,
+    ) -> NodeRef:
+        """Smooth cubic-bezier mathematical curly brace with optional aligned label."""
+        self._claim_id(id)
+        sd = (side or "left").lower()
+        fsize = font_size if font_size is not None else self._fsize("L3_edge", 12.5)
+        vw, vh = max(12.0, float(w)), max(12.0, float(h))
+        owned: List[Dict[str, Any]] = [
+            self._v(id, x, y, vw, vh, "rounded=0;fillColor=none;strokeColor=none;")
+        ]
+
+        if sd in ("left", "right"):
+            is_left = sd == "left"
+            bw = min(16.0, max(10.0, vw * 0.30)) if label else vw
+            bx = (x + vw - bw) if is_left else x
+            lx = x if is_left else (x + bw + 4.0)
+            lw = max(16.0, vw - bw - 4.0)
+            p = stroke_width * 0.6 + 0.6
+            x_open = (bw - p) if is_left else p
+            x_tip = p if is_left else (bw - p)
+            x_mid = bw * 0.5
+            mid_y = vh / 2.0
+            curl = min(14.0, vh * 0.14)
+            path_d = (
+                f"M {x_open:.2f},{p:.2f} "
+                f"C {x_mid:.2f},{p:.2f} {x_mid:.2f},{p + curl * 0.6:.2f} {x_mid:.2f},{p + curl:.2f} "
+                f"L {x_mid:.2f},{mid_y - curl:.2f} "
+                f"C {x_mid:.2f},{mid_y - curl * 0.3:.2f} {x_mid:.2f},{mid_y:.2f} {x_tip:.2f},{mid_y:.2f} "
+                f"C {x_mid:.2f},{mid_y:.2f} {x_mid:.2f},{mid_y + curl * 0.3:.2f} {x_mid:.2f},{mid_y + curl:.2f} "
+                f"L {x_mid:.2f},{vh - p - curl:.2f} "
+                f"C {x_mid:.2f},{vh - p - curl * 0.6:.2f} {x_mid:.2f},{vh - p:.2f} {x_open:.2f},{vh - p:.2f}"
+            )
+            svg = (
+                f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {_fmt(bw)} {_fmt(vh)}">'
+                f'<path d="{path_d}" fill="none" stroke="{color}" stroke-width="{stroke_width:.2f}" stroke-linecap="round" stroke-linejoin="round"/>'
+                "</svg>"
+            )
+            uri = "data:image/svg+xml," + urllib.parse.quote(svg, safe="")
+            owned.append(self._img(self._sub_id(id, "cb"), bx, y, bw, vh, uri, aspect_fixed=False))
+            if label:
+                owned.append(
+                    self._txt(
+                        self._sub_id(id, "lbl"),
+                        lx,
+                        y,
+                        lw,
+                        vh,
+                        label,
+                        size=fsize,
+                        bold=False,
+                        align="center" if rotated else ("right" if is_left else "left"),
+                        color=color,
+                        extra={"horizontal": 0} if rotated else None,
+                    )
+                )
+        else:
+            is_top = sd == "top"
+            bh = min(16.0, max(10.0, vh * 0.38)) if label else vh
+            by = (y + vh - bh) if is_top else y
+            ly = y if is_top else (y + bh + 2.0)
+            lh = max(14.0, vh - bh - 2.0)
+            p = stroke_width * 0.6 + 0.6
+            y_open = (bh - p) if is_top else p
+            y_tip = p if is_top else (bh - p)
+            y_mid = bh * 0.5
+            mid_x = vw / 2.0
+            curl = min(14.0, vw * 0.14)
+            path_d = (
+                f"M {p:.2f},{y_open:.2f} "
+                f"C {p:.2f},{y_mid:.2f} {p + curl * 0.6:.2f},{y_mid:.2f} {p + curl:.2f},{y_mid:.2f} "
+                f"L {mid_x - curl:.2f},{y_mid:.2f} "
+                f"C {mid_x - curl * 0.3:.2f},{y_mid:.2f} {mid_x:.2f},{y_mid:.2f} {mid_x:.2f},{y_tip:.2f} "
+                f"C {mid_x:.2f},{y_mid:.2f} {mid_x + curl * 0.3:.2f},{y_mid:.2f} {mid_x + curl:.2f},{y_mid:.2f} "
+                f"L {vw - p - curl:.2f},{y_mid:.2f} "
+                f"C {vw - p - curl * 0.6:.2f},{y_mid:.2f} {vw - p:.2f},{y_mid:.2f} {vw - p:.2f},{y_open:.2f}"
+            )
+            svg = (
+                f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {_fmt(vw)} {_fmt(bh)}">'
+                f'<path d="{path_d}" fill="none" stroke="{color}" stroke-width="{stroke_width:.2f}" stroke-linecap="round" stroke-linejoin="round"/>'
+                "</svg>"
+            )
+            uri = "data:image/svg+xml," + urllib.parse.quote(svg, safe="")
+            owned.append(self._img(self._sub_id(id, "cb"), x, by, vw, bh, uri, aspect_fixed=False))
+            if label:
+                owned.append(
+                    self._txt(
+                        self._sub_id(id, "lbl"),
+                        x,
+                        ly,
+                        vw,
+                        lh,
+                        label,
+                        size=fsize,
+                        bold=False,
+                        valign="bottom" if is_top else "top",
+                        color=color,
+                    )
+                )
+
+        return self._reg(NodeRef(id, x, y, vw, vh, _owned_cells=owned))
+
+    # -----------------------------------------------------------------------
     # Icons, Connectors, Raw Escape Hatch
     # -----------------------------------------------------------------------
 
@@ -4024,6 +5750,14 @@ class Diagram:
         main = zone_ref.meta.get("main_cell") or (zone_ref._owned_cells[0] if zone_ref._owned_cells else None)
         if main is not None:
             main["x"], main["y"], main["w"], main["h"] = nx, ny, nw, nh
+        scell = zone_ref.meta.get("shadow_cell")
+        if scell is not None:
+            scell["x"], scell["y"], scell["w"], scell["h"] = nx + 2.0, ny + 3.0, nw, nh
+        bcell = zone_ref.meta.get("bar_cell")
+        if bcell is not None:
+            va = zone_ref.meta.get("title_va", "top")
+            bcell["x"] = nx + 14.0
+            bcell["y"] = (ny + 10.0) if va == "top" else (ny + nh - bcell["h"] - 10.0)
         tag = zone_ref.meta.get("tag_cell")
         if tag is not None:
             tag["x"] = (nx + 12) if zone_ref.meta.get("tag_side") == "left" else (nx + nw - tag["w"] - 12)

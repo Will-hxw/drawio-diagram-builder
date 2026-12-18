@@ -1,16 +1,16 @@
 # Contributing to `drawio-diagram-builder`
 
 Thank you for your interest in improving `drawio-diagram-builder`! We welcome
-contributions of multi-tone academic micro-icons, domain Surface Profiles,
-editable CCF-A `.drawio` examples, rendering fixes, and documentation
+contributions of multi-tone academic micro-icons, composable visual primitives,
+editable cross-domain `.drawio` examples, rendering fixes, and documentation
 refinements.
 
 ---
 
 ## 1. Development Environment & Running Tests
 
-All runtime scripts and tests rely strictly on **Python 3.8+ standard library**
-with **zero third-party pip packages**.
+All runtime scripts and tests rely strictly on the **Python 3.8+ standard
+library** with **zero third-party pip packages**.
 
 ```bash
 git clone https://github.com/Will-hxw/drawio-diagram-builder.git
@@ -28,42 +28,51 @@ python -B tests/test_suite.py -v
 
 ## 2. Core Engineering Invariants
 
-Please keep these repository invariants intact in every pull request (all
-enforced automatically by `tests/test_suite.py`):
+Please preserve these repository invariants in every pull request (verified
+automatically by `tests/test_suite.py` and `.github/workflows/ci.yml` on
+`ubuntu-latest` and `windows-latest` across Python `3.10` and `3.12` using
+`actions/checkout@v7` and `actions/setup-python@v7`):
 
 1. **Zero External Dependencies**: Files under
    `skills/drawio-diagram-builder/scripts/` and `tests/` must import Python
    standard library modules only (optional `PIL` fallback is allowed only where
    graceful degradation is preserved).
-2. **100% English Skill Core (`CJK = 0`)**: `skills/drawio-diagram-builder/SKILL.md`,
-   all `references/*.md`, `scripts/*.py` comments/docstrings,
+2. **100% English Skill Core (`CJK = 0`)**:
+   `skills/drawio-diagram-builder/SKILL.md`, all `references/*.md`,
+   `scripts/*.py` comments/docstrings,
    `skills/drawio-diagram-builder/assets/icons/manifest.json`,
    `skills/drawio-diagram-builder/assets/exemplars/manifest.json`,
-   `skill-meta.json`, and `agents/openai.yaml` must remain pure English.
-   Bilingual documentation belongs in root `README.md` / `README_zh.md`.
-3. **Lean Progressive-Disclosure Budget**: Keep `SKILL.md` concise (`<= 170`
-   lines and `<= 11,000` characters). Place detailed visual grammars, API
-   tables, and asset catalogs in `references/`.
-4. **Compact Visual Exemplar Assets**: Every exemplar registered in
-   `skills/drawio-diagram-builder/assets/exemplars/manifest.json` must exist on
-   disk and stay lightweight (`< 600 KB` per PNG) so the skill package stays
-   fast to install and inspect.
+   `skills/drawio-diagram-builder/skill-meta.json`, and
+   `skills/drawio-diagram-builder/agents/openai.yaml` must remain pure English.
+   Bilingual user documentation belongs in root `README.md` / `README_zh.md`.
+3. **Lean Progressive-Disclosure Budget**: Keep `SKILL.md` concise (`<= 165`
+   lines and `<= 10,500` characters; hard CI ceiling `170` lines / `11,000`
+   characters). Place detailed visual grammars, API references, and asset
+   catalogs in `references/`.
+4. **Compact Visual Exemplar Assets**: All **6 built-in visual exemplars** and
+   the `2x3` **Visual Inspiration Contact Sheet** (`inspiration_sheet.png`)
+   registered in `skills/drawio-diagram-builder/assets/exemplars/manifest.json`
+   must exist on disk, match the exact directory listing, and stay lightweight
+   (`< 600 KB` per PNG).
 5. **Zero False-Positive Structural Checks**: `sanitize_drawio.py` validates
    deterministic XML/ID/reference invariants only — never add heuristic
-   geometry/overlap/aesthetic rules to static validators.
+   geometry, overlap, or aesthetic rules to static validators.
 6. **Three-Way Version Parity**: Whenever releasing a new version, update
-   `VERSION`, `skill-meta.json`, and `SKILL.md` frontmatter `metadata.version`
+   `skills/drawio-diagram-builder/VERSION`,
+   `skills/drawio-diagram-builder/skill-meta.json`, and
+   `skills/drawio-diagram-builder/SKILL.md` frontmatter `metadata.version`
    together.
-7. **Zero Legacy Duplicate Directories**: Never commit duplicate asset trees,
-   temporary PNG tiles (`*_tile*.png`), `__pycache__/`, or local working corpora
-   (`_research_corpus/`).
+7. **Clean Repository Hygiene**: Never commit legacy duplicate asset trees,
+   obsolete showcase clones, temporary PNG tiles (`*_tile*.png`),
+   `__pycache__/`, or local working corpora (`_research_corpus/`).
 
 ---
 
-## 3. Adding a Multi-Tone Academic SVG Micro-Icon (50-Icon Spec)
+## 3. Adding a Multi-Tone Academic SVG Micro-Icon (80-Icon Spec)
 
-All **50** built-in icons in `skills/drawio-diagram-builder/assets/icons/<id>.svg`
-follow our unified **duotone academic flat** specification (`manifest.json`):
+All **80** built-in icons (`version: "2.1.0"`) in
+`skills/drawio-diagram-builder/assets/icons/<id>.svg` follow our unified
+**duotone academic flat** specification (`manifest.json`):
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
@@ -77,43 +86,52 @@ follow our unified **duotone academic flat** specification (`manifest.json`):
 ```
 
 - **Strict CI Constraints**:
-  - Exact `viewBox="0 0 24 24"` with `2px` safe margin (`[2..22]`) and
-    `stroke-width="1.75"` (`round` caps & joins).
-  - Native multi-tone duotone colors by default + at least one semantic
-    `data-tint="fill"|"stroke"|"both"` attribute for optional recoloring via
+  - Exact `viewBox="0 0 24 24"` with a `2px` safe margin (`[2..22]`) and
+    `stroke-width="1.75"` (`round` caps and joins).
+  - Native multi-tone duotone colors by default plus at least one semantic
+    `data-tint="fill"|"stroke"|"both"` attribute for selective recoloring via
     `d.icon(..., color="#RRGGBB")`.
   - File size `< 1.5 KB` (`1,536 B` hard CI cap; prefer `< 1.2 KB`), zero
     `<text>` elements, zero embedded raster `<image>`, zero external `http(s)://`
-    URLs, and designed for **direct corner mounting with zero white-circle cages**.
+    URLs, and designed for **direct corner mounting without white-circle cages**.
 - **Registry Parity**: Register every new icon in
-  `skills/drawio-diagram-builder/assets/icons/manifest.json` (incrementing
-  `count`) and list its exact `` `id` `` in
+  `skills/drawio-diagram-builder/assets/icons/manifest.json` (updating `count`
+  and category metadata) and list its exact `` `id` `` in
   `skills/drawio-diagram-builder/references/intake-and-assets.md`.
 
 ---
 
-## 4. Adding or Tuning a Surface Profile
+## 4. Extending Composable Design Axes & Starter Seeds
 
-Our **5 canonical Surface Profiles** (`vivid_academic`, `classic_serif_sharp`,
-`editorial_warm`, `clean_modern`, `crisp_systems`) eliminate monotonous
-template styling. Every profile added to or tuned in `scripts/drawio_kit.py`
-must satisfy our empirical visual invariants:
+`drawio-diagram-builder` treats publication aesthetics as **open composable
+design axes** rather than a closed list of fixed presets. In
+`skills/drawio-diagram-builder/scripts/drawio_kit.py`, our **8 starter seeds**
+(`vivid_academic`, `classic_serif_sharp`, `editorial_warm`, `clean_modern`,
+`crisp_systems`, `scholarly_minimalist`, `isometric_morandi`,
+`editorial_narrative`), non-mutating `theme_overrides`, and color-blind-safe
+`OKABE_ITO_PALETTE` allow agents and researchers to combine visual choices
+freely per manuscript.
 
-1. **Crisp Structural Ink**: Anchor boxes and edges with pure `#000000` or deep
-   ink (`#19212D`) at `1.4–1.8px` (or deliberate editorial semantic strokes),
-   never washed-out Slate (`#64748B`) 1.0px outlines.
-2. **Bimodal Color Separation**: Define ultra-pale `backing_colors` (`V > 0.94`,
-   borderless `backing_slab`) paired with high-clarity focal `roles` (`primary`,
-   `secondary`, `accent`, `success`, `neutral`, `danger`, `zone`, `zone_warm`,
-   `zone_cool`, `zone_green`, `card`, `code`).
-3. **Polarized Corners & Distinct Typography**: Commit cleanly to `sharp`
-   (`0px`/`4px`), `apple` (`16–18px`), or `pill` (`50%`) corners — never timid
-   `6–10px` defaults. Provide a genre-authentic `font_family`, mandatory
-   `math_font: "Times New Roman"`, `edge_label_bg: "none"`, and legible print
-   hierarchy (`font_scale["L1_panel"] >= 18`).
-4. **Backward Compatibility & Documentation**: Preserve all 6 legacy aliases in
-   `LEGACY_PROFILE_ALIASES` and document exact HEX tokens, fonts, and domain
-   routing in `skills/drawio-diagram-builder/references/ccfa-visual-grammar.md`.
+When contributing a starter seed, visual primitive, or axis option:
+
+1. **Preserve Composable Non-Mutation**: Any `theme_overrides` or seed helper
+   must deep-copy defaults so one diagram configuration never mutates shared
+   module state.
+2. **Respect Visual Hierarchy & Readability**: Support deliberate contrast
+   across canvas breathing space, color temperature (from low-saturation
+   Morandi and minimalist serif to vivid multi-panel contrast), stroke weight
+   (from delicate tinted `1.0–1.3px` borders to crisp academic ink), natural
+   regular-vs-bold typography, genuine `Times New Roman` math rendering, and
+   transparent offset edge labels (`edge_label_bg: "none"`).
+3. **Commit to Coherent Geometry**: Support clean uniform rounding (`6–10px`),
+   Swiss-sharp `0px` right angles, or intentional hierarchy contrast — avoiding
+   accidental inconsistency across sibling elements.
+4. **Backward Compatibility & Documentation**: Preserve all **6 legacy profile
+   aliases** in `LEGACY_PROFILE_ALIASES` (`ccf_precision`, `editorial_pipeline`,
+   `swiss_math`, `morandi_contrast`, `embodied_hybrid`, `modern_systems`) and
+   document exact API signatures and usage guidance in
+   `skills/drawio-diagram-builder/references/drawio-kit-api.md` and
+   `skills/drawio-diagram-builder/references/ccfa-visual-grammar.md`.
 
 ---
 
@@ -122,14 +140,17 @@ must satisfy our empirical visual invariants:
 Before opening a pull request, verify:
 
 - [ ] `python -B tests/test_suite.py -v` passes all automated tests with zero
-      errors or leftover files.
-- [ ] Any new or modified `.drawio` files in `examples/` (such as
-      `examples/ccf_adapter_architecture.drawio`,
-      `examples/rl_training_pipeline.drawio`, or
-      `examples/knowledge_mining_mechanism.drawio`) pass
+      errors or leftover temporary files.
+- [ ] Any new or modified `.drawio` files among our **7 canonical examples** in
+      `examples/` (`ccf_adapter_architecture.drawio`,
+      `rl_training_pipeline.drawio`, `knowledge_mining_mechanism.drawio`,
+      `agentic_credit_assignment.drawio`,
+      `isometric_vision_restoration.drawio`,
+      `disaggregated_llm_serving.drawio`, `skill_architecture.drawio`) pass
       `python skills/drawio-diagram-builder/scripts/sanitize_drawio.py <file> --json`
-      and have been visually inspected via `render_drawio.py`.
-- [ ] All relative file, image, and section anchor links in `README.md`,
-      `README_zh.md`, `CHANGELOG.md`, and `CONTRIBUTING.md` resolve cleanly.
+      and have been visually audited via `render_drawio.py`.
+- [ ] All relative file, image, and Markdown section anchor links across
+      `README.md`, `README_zh.md`, `CHANGELOG.md`, and `CONTRIBUTING.md`
+      resolve cleanly.
 - [ ] No `__pycache__/`, temporary scratch files, PNG tiles, or local caches
       are staged.

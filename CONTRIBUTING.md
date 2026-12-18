@@ -1,8 +1,8 @@
 # Contributing to `drawio-diagram-builder`
 
 Thank you for your interest in improving `drawio-diagram-builder`! We welcome
-contributions of multi-tone academic micro-icons, zero-AI-taste domain Surface
-Profiles, editable CCF-A `.drawio` examples, rendering fixes, and documentation
+contributions of multi-tone academic micro-icons, domain Surface Profiles,
+editable CCF-A `.drawio` examples, rendering fixes, and documentation
 refinements.
 
 ---
@@ -16,7 +16,7 @@ with **zero third-party pip packages**.
 git clone https://github.com/Will-hxw/drawio-diagram-builder.git
 cd drawio-diagram-builder
 
-# Run the full 22-test zero-dependency verification suite
+# Run the full zero-dependency verification suite
 python -B tests/test_suite.py -v
 ```
 
@@ -37,19 +37,24 @@ enforced automatically by `tests/test_suite.py`):
    graceful degradation is preserved).
 2. **100% English Skill Core (`CJK = 0`)**: `skills/drawio-diagram-builder/SKILL.md`,
    all `references/*.md`, `scripts/*.py` comments/docstrings,
-   `assets/icons/manifest.json`, `skill-meta.json`, and `agents/openai.yaml`
-   must remain pure English. Bilingual documentation belongs in root
-   `README.md` / `README_zh.md`.
-3. **Lean Progressive-Disclosure Budget**: Keep `SKILL.md` concise (`<= 165`
-   lines and `<= 10,000` characters). Place detailed visual grammars, API
-   tables, and icon catalogs in `references/`.
-4. **Zero False-Positive Structural Checks**: `sanitize_drawio.py` validates
+   `skills/drawio-diagram-builder/assets/icons/manifest.json`,
+   `skills/drawio-diagram-builder/assets/exemplars/manifest.json`,
+   `skill-meta.json`, and `agents/openai.yaml` must remain pure English.
+   Bilingual documentation belongs in root `README.md` / `README_zh.md`.
+3. **Lean Progressive-Disclosure Budget**: Keep `SKILL.md` concise (`<= 170`
+   lines and `<= 11,000` characters). Place detailed visual grammars, API
+   tables, and asset catalogs in `references/`.
+4. **Compact Visual Exemplar Assets**: Every exemplar registered in
+   `skills/drawio-diagram-builder/assets/exemplars/manifest.json` must exist on
+   disk and stay lightweight (`< 600 KB` per PNG) so the skill package stays
+   fast to install and inspect.
+5. **Zero False-Positive Structural Checks**: `sanitize_drawio.py` validates
    deterministic XML/ID/reference invariants only — never add heuristic
    geometry/overlap/aesthetic rules to static validators.
-5. **Three-Way Version Parity**: Whenever releasing a new version, update
+6. **Three-Way Version Parity**: Whenever releasing a new version, update
    `VERSION`, `skill-meta.json`, and `SKILL.md` frontmatter `metadata.version`
    together.
-6. **Zero Legacy Duplicate Directories**: Never commit duplicate asset trees,
+7. **Zero Legacy Duplicate Directories**: Never commit duplicate asset trees,
    temporary PNG tiles (`*_tile*.png`), `__pycache__/`, or local working corpora
    (`_research_corpus/`).
 
@@ -58,8 +63,7 @@ enforced automatically by `tests/test_suite.py`):
 ## 3. Adding a Multi-Tone Academic SVG Micro-Icon (50-Icon Spec)
 
 All **50** built-in icons in `skills/drawio-diagram-builder/assets/icons/<id>.svg`
-follow our unified **duotone academic flat** specification (`manifest.json`
-`v2.0.0`):
+follow our unified **duotone academic flat** specification (`manifest.json`):
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
@@ -88,12 +92,12 @@ follow our unified **duotone academic flat** specification (`manifest.json`
 
 ---
 
-## 4. Adding or Tuning a Zero-AI-Taste Surface Profile
+## 4. Adding or Tuning a Surface Profile
 
 Our **5 canonical Surface Profiles** (`vivid_academic`, `classic_serif_sharp`,
-`editorial_warm`, `clean_modern`, `crisp_systems`) eliminate Tailwind pastel
-monotony. Every profile added to or tuned in `scripts/drawio_kit.py` must satisfy
-our empirical Zero-AI-Taste invariants:
+`editorial_warm`, `clean_modern`, `crisp_systems`) eliminate monotonous
+template styling. Every profile added to or tuned in `scripts/drawio_kit.py`
+must satisfy our empirical visual invariants:
 
 1. **Crisp Structural Ink**: Anchor boxes and edges with pure `#000000` or deep
    ink (`#19212D`) at `1.4–1.8px` (or deliberate editorial semantic strokes),
@@ -104,7 +108,7 @@ our empirical Zero-AI-Taste invariants:
    `zone_cool`, `zone_green`, `card`, `code`).
 3. **Polarized Corners & Distinct Typography**: Commit cleanly to `sharp`
    (`0px`/`4px`), `apple` (`16–18px`), or `pill` (`50%`) corners — never timid
-   `6–10px` AI defaults. Provide a genre-authentic `font_family`, mandatory
+   `6–10px` defaults. Provide a genre-authentic `font_family`, mandatory
    `math_font: "Times New Roman"`, `edge_label_bg: "none"`, and legible print
    hierarchy (`font_scale["L1_panel"] >= 18`).
 4. **Backward Compatibility & Documentation**: Preserve all 6 legacy aliases in
@@ -117,9 +121,12 @@ our empirical Zero-AI-Taste invariants:
 
 Before opening a pull request, verify:
 
-- [ ] `python -B tests/test_suite.py -v` passes all **22 / 22** tests with zero
+- [ ] `python -B tests/test_suite.py -v` passes all automated tests with zero
       errors or leftover files.
-- [ ] Any new or modified `.drawio` files in `examples/` pass
+- [ ] Any new or modified `.drawio` files in `examples/` (such as
+      `examples/ccf_adapter_architecture.drawio`,
+      `examples/rl_training_pipeline.drawio`, or
+      `examples/knowledge_mining_mechanism.drawio`) pass
       `python skills/drawio-diagram-builder/scripts/sanitize_drawio.py <file> --json`
       and have been visually inspected via `render_drawio.py`.
 - [ ] All relative file, image, and section anchor links in `README.md`,

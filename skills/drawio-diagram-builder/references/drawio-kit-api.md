@@ -65,6 +65,9 @@ d.save("architecture.drawio")
    - `corner`: `"auto"` (follows profile `corner_mode`), `"sharp"` (`rounded=0`),
      `"apple"` (`absoluteArcSize=1;arcSize=16..18`), or `"pill"` (`arcSize=50`
      semicircular capsule).
+   - **Tight Box-to-Text Sizing**: Pick `w` and `h` tightly around the label so
+     text fills `65-85%` of width and `55-75%` of height (`8-14px` horizontal,
+     `6-10px` vertical padding); avoid oversized boxes around tiny labels.
    - `badge`: `"frozen"|"trainable"|"tunable"|"locked"|"stop_grad"` or any icon
      ID — **direct-mounted full-color SVG with zero white-circle cage**;
      `badge_pos`: `"tr"|"tl"|"br"|"bl"|"ml"|"mr"|"tc"|"bc"|"outer_tr"|"outer_tl"`.
@@ -127,9 +130,12 @@ d.save("architecture.drawio")
   - `src`/`dst`: `NodeRef`, cell ID `str`, or explicit `(x, y)` point tuple.
   - `style`: `"solid"|"dashed"|"dotted"|"bold"`; `color` also resolves profile
     `semantic_arrows` keys (e.g., `"coarse"`, `"fine"`, `"innovation"`, `"control"`).
-  - **Transparent Offset Labels**: `label_bg=None` emits `labelBackgroundColor=none`
-    and auto-offsets `(0, -10)` above horizontal edges or `(12, 0)` beside
-    vertical edges (override with `label_offset=(dx, dy)` or `label_pos` in `[-1, 1]`).
+  - **Transparent Offset Labels & Clean Corridors**: `label_bg=None` emits
+    `labelBackgroundColor=none` and auto-offsets `(0, -10)` above horizontal
+    edges or `(12, 0)` beside vertical edges (override with `label_offset=(dx, dy)`
+    or `label_pos` in `[-1, 1]`). Use explicit `exit`/`entry` ports and
+    `waypoints` for cross-panel skips or feedback loops so no shaft crosses
+    titles/labels and every arrowhead strictly matches real dataflow direction.
 - `d.raw_cell(id, value="", style="", x=None, y=None, w=None, h=None, parent="1", vertex=True, edge=False, source=None, target=None, points=None)`
 - `d.fit_zone(zone_ref, child_refs, pad_x=20, pad_bottom=18, header_h=40) -> NodeRef`
 - `d.align_row(refs, y=None, gap=20)` / `d.align_col(refs, x=None, gap=16)`

@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL_DIR = ROOT / "skills" / "drawio-diagram-builder"
 SCRIPTS_DIR = SKILL_DIR / "scripts"
 ICONS_DIR = SKILL_DIR / "assets" / "icons"
+EXEMPLARS_DIR = SKILL_DIR / "assets" / "exemplars"
 REFS_DIR = SKILL_DIR / "references"
 
 if str(SCRIPTS_DIR) not in sys.path:
@@ -83,6 +84,7 @@ class TestPackagingAndBudget(unittest.TestCase):
             SKILL_DIR / "VERSION",
             SKILL_DIR / "skill-meta.json",
             SKILL_DIR / "agents" / "openai.yaml",
+            EXEMPLARS_DIR / "manifest.json",
             REFS_DIR / "ccfa-visual-grammar.md",
             REFS_DIR / "drawio-kit-api.md",
             REFS_DIR / "intake-and-assets.md",
@@ -109,8 +111,8 @@ class TestPackagingAndBudget(unittest.TestCase):
     def test_skill_md_progressive_disclosure_budget(self) -> None:
         text = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
         lines = text.splitlines()
-        self.assertLessEqual(len(lines), 165, f"SKILL.md too long: {len(lines)} lines (>165)")
-        self.assertLessEqual(len(text), 10_000, f"SKILL.md too large: {len(text)} chars (>10000)")
+        self.assertLessEqual(len(lines), 170, f"SKILL.md too long: {len(lines)} lines (>170)")
+        self.assertLessEqual(len(text), 11_000, f"SKILL.md too large: {len(text)} chars (>11000)")
 
     def test_skill_artifacts_strictly_english(self) -> None:
         files_to_check = [
@@ -118,6 +120,7 @@ class TestPackagingAndBudget(unittest.TestCase):
             SKILL_DIR / "skill-meta.json",
             SKILL_DIR / "agents" / "openai.yaml",
             ICONS_DIR / "manifest.json",
+            EXEMPLARS_DIR / "manifest.json",
             *sorted(REFS_DIR.glob("*.md")),
             *sorted(SCRIPTS_DIR.glob("*.py")),
         ]
@@ -125,6 +128,20 @@ class TestPackagingAndBudget(unittest.TestCase):
             content = path.read_text(encoding="utf-8")
             match = _CJK_RE.search(content)
             self.assertIsNone(match, f"Unexpected CJK character in English skill file: {path}")
+
+    def test_ci_workflow_avoids_eol_python_39(self) -> None:
+        ci_path = ROOT / ".github" / "workflows" / "ci.yml"
+        self.assertTrue(ci_path.is_file(), f"Missing CI workflow: {ci_path}")
+        content = ci_path.read_text(encoding="utf-8")
+        self.assertNotRegex(
+            content,
+            r'python-version\s*:.*["\']3\.9["\']',
+            "CI workflow must not target EOL Python 3.9",
+        )
+        self.assertNotIn("3.9", content, "Unexpected Python 3.9 reference in .github/workflows/ci.yml")
+        self.assertIn("3.10", content, "CI workflow should test Python 3.10")
+        self.assertIn("3.12", content, "CI workflow should test Python 3.12")
+        self.assertIn("fail-fast: false", content, "CI workflow strategy should set fail-fast: false")
 
     def test_no_legacy_duplicate_directories(self) -> None:
         forbidden = [
@@ -899,8 +916,63 @@ class TestSyncSkill(unittest.TestCase):
 
 
 # ---------------------------------------------------------------------------
-# Test 8: Examples Integrity
+# Test 8: Built-In Visual Exemplars & Examples Integrity
 # ---------------------------------------------------------------------------
+
+class TestVisualExemplars(unittest.TestCase):
+    def test_exemplars_manifest_files_and_size_budget(self) -> None:
+        manifest_path = EXEMPLARS_DIR / "manifest.json"
+        self.assertTrue(manifest_path.is_file(), f"Missing exemplars manifest: {manifest_path}")
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        exemplars = manifest.get("exemplars", [])
+        self.assertIsInstance(exemplars, list)
+        self.assertGreaterEqual(len(exemplars), 3, "Expected at least 3 built-in visual exemplars")
+
+        max_bytes = 600 * 1024  # 600 KB per exemplar PNG
+        seen_ids = set()
+        expected_files = set()
+        for entry in exemplars:
+            ex_id = entry.get("id", "")
+            self.assertTrue(ex_id, "Exemplar entry missing non-empty id")
+            self.assertNotIn(ex_id, seen_ids, f"Duplicate exemplar id: {ex_id}")
+            seen_ids.add(ex_id)
+
+            profile = entry.get("profile", "")
+            self.assertIn(
+                profile,
+                drawio_kit.CANONICAL_PROFILES,
+                f"Exemplar '{ex_id}' references unknown canonical profile: {profile}",
+            )
+            self.assertTrue(entry.get("best_for"), f"Exemplar '{ex_id}' missing best_for metadata")
+            self.assertTrue(entry.get("visual_hallmarks"), f"Exemplar '{ex_id}' missing visual_hallmarks")
+
+            fname = entry.get("file", "")
+            self.assertTrue(fname.endswith(".png"), f"Exemplar '{ex_id}' file must be PNG: {fname}")
+            expected_files.add(fname)
+            png_path = EXEMPLARS_DIR / fname
+            self.assertTrue(png_path.is_file(), f"Missing exemplar PNG file: {png_path}")
+
+            size = png_path.stat().st_size
+            self.assertGreater(size, 0, f"Empty exemplar PNG: {fname}")
+            self.assertLess(size, max_bytes, f"Exemplar PNG exceeds 600 KB limit: {fname} ({size} B)")
+
+            header = png_path.read_bytes()[:24]
+            self.assertEqual(header[:8], b"\x89PNG\r\n\x1a\n", f"Invalid PNG signature in {fname}")
+            self.assertEqual(header[12:16], b"IHDR", f"Missing PNG IHDR chunk in {fname}")
+            width, height = struct.unpack(">II", header[16:24])
+            self.assertGreaterEqual(width, 800, f"Exemplar PNG too narrow: {fname} ({width}px)")
+            self.assertGreaterEqual(height, 300, f"Exemplar PNG too short: {fname} ({height}px)")
+            if "width" in entry:
+                self.assertEqual(width, entry["width"], f"Manifest width mismatch for {fname}")
+            if "height" in entry:
+                self.assertEqual(height, entry["height"], f"Manifest height mismatch for {fname}")
+
+        for required_id in ("vivid_multipanel", "editorial_pipeline", "serif_matrix_mechanism"):
+            self.assertIn(required_id, seen_ids, f"Missing required built-in exemplar: {required_id}")
+
+        actual_files = {p.name for p in EXEMPLARS_DIR.glob("*.png")}
+        self.assertEqual(actual_files, expected_files, "Disk exemplar PNGs do not match manifest.json")
+
 
 class TestExamplesIntegrity(unittest.TestCase):
     def test_all_example_drawio_files_pass_structural_validation(self) -> None:
@@ -911,6 +983,20 @@ class TestExamplesIntegrity(unittest.TestCase):
             raw = drawio_file.read_text(encoding="utf-8")
             errors = sanitize_drawio.validate_structure(raw)
             self.assertEqual(errors, [], f"Structural errors in {drawio_file.name}: {errors}")
+
+    def test_renamed_canonical_examples_and_showcase_assets_exist(self) -> None:
+        examples_dir = ROOT / "examples"
+        showcase_dir = ROOT / "assets" / "showcase"
+        canonical_stems = (
+            "ccf_adapter_architecture",
+            "rl_training_pipeline",
+            "knowledge_mining_mechanism",
+        )
+        for stem in canonical_stems:
+            self.assertTrue((examples_dir / f"{stem}.drawio").is_file(), f"Missing renamed example: {stem}.drawio")
+            self.assertTrue((showcase_dir / f"{stem}.png").is_file(), f"Missing renamed showcase PNG: {stem}.png")
+        legacy_drawios = list(examples_dir.glob("gold_*.drawio"))
+        self.assertEqual(legacy_drawios, [], f"Legacy gold_*.drawio files still present: {legacy_drawios}")
 
 
 if __name__ == "__main__":

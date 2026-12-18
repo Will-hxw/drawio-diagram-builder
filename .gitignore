@@ -26,6 +26,8 @@ node_modules/
 Thumbs.db
 *.tmp
 *.bak
+*.drawio.bkp
+.$*.bkp
 *.log
 drawio-preview.html
 .env

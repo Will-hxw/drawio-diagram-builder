@@ -1,12 +1,31 @@
+# Research & local working corpus (never committed)
+_research_corpus/
+
+# Python
 __pycache__/
 *.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Web
+node_modules/
+
+# Agent / IDE / Tooling metadata
+.codegraph/
+.codex/
+.agents/
 .playwright-mcp/
-e2e/
+
+# OS & temporary artifacts
 .DS_Store
 Thumbs.db
-drawio-preview.html
 *.tmp
+*.bak
 *.log
-.codegraph/*
-skills-cn/*
+drawio-preview.html
+.env

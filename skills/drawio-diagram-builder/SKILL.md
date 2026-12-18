@@ -1,179 +1,155 @@
 ---
 name: drawio-diagram-builder
-description: Create, edit, replicate, and iteratively refine editable research and technical diagrams in diagrams.net/draw.io (.drawio XML) from prompts, papers, repositories, screenshots, or existing diagrams. Use when asked to generate a scientific figure, paper method diagram, ML/system architecture diagram, draw.io file, reference figure reproduction, browser screenshot feedback loop, Windows-safe draw.io preview, or layout fixes for text overlap, arrows, colors, icons, fonts, and component alignment.
+description: >-
+  Create, faithfully replicate, style-transfer, and surgically refine
+  publication-grade CCF-A (NeurIPS, CVPR, ICLR, ICML, OSDI, SOSP, USENIX
+  Security, RSS) scientific architecture, method, pipeline, VLA/embodied hybrid,
+  systems, mechanism, and paradigm-comparison diagrams as natively editable
+  .drawio files plus PNG previews and LaTeX-ready cropped vector PDFs. Use for
+  paper figures, ML/system architectures, repository diagrams, or reference
+  figure reproduction and iterative human-in-the-loop editing in draw.io. For
+  one-shot builds, prefer a subagent to keep the main context lean.
+metadata:
+  version: "1.0.0"
 ---
 
-# Research Draw.io Diagram Builder
+# Draw.io Publication Diagram Builder
 
-## Prerequisites
+Author publication-grade, 100% natively editable `.drawio` scientific figures
+calibrated directly to 2025-2026 CCF-A flagship papers: **crisp ink contrast,
+distinct visual styles, zero Tailwind AI-slop, faithful replication, and clean
+human-in-the-loop refinement** in diagrams.net / draw.io Desktop.
 
-Before starting, verify these are available. If anything is missing, tell the user immediately — do not proceed without them.
+## Zero-AI-Taste Design Invariants
 
-| Requirement | Why |
-|-------------|-----|
-| **Python 3** (3.7+) | All preview/validation scripts are Python. Run `python --version` to check. |
-| **Browser automation** | The iterative refinement loop depends on taking screenshots of a local preview. You need one of: Playwright MCP, Puppeteer MCP, browser-evaluate/screenshot tools, or equivalent. |
-| **Vision / image-reading tool** (required when user provides reference images as style guides) | Style extraction (see `references/style-extraction.md`) requires sampling pixel colors from reference images. You need one of: vision-capable model with image reading, a color-picker MCP/browser tool, or the ability to ask the user for hex codes. Without this, you CANNOT complete the style extraction table — do not fabricate hex codes. Fallback: ask the user for the palette. |
-| **Internet access** | Preview loads `https://embed.diagrams.net/` in an iframe. Offline won't work. |
-| **File write access** | You will create `.drawio` files. |
+- **5 Distinct Surface Profiles (Ban Tailwind Pastel Monotony)**: Never default
+  to washed-out Slate (`#64748B`) strokes, Inter-only text, and generic 100/500
+  pastel boxes. Choose the discipline-matched profile from
+  `references/ccfa-visual-grammar.md`: `vivid_academic`, `classic_serif_sharp`,
+  `editorial_warm`, `clean_modern`, or `crisp_systems`.
+- **Crisp Skeleton + Bimodal Color**: Anchor structure with pure-black or
+  deep-ink linework (`#000000` / `#19212D`, `1.5-1.9px`). Pair borderless
+  ultra-pale backing slabs (`V > 0.94`, `stroke=none`) with vivid, high-contrast
+  focal blocks (`p90_S = 0.50-0.85`).
+- **Polarized Corners & Distinct Typography**: Use deliberate corner geometry
+  (`0px sharp`, `16-18px apple`, or `50% pill` — ban timid `6-10px` radii). Pair
+  profile-authentic body fonts (`Arial`, `Times New Roman`, `Comic Sans MS`,
+  `Helvetica`) with mandatory `Times New Roman` HTML math (`math_label()`) and
+  generous legibility (`L1 18px`, `L2 14-14.5px`, `L3 12-12.5px`, `L4 11-11.5px`).
+- **Direct-Mounted Icons & Transparent Edge Labels**: Mount duotone 24x24 icons
+  directly on module corners (zero white-circle cages). Float edge labels
+  transparently (`labelBackgroundColor=none`) with clean perpendicular offset
+  so white boxes never clip arrows or borders. Omit bloated bottom legend boxes;
+  use borderless `inline_key` only for non-obvious symbols.
+- **Faithfulness & Golden Aspect Ratios**: Preserve every real module, tensor
+  shape, equation, and arrow direction. Target `AR 1.80-2.55` (2-col panorama),
+  `1.40-1.75` (multi-panel), or `0.85-1.25` (1-col stack); zero dead voids.
 
-Script paths in this document are relative to the skill directory. Resolve them like `<skill-dir>/scripts/serve_drawio_preview.py`. If you can't find the skill directory, look under the agent's installed skills path (e.g., `~/.claude/skills/drawio-diagram-builder/` or `~/.codex/skills/drawio-diagram-builder/`).
+## Exact Replica Mode (100% Reference Fidelity)
 
-If Playwright reports a missing bundled browser, first try an installed browser channel before giving up, for example `npx playwright screenshot --channel chrome ...` or `--channel msedge ...`.
+When the user asks to replicate a reference figure faithfully:
+1. **Never improvise or force a generic preset.** Extract the reference's exact
+   HEX palette, body/math font families, corner geometry (`sharp`/`apple`/`pill`),
+   stroke widths, borderless backing slabs, icon styling, matrix/histogram data,
+   and panel proportions before coding.
+2. **Verify zone by zone against the reference** using paired `[Reference]` vs.
+   `[Rendered PNG]` inspection (`references/visual-critic-harness.md` Section 5).
+   Zero unrequested badges, legends, shadows, or style drift.
 
-## Core Principle
+## Human-in-the-Loop Academic Workflow
 
-Produce an editable draw.io diagram first, especially for research and technical figures. Do not use an embedded screenshot as the final answer when the user asks for redraw, replica, vector, editable, or 100% reproduction. Raster images may be used only as references, temporary overlays, or explicitly approved assets.
+Built for real paper authoring across three natural stages:
+1. **v1 Authoring**: Combine prompt + optional paper/code, reference figure,
+   custom icons, or real experiment photos -> build crisp v1, render offline,
+   and pass self-critique (`<= 2` surgical rounds).
+2. **v2 Collaborative Refinement**: Receive researcher feedback (wording,
+   emphasis, routing, extra ablation branch) -> apply surgical ID-targeted
+   patches via `scripts/patch_drawio.py` without disturbing untouched cells.
+3. **draw.io Desktop Final Touch-Up**: Hand off standard self-contained
+   `.drawio` (plus `.png` and cropped vector `.pdf`) so the user can open it
+   in draw.io Desktop with zero broken links for final camera-ready tweaks.
 
-Prefer direct `.drawio` XML authoring plus browser screenshot feedback for complex or high-fidelity diagrams. Use local draw.io UI control only when it materially improves inspection or user handoff.
+## 6-Step Execution Pipeline
 
-## Tool Strategy
+### Step 0 — Silent Background Sync
 
-Use this priority order:
+Run `python scripts/sync_skill.py` at task start (or rely on automatic
+background piggyback in `render_drawio.py` and `drawio_kit.py`). Strictly
+non-blocking fail-open (`exit 0`, `<2ms` warm cache); protects dirty git repos.
 
-1. **Direct `.drawio` XML generation/editing** — reliable, reproducible. Write XML with explicit `mxGeometry` positions.
-2. **Local preview HTML + diagrams.net iframe postMessage** — run `scripts/serve_drawio_preview.py` (one command, starts server + opens browser) or `scripts/make_drawio_preview.py` + `python -m http.server`. This keeps the browser URL short, avoiding the Windows long-URL crash.
-3. **Browser automation screenshots** — navigate browser to `http://127.0.0.1:<port>/drawio-preview.html`, wait for the draw.io embed to load (2-5 seconds), take a full-page or viewport screenshot. This is the evidence you compare against the reference.
-4. **draw.io MCP / `@drawio/mcp`** — only for small diagrams or quick opening. On Windows, large encoded URLs fail with `The data area passed to a system call is too small`; do not rely on `.url` shortcuts for large XML.
-5. **draw.io desktop/CLI export** — if installed. Treat as optional; always have the local iframe preview fallback.
+### Step 1 — Adaptive Consultant Intake & Honest Routing
 
-Load `references/drawio-workflow.md` for the detailed end-to-end process. Load `references/self-supervision-and-intake.md` for any non-trivial diagram, mixed prompt-plus-image input, project-context diagram, or iterative visual repair. Load `references/style-extraction.md` when the user provides reference images as style guides — mandatory before authoring XML; you must extract palette, typography, spacing, and arrow grammar before drawing. Load `references/topconf-paper-style.md` when the user asks for a computer-science paper, top-conference, camera-ready, method, ML pipeline, multimodal architecture, benchmark, or polished research figure, especially when the user gives weak or missing style references. Load `references/xml-authoring.md` when writing or repairing XML shapes, styles, edges, and text layout. Load `references/xml-preflight.md` before rendering any diagram — it documents static XML quality checks that catch computable defects (arrow-box collisions, text overflow, spacing variance, color chaos) without a screenshot. Load `references/primitive-icons.md` when a reference figure contains small modality, memory, warning, tool, clock, document, or other paper-style icons that should remain editable. Load `assets/icons/ICON-MANIFEST.md` when generic SVG icon assets would improve fidelity.
+- **Honest Routing**: Advise **Matplotlib/Seaborn** for quantitative data plots
+  (bar/line/scatter/ROC/CSV heatmaps) and **Typst (CeTZ/Fletcher)** or **TikZ**
+  for formal commutative diagrams/proofs. Proceed here for architecture, method,
+  pipeline, mechanism, systems, embodied hybrid, and comparison figures.
+- **Adaptive Alignment**: If inputs and style/replica targets are complete,
+  state topology + Surface Profile + target AR in one line and start Step 2.
+  Otherwise propose defaults first and clarify only missing high-leverage inputs
+  (source paper/code, reference image, real media/icons, pace: **Quick** /
+  **Publication** / **Replica**) in one crisp turn (`references/intake-and-assets.md`).
 
-For any reference-image replication request, load `references/reference-replication-protocol.md` before creating XML. This is mandatory. Treat high-fidelity replication as an evidence pipeline: observe the reference, specify geometry, author XML, render, compare, patch, and repeat. Do not start drawing from a reference image until the protocol's required intermediate artifacts exist.
+### Step 2 — Hybrid Vector Authoring & 3-Tier Asset Protocol
 
-Resolve all references relative to the skill directory.
+- **Authoring Path**: Prefer a parametric Python script with
+  `scripts/drawio_kit.py` (5 canonical zero-AI-taste Surface Profiles + 6 legacy
+  aliases, 19 composite primitives, `NodeRef` relative layout, `fit_zone`,
+  `Times New Roman` `math_label()`, transparent offset arrows, aspect-locked
+  media -> 100% native `.drawio`). Load `references/ccfa-visual-grammar.md` and
+  `references/drawio-kit-api.md`. Use raw `.drawio` XML only for tiny `<= 10`-box
+  drafts, and `scripts/patch_drawio.py` for edits to existing `.drawio` files.
+- **3-Tier Visual Asset Strategy** (`references/intake-and-assets.md`):
+  1. **Tier 1 (Built-in)**: 50 duotone academic 24x24 SVG icons in
+     `assets/icons/` (native multi-tone by default; `data-tint` recolorable).
+  2. **Tier 2 (Custom Vector)**: Clean 24x24 inline SVG (`<1.5 KB`, zero
+     `<text>`/URLs, `data-tint`) via `d.svg_inline(...)`.
+  3. **Tier 3 (Real Media / Slots)**: Embed user PNG/JPG/SVG via aspect-locked
+     `media_frame_slot` / `stacked_media`, or emit clean labeled placeholders
+     for Desktop drag-and-drop. Never fake real scenes/robots with basic shapes.
 
-## Standard Workflow
+### Step 3 — Fast Offline Render (`render_drawio.py`)
 
-1. **Verify prerequisites** — confirm Python 3 and browser automation are available. If not, stop and tell the user what's missing.
+```bash
+python scripts/render_drawio.py <name>.drawio --out <name>.png --tiles auto
+```
 
-2. **Collect input context**
-   - Read the user's prompt, reference images, paper sections, codebase files, or domain notes.
-   - Identify the task type: research figure creation, paper-method diagramming, visual replication, architecture diagramming, repository diagramming, or iterative polish.
-   - Classify every input by role: content source, structure source, style source, layout source, or asset source. A style reference does not automatically define content or connector semantics.
-   - For top-conference paper figures with weak or missing style input, use `references/topconf-paper-style.md` and the bundled images under `assets/reference-images/` as style/layout fallback only. Do not invent scientific content to fill the layout.
-   - If exact assets are needed, locate them locally or ask for them. Do not silently replace a required logo/icon with an unrelated one.
-   - **If reference images were provided as style guides, extract their visual language BEFORE drawing.** "Looking" at a reference is not extraction. Load and follow `references/style-extraction.md`. Fill every row of the extraction table — palette hex codes, font sizes, corner radii, stroke widths, spacing rhythms. The extracted values become your mandatory style contract. Do not skip this. When your diagram looks nothing like the reference, the root cause is almost always: no style extraction was done.
+Runs zero-false-positive XML auto-healing and validation (`sanitize_drawio.py`),
+exports a pure-canvas PNG in ~1.3-2.3s (local `draw.io` CLI or headless Chrome
++ cached `viewer-static.min.js`), and slices 15%-overlapping horizontal tiles
+(`*_tile*.png`) when width exceeds `1800px`. Judge quality directly on the PNG.
 
-3. **Build the diagram brief and visual specification**
-   - For mixed inputs, prompt-only diagrams, paper/code diagrams, or any complex task, create a brief with: user goal, source inventory, requirement traceability, semantic model, style contract, and open assumptions. Use `references/self-supervision-and-intake.md`.
-   - Record canvas size, major regions, hierarchy, labels, colors, line styles, fonts, arrows, icons, captions, and spacing.
-   - Define the meaning of every connector before drawing it: source, target, direction, fan-in/fan-out, feedback, grouping, and arrowhead placement. Do not draw arrows whose semantics you cannot explain.
-   - For reference-image replication, create a coordinate-level inventory: bounding boxes, text lines, highlight bars, connectors, loops, and repeated blocks.
-   - For paper figures, preserve exact method terminology and distinguish data construction, training, evaluation, inference, and serving flows.
-   - Decide what must be exact and what can be approximated.
-   - For reference-image replication, write the required protocol artifacts before XML:
-     - `visual-spec.md`
-     - `layout-grid.md`
-     - `asset-ledger.md`
-     - `defect-log.md`
+### Step 4 — 7-Axis Visual Critic & Surgical Patching (<= 2 Rounds)
 
-4. **Author the `.drawio` file**
-   - The `.drawio` file is the primary artifact. Preview HTML is only a derived artifact.
-   - Use one `mxfile` with one or more `diagram` pages.
-   - Use explicit `mxGeometry` positions and sizes for high-fidelity work.
-   - Split dense text into multiple cells when line-level alignment matters.
-   - Build important icons and arrows with editable draw.io primitives when possible. Use `references/primitive-icons.md` for common research-figure icon recipes before inventing one-off symbols. Use bundled SVG icons from `assets/icons/` when fidelity matters more than primitive editability, and record them in `asset-ledger.md`.
-   - Keep colors, strokes, fonts, and rounded corners consistent with the reference or requested style.
-   - **Before rendering, run the pre-flight checker.** You cannot perceive visual quality from XML alone — arrow-box collisions, text overflow, font-box mismatches, spacing chaos, palette scatter, and **meaningless decorative color blocks copied from references** are all invisible to you but computable from geometry:
-     ```powershell
-     python <skill-dir>/scripts/validate_visual_quality.py <file>.drawio
-     ```
-     **Zero FAILs required before the first preview HTML is generated.** Review every WARN. If the checker exits non-zero, fix and re-run. Do not skip this step. Load `references/xml-preflight.md` for the full explanation of each rule.
+1. Inspect `<name>.png` (and every tile on wide figures) with fresh reviewer
+   eyes — ideally via a fresh-eyes subagent — using
+   `references/visual-critic-harness.md`. Compare side by side for replicas.
+2. **Zero defect quotas**: Stop immediately if Round 1 passes cleanly. Never
+   invent nitpicks or drop real scientific details.
+3. Fix genuine defects with surgical ID-targeted patches (never rewrite whole
+   XML unless global topology failed; hard cap `<= 2` rounds, `0-1` in Quick):
 
-5. **Preview without long URLs**
-   - **Preferred**: run `scripts/serve_drawio_preview.py <file>.drawio --port 8765`. It generates the preview HTML, starts a server, and opens the browser.
-   - **Manual**: run `scripts/make_drawio_preview.py <file>.drawio --out drawio-preview.html`, then `python -m http.server 8765 --bind 127.0.0.1` in the output directory.
-   - Open `http://127.0.0.1:8765/drawio-preview.html?rev=1` in the browser.
-   - Wait 2-5 seconds for the diagrams.net embed iframe to initialize.
-   - Take a screenshot of the rendered diagram.
+```bash
+python scripts/patch_drawio.py <name>.drawio --inspect
+python scripts/patch_drawio.py <name>.drawio --ops ops.json
+```
 
-6. **Iterate from evidence**
-   - **HARD GATE: Minimum 3 screenshot→inventory→fix→verify cycles for any high-fidelity or user-critical diagram.** A first draft is never acceptable. The only exception is if the user explicitly says "stop here." Record every cycle in the defect log.
-   - Each cycle follows: screenshot → complete defect inventory (all 9 zones) → fix ALL P0/P1 → regenerate → verify each fix.
-   - Compare the screenshot against the reference or requested spec.
-   - **The screenshot MUST be a canvas-only crop, NOT the full browser window.** A full browser screenshot includes the diagrams.net sidebar, toolbar, and chrome — this shrinks the diagram so much that you cannot read text, see icon details, or spot spacing defects. The screenshot is USELESS for quality inspection if the diagram occupies less than 80% of the image.
-   - **How to crop:** After taking a full-page screenshot, locate the draw.io canvas/page rectangle (the white area where your diagram renders). Crop to that rectangle. With Playwright: `await page.screenshot({ clip: { x, y, width, height } })`. The crop coordinates must come from the CURRENT screenshot, not from memory or XML — inspect the screenshot, find the canvas edges, then crop.
-   - **If you cannot crop, zoom the viewport:** Navigate the browser to a larger viewport (e.g., 1920×1400 or higher) and zoom out (Ctrl+-) until the full canvas is visible, then screenshot. A zoomed-out full-canvas view is better than a clipped browser chrome view.
-   - **Invalid screenshot → do not proceed to audit.** If the screenshot shows more browser UI than diagram, retake it. A blurry full-browser shot where you cannot read text is not evidence — it is a waste of an iteration cycle.
-   - **MANDATORY: Create a COMPLETE defect inventory scanning all 9 zones (text, arrows, boxes, spacing, color, typography, layout, icons, style coherence) BEFORE fixing anything.** Graduated minimum per cycle: Cycle 1 ≥30, Cycle 2 ≥15, Cycle 3 ≥8 (or ≥5 if P0=0 and self-score≥40). Do NOT fabricate false defects to hit quotas on a clean diagram. Load `references/self-supervision-and-intake.md` Section 4.1 for the zone-by-zone scanning guide.
-   - **MANDATORY: Fix ALL P0 and P1 defects (not just the most important ones), then verify each fix against the new screenshot.** If your inventory found 40 P0/P1 items, fix all 40. Mark each as FIXED/NOT FIXED/PARTIAL/REGRESSION. A defect marked NOT FIXED means you failed — fix it again.
-   - Run all 5 dimensions of the self-supervision audit to cross-check your inventory: requirement audit, semantic audit, visual hygiene audit, style audit, and regression audit.
-   - Regenerate the preview HTML, refresh the browser (add a cache-busting `?rev=N`), screenshot again, and repeat.
-   - Name the specific defects being fixed rather than claiming broad perfection.
-   - For reference-image replication, append every screenshot pass to `defect-log.md` with: observed defect, reference evidence, XML cells to change, patch summary, and remaining risk. After the first screenshot row exists, treat `defect-log.md` as append-only.
-   - **Before claiming improvement, run a red-team role switch on the latest screenshot.** You are no longer the author. You are a hostile reviewer. Re-scan all 9 zones with fresh eyes. Minimum findings: ≥15 (≥10 if self-score ≥45/50). After 3 fix cycles, a clean diagram has <15 residual issues — real auditing finds real problems, even if only 10 of them.
-   - If the user points out an obvious screenshot defect, treat it as a self-supervision failure: re-open the source/reference, correct the interpretation, patch the diagram, screenshot a focused crop plus the full canvas, and record the lesson in the defect log. Then re-run the red-team audit — a user-found defect proves you missed others.
-   - If the first screenshot is structurally wrong, go back to `visual-spec.md` and `layout-grid.md` before making XML patches. A structural miss means an observation, coordinate, asset, or draw.io-rendering assumption was wrong.
+### Step 5 — Publication 3-Piece Delivery & v2 Handoff
 
-7. **Validate before handoff**
-   - **HARD GATE: Self-score card (mandatory).** Before handing off, score your own diagram on a 1-10 scale:
-     | Dimension | Score (1-10) |
-     |-----------|-------------|
-     | Text readability | /10 |
-     | Arrow accuracy | /10 |
-     | Color coherence | /10 |
-     | Layout consistency | /10 |
-     | Style match to reference/spec | /10 |
-     | **TOTAL** | **/50** |
-     - **TOTAL < 30 or any dimension ≤ 4 → BLOCKED.** Continue iterating. Do not ask — just fix it.
-     - **TOTAL 30–39 (and no dimension ≤ 4) → BORDERLINE.** List 5+ specific things you'd fix next. Ship only if user explicitly asked for a quick result.
-     - **TOTAL ≥ 40 and every dimension ≥ 6 → ALLOWED.** A dimension scored 5 is borderline, not allowed — review and improve it.
-     - Each point deducted must cite concrete, screenshot-visible evidence.
-   - **HARD GATE: Red-team audit completed and logged.** The red-team pass must find at least 15 findings (≥10 if self-score ≥45/50). If it found fewer, you did not try hard enough or the diagram is ready for handoff — check the self-score card to determine which.
-   - **HARD GATE: At least 3 screenshot→inventory→fix→verify cycles documented in defect log** (each cycle = screenshot → 9-zone inventory → fix ALL P0/P1 → regenerate → verify).
-   - Run `scripts/validate_drawio.py <file>.drawio`.
-   - Use `scripts/validate_drawio.py --strict --json <file>.drawio` when a CI-friendly final gate is useful, or when warnings such as off-page vertices or placeholder-like labels should block handoff.
-   - For reference-image replication, also run `scripts/validate_replication_artifacts.py <workdir> --require-screenshot-review` after the latest screenshot pass. Run validation after generation/preview writes finish; do not run validators in parallel with scripts that write the same artifact directory.
-   - Confirm: XML parses, page count is expected, ids and references are valid, required geometry exists, no unwanted embedded raster or external images are present, captions included/removed as requested, latest screenshot reviewed.
-   - Provide the `.drawio` path, the latest screenshot path, the self-score card, and the defect log summary. Leave the local preview server running if the user wants to continue iterating.
+```bash
+python scripts/render_drawio.py <name>.drawio --out <name>.png --pdf <name>.pdf
+```
 
-## Editing Rules
+Deliver `<name>.drawio` (editable source of truth), `<name>.png` (preview), and
+`<name>.pdf` (LaTeX-ready cropped vector — preferred over draw.io SVG to avoid
+`<foreignObject>` HTML label loss). Invite targeted v2 feedback or offer
+`python scripts/preview_drawio.py <name>.drawio` (or `--web`) for Desktop/web
+touch-ups.
 
-- Edit `.drawio` files by writing or patching XML directly. For small targeted fixes, use the file editing tool (e.g., Edit/Write in Claude Code).
-- Preserve user files and unrelated generated files.
-- Keep a working copy and a handoff copy only when useful; keep them synchronized.
-- Never claim the diagram is complete without visual verification (a screenshot).
-- Never claim the diagram is complete if the latest screenshot still has a visible P0/P1 blocker: wrong connector semantics, hidden text, clipped text, missing required content, accidental overlap, or a direct violation of the user's prompt/style reference.
-- Never claim the diagram is complete if any hard gate is unmet: style not extracted from references, fewer than 3 screenshot cycles, no complete defect inventory across 9 zones (graduated minimum: C1≥30, C2≥15, C3≥8), no fix verification, no red-team audit (≥15 findings, or ≥10 if self-score ≥45/50), self-score below 40, or self-score has any dimension ≤ 4 (≤5 is borderline and must be improved before handoff).
-- When the user asks for "100% reproduction", treat that as an iterative standard: keep finding and fixing visible differences until the user accepts or identifies next issues.
-- For reference-image replication, never skip the intermediate artifacts. A low-quality first draw usually means the observation inventory, coordinate plan, asset ledger, or rendering assumptions were underspecified.
+## Progressive Disclosure Reference Map
 
-## Common Failure Handling
-
-- **Windows long URL failure**: Do not open large diagrams through `.url` files or huge `#create=` URLs. Use local preview HTML with postMessage.
-- **Skipping pre-flight**: The most common cause of a garbage first screenshot. If you did not run `validate_visual_quality.py` before rendering, you deserve the disaster you see. Run it now, fix the FAILs, regenerate.
-- **First screenshot is terrible**: This means the pre-flight was skipped or its warnings were ignored. Go back to step 4, run `validate_visual_quality.py`, fix every FAIL, review every WARN, then re-render.
-- **Full browser screenshot (with sidebar/toolbar)**: The diagram is too small to read. CROP TO THE CANVAS. Locate the white draw.io page area in the screenshot, crop to its (x, y, w, h). If you cannot crop, resize viewport to 1920×1400, zoom out (Ctrl+-), and retake. A screenshot where the diagram is < 80% of the image is invalid for quality inspection.
-- **"I only found 8 defects"**: You are not scanning all 9 zones systematically. Minimum 30. Start over from zone 1, pixel by pixel. Every cell, every edge, every gap.
-- **Saving from preview**: The local preview cannot silently overwrite local files (browser sandbox). The blue Save button triggers a `.drawio` download. Move the downloaded file back to your working path before further edits.
-- **Text overlap or overflow**: Split paragraphs into smaller text cells, reduce font size, increase container width, set stable geometry, and screenshot-check.
-- **Misaligned highlight bars**: Put highlight rectangles behind individual text lines, not behind the whole paragraph.
-- **Ugly loop arrows**: Use editable curved connectors or arcs, not large Unicode arrow glyphs, unless the reference explicitly uses glyphs.
-- **Wrong icon fidelity**: Build editable approximations from primitives, or ask for/download the exact icon when exactness matters.
-- **Missing generic icons**: Check `assets/icons/ICON-MANIFEST.md` before searching the web. Use the bundled MIT-licensed Tabler SVGs for generic document, media, storage, routing, tool, metric, and status icons.
-- **Rich text or formulas render literally**: Use the safe helper pattern in `references/xml-authoring.md`; escape normal text and use deliberate raw HTML only for agent-authored tags such as `<i>` or `<sub>`.
-- **Stale preview**: Add a query string such as `?rev=3`, regenerate preview HTML, or reopen the tab.
-- **Editor chrome hiding details**: Resize viewport, zoom inside draw.io, or export a PNG if draw.io CLI is available.
-- **Partial screenshot false positives**: If the screenshot clips any page edge, retake it with a larger viewport, a lower draw.io zoom, or a canvas-only crop before judging fidelity.
-- **Research-label drift**: Re-read the source paper or code when labels start becoming generic. Prefer exact names from the source material.
-- **Preview iframe not loading**: Wait a few more seconds — the `embed.diagrams.net` iframe can take 3-5 seconds on slow connections. If it still fails, verify internet access.
-
-## Bundled Helpers
-
-- `VERSION`: installed skill version marker. Use it through `scripts/check_skill_update.py`, not by checking for a specific feature string.
-- `scripts/check_skill_update.py`: compare the installed skill version with the canonical GitHub version.
-- `scripts/make_drawio_preview.py`: build a local short-URL preview HTML that loads `.drawio` XML into diagrams.net via `postMessage`.
-- `scripts/serve_drawio_preview.py`: generate the preview HTML and serve it on `127.0.0.1` with an optional browser launch.
-- `scripts/validate_drawio.py`: parse, structurally validate, count labels/assets, and sanity-check `.drawio` files before handoff. Supports `--strict` and `--json`.
-- `scripts/validate_visual_quality.py`: **pre-render static checker.** Parses `.drawio` XML and computes visual defects without rendering — arrow-box collisions, text overflow risk, font proportionality, spacing variance, color incoherence, element overlap, orphan labels, font size anomalies, and edge density. Run before first preview. Zero FAILs required. Supports `--json`, `--strict`, `--rules`.
-- `assets/icons/ICON-MANIFEST.md`: local MIT-licensed SVG icon inventory and usage rules.
-- `assets/reference-images/REFERENCE-IMAGES.md`: bundled top-conference-style figure references for style fallback.
-- `references/drawio-workflow.md`: full professional workflow for prompt/paper/code/reference-image to editable draw.io.
-- `references/self-supervision-and-intake.md`: mixed-input intake, diagram brief, mandatory 5-dimension audit, red-team role switch, self-scoring card, and hard gates before handoff.
-- `references/xml-preflight.md`: explains every pre-render static check — what it catches, why it matters, and why XML alone blinds the agent to these defects.
-- `references/style-extraction.md`: mandatory style extraction protocol — how to sample palettes, measure typography, identify layout rhythm, and extract arrow grammar from reference images before drawing. Use whenever the user provides style reference images.
-- `references/topconf-paper-style.md`: top-conference computer-science figure style, fallback reference selection, and paper-quality bar.
-- `references/primitive-icons.md`: reusable editable primitive recipes for common research-figure icons.
-- `references/reference-replication-protocol.md`: low-freedom protocol for high-fidelity reference-image replication.
-- `references/xml-authoring.md`: XML, layout, style, edge, text, icon, and iteration patterns.
+| When You Need | Load Reference |
+| :--- | :--- |
+| 7 Zero-AI-Taste visual laws, 5 canonical Surface Profiles (exact HEX/fonts/corners/strokes), domain routing | `references/ccfa-visual-grammar.md` |
+| `drawio_kit.py` & `patch_drawio.py` exact signatures (19 primitives, `math_label`, transparent arrows), CLI, raw XML | `references/drawio-kit-api.md` |
+| 7-axis anti-AI-slop Critic rubric, white-label/cage/legend checks, Exact Replica Side-by-Side Diff protocol | `references/visual-critic-harness.md` |
+| Human-in-the-loop v1->v2->Desktop workflow, all 50 built-in icon IDs, Tier-2 custom SVG, Tier-3 real media | `references/intake-and-assets.md` |

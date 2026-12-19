@@ -238,19 +238,19 @@ Contrasts **three generative image-editing formulations across an open white thr
 
 <img src="./assets/showcase/manifold_flow_editing_mechanism.png" width="100%" alt="Geometric manifold comparison of ODE inversion and FlowEdit" />
 
-### 20. CXL 3.0 & GDDR6-PIM Heterogeneous Near-Memory Accelerator Fabric
+### 20. CXL 3.0 & GDDR6-PIM Sculptural 3D Near-Memory Silicon Architecture
 
-Illustrates a **visual-first CXL 3.0 and GDDR6-PIM hardware architecture on an open white canvas**, combining a **pinned Host CPU silicon die, trapezoidal switch and VLIW decoder, compact opcode stream, four-lane MAC reduction tree with sigmoid unit, three-dimensional eight-bank SRAM stack, sixteen striped four-bank-group DRAM dies with inline circular MAC units, and three flush semantic buses**.
+Depicts a **zero-box-wall CXL 3.0 and GDDR6-PIM silicon architecture on a clean open canvas**, pairing **three-dimensional CXL flit slabs, an unboxed four-by-four crossbar lattice, a segmented VLIW ribbon, a three-dimensional packed INT4 weight prism, an open four-lane MAC reduction tree with SFU curve, eight standing three-dimensional SRAM bank blades, sixteen physical four-bank-group DRAM dies on a silicon substrate, and a sunlit-cream zoomed single-bank SIMD micro-circuit**.
 [Editable `.drawio`](./examples/cxl_pim_accelerator_fabric.drawio)
 
-<img src="./assets/showcase/cxl_pim_accelerator_fabric.png" width="100%" alt="CXL 3.0 and GDDR6-PIM heterogeneous near-memory accelerator fabric" />
+<img src="./assets/showcase/cxl_pim_accelerator_fabric.png" width="100%" alt="CXL 3.0 and GDDR6-PIM sculptural 3D near-memory silicon architecture" />
 
-### 21. GPU Memory Bandwidth Hierarchy, Async Warp-Group Pipeline & 3D SM Dataflow
+### 21. GPU Memory Bandwidth Hierarchy, 128B XOR Bank Swizzle & Open-Canvas SM FlashAttention
 
-Unites an **open-canvas four-tier memory bandwidth pyramid with proportional latency bars and a staggered asynchronous producer-consumer execution timeline** on the left with a **three-dimensional HBM and XOR-swizzled SRAM tile dataflow** on the right featuring a **trapezoidal TMA funnel, circular four-stage barrier ring, five-by-five score matrix, smooth Online Softmax curve, and closed recurrence loop**.
+Unites a **pure open-white heat-gradient memory bandwidth pyramid with matching latency bars, a Linear-versus-XOR bank-conflict Latin square, and a four-track asynchronous warp-group execution timeline** on the left with an **unboxed Streaming Multiprocessor FlashAttention pipeline** on the right featuring **tilted three-dimensional HBM3e tensor slabs, a floating TMA funnel, a circular four-stage barrier ring with phase bits, ping-pong swizzled SRAM tile grids, dual three-dimensional WGMMA systolic arrays, a six-by-six causal score heatmap with colorbar, Online Softmax running statistics, a closed rescaling recurrence loop, and a three-dimensional coalesced output prism**.
 [Editable `.drawio`](./examples/gpu_tensor_memory_hierarchy.drawio)
 
-<img src="./assets/showcase/gpu_tensor_memory_hierarchy.png" width="100%" alt="GPU memory bandwidth hierarchy, async warp-group pipeline and 3D SM dataflow" />
+<img src="./assets/showcase/gpu_tensor_memory_hierarchy.png" width="100%" alt="GPU memory bandwidth hierarchy, 128B XOR bank swizzle and open-canvas SM FlashAttention" />
 
 ### 22. Vertical Macro Hybrid Tower with Dual Sunlit-Amber Micro Zoom Panels
 

@@ -238,19 +238,19 @@ npx skills add Will-hxw/drawio-diagram-builder
 
 <img src="./assets/showcase/manifold_flow_editing_mechanism.png" width="100%" alt="常微分反演与流编辑机制的三列几何流形对比" />
 
-### 20. CXL 3.0 与 GDDR6-PIM 异构近存加速芯片架构
+### 20. CXL 3.0 与 GDDR6-PIM 立体三维近存加速芯片架构
 
-在 **舒展留白的纯白画布上以纯图形硬件语言** 刻画近存加速芯片，有机串联 **带物理引脚的主机硅片、梯形 CXL 交换机与 VLIW 译码器、微指令令牌条、四路乘加归约树与激活单元、三维八体共享 SRAM 立体栈、十六通道条纹四 Bank-Group 存算晶片及三层齐平语义总线**。
+以 **去框化的开放画布与低饱和莫兰迪三维硅片造型** 刻画近存加速芯片：左侧串联 **三维 CXL 3.0 Flit 切片、开放四乘四交叉开关格栅与分段 VLIW 指令带**，中上部以 **三维压缩 INT4 权重棱柱、开放四路乘加归约树、SFU 激活曲线与八片等轴测三维共享 SRAM 硅片阵列** 构成核心通路，下方排布 **三层齐平总线、十六通道物理 DRAM 存算晶片** 及暖米黄 **单 Bank 16 宽 PIM 微电路放大视窗**。
 [可编辑 `.drawio` 源文件](./examples/cxl_pim_accelerator_fabric.drawio)
 
-<img src="./assets/showcase/cxl_pim_accelerator_fabric.png" width="100%" alt="CXL 3.0 与 GDDR6-PIM 异构近存加速芯片架构" />
+<img src="./assets/showcase/cxl_pim_accelerator_fabric.png" width="100%" alt="CXL 3.0 与 GDDR6-PIM 立体三维近存加速芯片架构" />
 
-### 21. GPU 显存带宽金字塔、异步流水时间轴与三维张量核心数据流
+### 21. GPU 显存热力金字塔、128B XOR 银行交错与开放画布 SM 注意力数据流
 
-在 **单一垂直虚线划分的开放纯白画布** 上，左侧将 **四层带宽金字塔、比例延迟柱与异步交错执行的生产者–消费者 Gantt 流水时间轴** 直观对齐，右侧以 **三维 HBM 堆叠、梯形 TMA、三维 XOR 交错 SRAM 瓦片立方体、圆形四阶段屏障环、五阶注意力热力矩阵、平滑 Online Softmax 曲线与闭环残差递推** 呈现完整数据通路。
+在 **单一垂直虚线划分的纯粹开放纯白画布** 上摆脱传统方框围栏，左侧高密度排布 **金–橙–珊瑚–绛红热力渐变四层带宽金字塔与延迟条、线性冲突与无冲突 XOR 银行映射拉丁方阵及四轨异步 Warp-Group 流水时间轴**；右侧自然串联 **倾斜三维 HBM3e 矩阵切片、浮动 TMA 漏斗、四阶段屏障环与相位位、乒乓 XOR 交错 SMEM 瓦片、双组三维 WGMMA 脉动阵列、六阶因果得分热力矩阵与色标、Online Softmax 曲线、闭环重缩放递推及三维合并输出棱柱**。
 [可编辑 `.drawio` 源文件](./examples/gpu_tensor_memory_hierarchy.drawio)
 
-<img src="./assets/showcase/gpu_tensor_memory_hierarchy.png" width="100%" alt="GPU 显存带宽金字塔、异步流水时间轴与三维张量核心数据流" />
+<img src="./assets/showcase/gpu_tensor_memory_hierarchy.png" width="100%" alt="GPU 显存热力金字塔、128B XOR 银行交错与开放画布 SM 注意力数据流" />
 
 ### 22. 纵向宏观混合主干塔与双层暖金微架构放大面板
 

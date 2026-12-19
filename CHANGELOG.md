@@ -5,6 +5,55 @@ All notable changes to `drawio-diagram-builder` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.0] - 2026-12-20
+
+### Summary — Open-Canvas Zero-Box-Wall Rebuilds (#20, #21), Sharp Hairline/Borderless Craft (#07), Exact Center-to-Center Graph Rays (#11) & Holistic Skill Taste Refinement
+
+`2.10.0` removes box-wall header cages and oversized clipart icons alike by
+reimagining `#20` as a sculptural Morandi 3D silicon architecture and `#21` as
+a pure open-white heat-gradient GPU hierarchy & FlashAttention pipeline,
+refines `#07` and `#11` to crisp `0px` hairline/borderless geometry with exact
+circle-center graph rays, and holistically polishes `SKILL.md` and every
+reference document into a calm, cohesive, non-defensive Scientific Visual
+Director guide.
+
+### Changed
+
+- **Four Showcase Upgrades (Zero Header-Bar Box Walls, Zero AI Borders)**:
+  - **Refined `#07` (`video_condensation_fusion.drawio`)**: Converted all
+    rounded cards and thick colored pastel borders across Stages A/B/C to
+    strict `0px` sharp geometry with borderless soft-lavender, soft-rose, and
+    soft-sage panels paired with hairline `0.85-1.0px` `#111827` ink strokes.
+  - **Refined `#11` (`invariant_graph_nas_framework.drawio`)**: Replaced colored
+    pastel strokes and dashed legend cages with hairline `0.8-1.0px` black ink
+    and borderless tinted slabs; rebuilt all 3 two-community NOI-graphs, 4
+    mini-graphs, main Weight-share SuperNet rays, and 6 curriculum/output
+    mini-DAGs so every connecting edge passes geometrically through exact sphere
+    centers `(cx, cy)`.
+  - **Reimagined `#20` (`cxl_pim_accelerator_fabric.drawio`)**: Zero header-bar
+    boxes on an open `1180x528` Morandi slate-teal/terracotta/sage canvas:
+    3D isometric CXL flit slabs, unboxed 4×4 crossbar lattice, VLIW bit-slice
+    ribbon, 3D packed INT4 weight prism, open 4-lane MAC tree + open L-axis SFU
+    curve, 8 fanned standing 3D SRAM bank blades (`B0..B7`), 3 flush buses,
+    physical 4-BG DRAM silicon dies on warm-sand 3D substrates, and a
+    sunlit-cream zoomed single-bank 16-wide SIMD micro-circuit.
+  - **Reimagined `#21` (`gpu_tensor_memory_hierarchy.drawio`)**: Zero header-bar
+    boxes on a pure open `#FFFFFF` `1180x528` canvas: clip-proof heat-gradient
+    4-tier memory pyramid (gold→apricot→coral→rose) + matching latency bars,
+    Linear-vs-XOR 128B bank-swizzle Latin square, 4-track async `WG0`–`WG3`
+    Gantt timeline, 3D tilted HBM3e tensor slabs, floating TMA funnel, circular
+    `mbarrier` ring + phase bits, ping-pong swizzled SMEM grids, dual 3D `2×2`
+    WGMMA arrays, bare `6×6` causal score heatmap + colorbar, open Online
+    Softmax curve + floating equations, closed `α_j` recurrence loop, inline
+    `÷ l_i` operator, and 3D coalesced `O_tile` output prism.
+- **Holistic Non-Defensive Skill Polish & Refreshed 27-Exemplar Vault (`v2.10.0`)**:
+  - Streamlined `SKILL.md` (141 lines), `references/ccfa-visual-grammar.md`,
+    `references/component-design-vocabulary.md`, `references/intake-and-assets.md`,
+    and `references/visual-critic-harness.md` around four cohesive positive
+    pillars of publication taste, replacing repetitive reactive ban lists.
+  - Refreshed the 27-exemplar vault (`#06`, `#13`, `#25`, `#27`) and all 4
+    contact sheets with 4-way `2.10.0` version parity.
+
 ## [2.9.0] - 2026-12-20
 
 ### Summary — Visual-First Graphical Density Law (Anti-Box-Wall & Zero Middle-Dot Slop), Cool-Tone #12 Math Fix & Ground-Up Non-Box Hardware Rebuilds (#20, #21)

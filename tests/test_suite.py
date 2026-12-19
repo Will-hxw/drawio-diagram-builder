@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Comprehensive zero-dependency test suite for drawio-diagram-builder v2.9.0.
+"""Comprehensive zero-dependency test suite for drawio-diagram-builder v2.10.0.
 
 Uses Python 3.8+ standard library unittest only; runs all temporary artifacts in
 isolated temp directories with zero workspace side effects.
@@ -129,7 +129,7 @@ class TestPackagingAndBudget(unittest.TestCase):
         ex_manifest = json.loads((EXEMPLARS_DIR / "manifest.json").read_text(encoding="utf-8"))
         v_ex = str(ex_manifest.get("version", "")).strip()
         self.assertRegex(v_file, r"^\d+\.\d+\.\d+$")
-        self.assertEqual(v_file, "2.9.0", f"Expected VERSION == 2.9.0, got {v_file}")
+        self.assertEqual(v_file, "2.10.0", f"Expected VERSION == 2.10.0, got {v_file}")
         self.assertEqual(v_file, v_meta, "VERSION and skill-meta.json version mismatch")
         self.assertEqual(v_file, v_fm, "VERSION and SKILL.md frontmatter metadata.version mismatch")
         self.assertEqual(v_file, v_ex, "VERSION and assets/exemplars/manifest.json version mismatch")
@@ -1278,7 +1278,7 @@ class TestVisualExemplars(unittest.TestCase):
         self.assertIsNone(_CJK_RE.search(manifest_raw), "Unexpected CJK character in exemplars manifest.json")
         manifest = json.loads(manifest_raw)
 
-        self.assertEqual(manifest.get("version"), "2.9.0", "Expected exemplars manifest version 2.9.0")
+        self.assertEqual(manifest.get("version"), "2.10.0", "Expected exemplars manifest version 2.10.0")
         self.assertEqual(manifest.get("count"), 27, "Expected exemplars manifest count == 27")
         self.assertEqual(
             manifest.get("contact_sheet"),

@@ -4,7 +4,7 @@
 
 ## 1. 27-Exemplar Zero-Blemish Visual Vault (`assets/exemplars/`)
 
-The built-in visual vault (`assets/exemplars/manifest.json`, `version: "2.9.0"`)
+The built-in visual vault (`assets/exemplars/manifest.json`, `version: "2.10.0"`)
 curates **27 zero-blemish, ultra-high-density publication exemplars** across 3
 balanced 3x3 domain groups (9 each) and **4 visual contact sheets**. Every low-
 density or off-standard exemplar has been strictly purged, and 23 of 27 cards
@@ -43,7 +43,7 @@ are directly backed by our own natively editable `.drawio` showcase sources.
 | `#03` | `03_dual_pill_agentic_distillation.jpg` | Full | Deep-teal & deep-plum solid top pill banners, 49 borderless icons, trajectory dot chains, Student/Teacher probability histograms, sigmoid microplot, dashed joint loss bar |
 | `#04` | `04_continual_bowtie_train_infer.jpg` | Full | Classic `Times New Roman`, crisp `#000` strokes + vertical dashed train/infer divider, task chevrons with real RGB photos, cobalt/orange bowties, switch consolidation inset |
 | `#05` | `05_radial_halo_data_engine.jpg` | Full | Warm rose radial glow centerpiece, 45-deg diagonally hatched central data pools, crimson numbered stage flags, borderless pure-color workflow icons, metric screening cards |
-| `#06` | `06_metallic_caps_video_condensation.jpg` | Full | Clean sans + italic math, 3-tier vertical dashed stages with metallic slate header caps, real RGB + thermal-IR clip stacks, canvas grids, bipartite attention, stage zoom cone |
+| `#06` | `06_metallic_caps_video_condensation.jpg` | Full | Strict `0px` sharp hairline ink & borderless soft-lavender/rose/sage panels, 3 vertical stages with metallic slate caps, real RGB + thermal-IR stacks, canvas grids, bipartite attention, stage zoom cone |
 | `#07` | `07_sim2real_humanoid_motion_rl.jpg` | Full | Four-panel `(a)-(d)` open canvas split by dashed gray rules, `Times New Roman`, pure-white human-to-robot retargeting sequences, unrolled recurrence arcs, golden reward arrows, physics zoom cone |
 | `#08` | `08_olive_ochre_drift_voronoi.jpg` | Full | Distinctive earthy olive/ochre/terracotta palette, 45-deg hatched model trapezoids, low-rank green bowtie factorization, k-means Voronoi dashed cluster partition, fused photos |
 | `#09` | `09_composable_workflow_arch.jpg` | Wide | Three-stage composable workflow packing miniature style-lock cards, matrix+colorbar, waveform+histogram, 3D geometry, native math & real media, and critic repair loop |
@@ -55,7 +55,7 @@ are directly backed by our own natively editable `.drawio` showcase sources.
 | `#10` | `10_swiss_sharp_matrix_mining.jpg` | Full | Strict `0px` Swiss sharp `#000` geometry, unified `Times New Roman`, 6x6 grayscale similarity matrices + colorbar, horizontal score histogram, 45-deg hatched fused prompt strips |
 | `#11` | `11_simplex_cube_ot_retrieval.jpg` | Full | Bold sans + TNR math, left multimodal pipeline + right stacked math panels: 3D Dirichlet simplex tetrahedra, 3D uncertainty cube, scatter quadrants, OT bipartite matching |
 | `#12` | `12_scholarly_serif_backbone_blocks.jpg` | Compact | 3-column open-canvas `Times New Roman` anatomy split solely by vertical dashed rules, crisp `#000` pastel blocks, residual skip arcs, local/global micro-graphs |
-| `#13` | `13_gray_slabs_supernet_graph_nas.jpg` | Full | Borderless pale-gray vertical stage slabs + `Times New Roman`, colored community graphs, braided disentanglement helix, Weight-share SuperNet, 3-stage curriculum search DAGs |
+| `#13` | `13_gray_slabs_supernet_graph_nas.jpg` | Full | Borderless pale-gray stage slabs + hairline black `0px` ink, symmetric center-to-center community graphs, braided helix, exact-ray Weight-share SuperNet & 3-stage curriculum DAGs |
 | `#14` | `14_single_accent_sparse_kernel.jpg` | Full | Left-to-right cool glacier-sky, periwinkle & seafoam sparse attention kernel, 2.5D multi-head capsules, 4x6 paged KV bank, 10-bar thresholded histogram, binary mask strip, 6x6 causal matrix & stacked-fraction math |
 | `#15` | `15_waveform_codebook_forecasting.jpg` | Full | Borderless pale-gray stage slabs + `Times New Roman`, `#000` operator blocks, dual-path Residual vs. Quantization branches, inline continuous waveform tiles, translucent clusters |
 | `#16` | `16_latex_serif_residual_bus_moe.jpg` | Tall | LaTeX `Times New Roman` vertical hybrid stack, parallel burgundy cross-layer residual highway, ghost inactive experts vs. active routed experts, router bar histogram |
@@ -72,9 +72,9 @@ are directly backed by our own natively editable `.drawio` showcase sources.
 | `#22` | `22_physics_raytracing_radiance_curves.jpg` | Full | `0px` sharp `#000` pastel math panels + `Times New Roman`, genuine photorealistic Cornell-box optics render with collinear multi-bounce rays, zoomed insets, stacked transient curves |
 | `#23` | `23_manifold_vector_flow_editing.jpg` | Full | Open pure-white 3-column comparative geometry split by two vertical dashed lines, `Times New Roman`, radial manifold clouds, tangent velocity parallelograms, photorealistic Tiger-to-Cat filmstrips |
 | `#24` | `24_matte_bento_3d_scene_generation.jpg` | Full | Modern matte cool-gray canvas with borderless pure-white Bento cards (`strokeColor=none`), crisp sans, circular zoom lenses, relation/physics graphs, hero 3D renders |
-| `#25` | `25_sharp_navy_hardware_three_buses.jpg` | Full | Visual-first CXL 3.0 & GDDR6-PIM hardware architecture on open white canvas: pinned Host CPU die, trapezoidal switch & decoder, circular PC, 4-lane MAC reduction tree, 3D 8-bank SRAM stack & 4-BG DRAM dies (zero box walls) |
+| `#25` | `25_sharp_navy_hardware_three_buses.jpg` | Full | Zero-box-wall sculptural 3D CXL 3.0 & GDDR6-PIM silicon architecture: 3D flit slabs, open 4x4 crossbar, VLIW ribbon, 3D packed INT4 prism, open MAC tree + SFU curve, 8 fanned 3D SRAM blades, physical DRAM dies & sunlit-cream bank micro-circuit zoom |
 | `#26` | `26_gpu_memory_pyramid_kv_kernels.jpg` | Compact | Square `0px` sharp `#000` GPU kernel tiling figure, sparse KV block matrices, thread-block bars color-linked to a 4-tier memory pyramid (Reg/SMEM/L2/Global) |
-| `#27` | `27_gpu_tensor_memory_hierarchy.jpg` | Full | Open-canvas GPU memory pyramid + latency bars, staggered WG0/WG1/WG2 Gantt timeline, 3D HBM stack, trapezoidal TMA, 3D XOR-swizzled Q/K/V cubes, circular mbarrier ring, 5x5 score matrix & smooth Online Softmax curve |
+| `#27` | `27_gpu_tensor_memory_hierarchy.jpg` | Full | Pure open-white GPU hierarchy (zero box cages): heat-gradient 4-tier pyramid + latency bars, Linear-vs-XOR bank-swizzle Latin square, 4-track Gantt timeline, 3D HBM slabs, TMA funnel, circular mbarrier ring, ping-pong SMEM, dual 2x2 WGMMA arrays, 6x6 causal heatmap + colorbar, Online Softmax & 3D O_tile prism |
 
 ---
 
@@ -106,8 +106,8 @@ contrasting aesthetics and remix independent axes freely:
 | **Disaggregated GPU Serving** | `examples/disaggregated_gpu_serving.drawio` | `https://raw.githubusercontent.com/Will-hxw/drawio-diagram-builder/main/assets/showcase/disaggregated_gpu_serving.png` | Disaggregated prefill-decode serving cluster & KV pools · Sharp `0px` hardware nodes, tricolor dash-dot swimlanes, RDMA hub, SLO brackets |
 | **Time-Resolved Rendering** | `examples/time_resolved_neural_rendering.drawio` | `https://raw.githubusercontent.com/Will-hxw/drawio-diagram-builder/main/assets/showcase/time_resolved_neural_rendering.png` | SIGGRAPH physical transient neural renderer · Photorealistic Cornell-box render, collinear multi-bounce rays, zoomed insets, stacked curves |
 | **Manifold Flow Editing** | `examples/manifold_flow_editing_mechanism.drawio` | `https://raw.githubusercontent.com/Will-hxw/drawio-diagram-builder/main/assets/showcase/manifold_flow_editing_mechanism.png` | Comparative ODE inversion vs. FlowEdit geometric manifolds · 3-column open canvas, tangent velocity parallelograms, photorealistic Tiger-to-Cat strips |
-| **CXL-PIM Accelerator Fabric** | `examples/cxl_pim_accelerator_fabric.drawio` | `https://raw.githubusercontent.com/Will-hxw/drawio-diagram-builder/main/assets/showcase/cxl_pim_accelerator_fabric.png` | Visual-first CXL 3.0 & GDDR6-PIM hardware · Pinned CPU silicon die, trapezoidal switch/decoder, 4-lane MAC reduction tree, 3D 8-bank SRAM stack & striped 4-BG DRAM dies |
-| **GPU Tensor Hierarchy** | `examples/gpu_tensor_memory_hierarchy.drawio` | `https://raw.githubusercontent.com/Will-hxw/drawio-diagram-builder/main/assets/showcase/gpu_tensor_memory_hierarchy.png` | Open-canvas GPU memory pyramid, staggered WG0/WG1/WG2 Gantt timeline & 3D SM dataflow · 3D HBM & XOR-swizzled Q/K/V cubes, circular mbarrier ring, 5x5 matrix & Softmax curve |
+| **CXL-PIM Accelerator Fabric** | `examples/cxl_pim_accelerator_fabric.drawio` | `https://raw.githubusercontent.com/Will-hxw/drawio-diagram-builder/main/assets/showcase/cxl_pim_accelerator_fabric.png` | Sculptural 3D CXL 3.0 & GDDR6-PIM silicon architecture · 3D flit slabs, open 4x4 crossbar, VLIW ribbon, 3D INT4 prism, open MAC tree & SFU curve, fanned 8-bank 3D SRAM blades, physical DRAM dies & sunlit-cream bank zoom |
+| **GPU Tensor Hierarchy** | `examples/gpu_tensor_memory_hierarchy.drawio` | `https://raw.githubusercontent.com/Will-hxw/drawio-diagram-builder/main/assets/showcase/gpu_tensor_memory_hierarchy.png` | Pure open-white GPU memory hierarchy & SM FlashAttention · Heat-gradient pyramid + latency bars, Linear-vs-XOR bank-swizzle Latin square, 4-track Gantt timeline, 3D HBM slabs, mbarrier ring, ping-pong SMEM, dual WGMMA, 6x6 causal heatmap, Online Softmax & 3D O_tile prism |
 | **Vertical Macro-Micro Tower** | `examples/vertical_macro_micro_tower.drawio` | `https://raw.githubusercontent.com/Will-hxw/drawio-diagram-builder/main/assets/showcase/vertical_macro_micro_tower.png` | Tall macro hybrid backbone with dual sunlit-amber micro zooms · 7 straight diagonal callouts, M-times lightning icon, crimson-dashed MoE/Attn panels |
 
 ---

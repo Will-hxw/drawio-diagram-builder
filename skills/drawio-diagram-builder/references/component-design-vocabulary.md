@@ -70,19 +70,20 @@ plain boxes)** across every diagram.
 
 ---
 
-## 6. Memory, Caching, Hardware & Distributed Systems (Visual Silicon, NOT Box Walls!)
+## 6. Memory, Caching, Hardware & Distributed Systems (Open Sculptural Silicon)
 
-**Critical Rule**: Never draw hardware architectures as nested walls of
-rectangles stuffed with text specs! Express hardware physically and visually:
+Express hardware physically and spatially on open white or whisper-light washes
+rather than trapping subsystems inside header-bar boxes or oversized clipart:
 
 | Visual Encoding Option | When It Shines | Vault Exemplar | Craft Recipe |
 | :--- | :--- | :---: | :--- |
-| **4-Tier Bandwidth Pyramid + Cycle-Latency Bars** | GPU memory walls, HBM/L2/SMEM/RMEM specs | `#26,#27` | Open-canvas frustum pyramid + proportional horizontal latency bar chart |
-| **Staggered Async Warp-Group Gantt Pipeline** | Producer-consumer overlap, latency hiding | `#27` | 3 horizontal swim-tracks (`WG0/WG1/WG2`) with staggered colored bars + dashed barrier arcs |
-| **3D Isometric HBM / Banked SRAM Silicon Stacks** | Multi-bank SRAM, HBM3e stacks, swizzled tiles | `#25,#27` | Isometric layered silicon cubes with diagonal XOR bank-swizzle top grids |
-| **Circular Multi-Stage `mbarrier` Ring & Trapezoids** | Ping-pong pipeline sync, TMA copy, VLIW decode | `#25,#27` | Dashed circular ring with directional nodes + tapered trapezoid funnels |
-| **Pinned CPU Silicon Die + 4-BG Striped DRAM + Circular MACs** | ISCA/ASPLOS CXL/PIM accelerators, near-memory | `#25` | Silicon chip with perimeter pins + striped DRAM arrays + row buffer + circular `x/+` MACs |
-| **Tricolor Dash-Dot Swimlanes + Stacked KV Pools** | OSDI/SOSP/MLSys disaggregated LLM serving | `#21` | Horizontal Prefill / KV / Decode dash-dot lanes + `0px` GPU/CPU/SSD stacks |
+| **Heat-Gradient Bandwidth Pyramid + Latency Bars** | GPU memory walls, RMEM/SMEM/L2/HBM specs | `#26,#27` | Open-canvas clip-proof 4-tier pyramid (gold->coral->rose) + matching cycle-latency bars |
+| **Linear-vs-XOR Bank-Swizzle Latin Square** | Shared-memory bank conflicts, tensor tiling | `#27` | Side-by-side 4x4 grids comparing conflicting column vs. conflict-free `col xor row` permutation |
+| **4-Track Async Warp-Group Gantt Pipeline** | Producer-consumer overlap, TMA/MMA/SFU hiding | `#27` | Horizontal `WG0`-`WG3` swim-tracks with staggered bars + curved dashed `mbarrier` handoffs |
+| **Fanned 3D Isometric Bank Blades & Tensor Slabs** | Multi-bank SRAM (`B0..B7`), HBM3e, packed INT4 weights | `#25,#27` | Standing 3D silicon slices over a swizzle bus rail + tilted striped 3D matrix slabs (zero outer box) |
+| **Open Crossbar Lattice, VLIW Ribbon & MAC Tree** | CXL switches, VLIW dispatch, SIMD reduction, SFU | `#25` | Bare 4x4 wire lattice + crosspoints, segmented bit-field ribbon, center-to-center `x/+` tree + open L-axis curve |
+| **Physical DRAM Silicon Dies + Sunlit Bank Zoom** | ISCA/ASPLOS CXL/PIM accelerators, near-memory | `#25` | Open 4-BG DRAM arrays on 3D sand substrate + dashed zoom into sunlit-cream 16-wide SIMD micro-circuit |
+| **Tricolor Dash-Dot Swimlanes + Stacked KV Pools** | OSDI/SOSP/MLSys disaggregated LLM serving | `#21` | Horizontal Prefill / KV / Decode dash-dot lanes + `0px` GPU/CPU/SSD stacks & SLO brackets |
 
 ---
 

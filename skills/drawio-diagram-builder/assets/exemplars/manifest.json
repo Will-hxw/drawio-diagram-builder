@@ -1,5 +1,5 @@
 {
-  "version": "2.9.0",
+  "version": "2.10.0",
   "count": 27,
   "contact_sheet": "inspiration_sheet.png",
   "sheets": [
@@ -9,7 +9,7 @@
       "layout": "3x4",
       "width": 1588,
       "height": 1470,
-      "size_bytes": 455631,
+      "size_bytes": 461979,
       "exemplar_ids": [
         "01_multipanel_vivid_adapter",
         "02_comic_editorial_rl_pipeline",
@@ -31,7 +31,7 @@
       "layout": "3x3",
       "width": 1648,
       "height": 1184,
-      "size_bytes": 382014,
+      "size_bytes": 422278,
       "exemplar_ids": [
         "01_multipanel_vivid_adapter",
         "02_comic_editorial_rl_pipeline",
@@ -50,7 +50,7 @@
       "layout": "3x3",
       "width": 1648,
       "height": 1184,
-      "size_bytes": 387913,
+      "size_bytes": 384709,
       "exemplar_ids": [
         "10_swiss_sharp_matrix_mining",
         "11_simplex_cube_ot_retrieval",
@@ -69,7 +69,7 @@
       "layout": "3x3",
       "width": 1648,
       "height": 1184,
-      "size_bytes": 319930,
+      "size_bytes": 311568,
       "exemplar_ids": [
         "19_morandi_3d_prisms_coding_tree",
         "20_vertical_wash_3d_reconstruction",
@@ -99,7 +99,7 @@
       "when_to_pick": "Pick for dense flagship multi-panel method teasers combining overview flow with 2-3 internal module zoom panels.",
       "width": 1200,
       "height": 815,
-      "size_bytes": 219885
+      "size_bytes": 219912
     },
     {
       "id": "02_comic_editorial_rl_pipeline",
@@ -116,7 +116,7 @@
       "when_to_pick": "Pick for multi-stage SFT/RL, agentic reasoning, or prompt-centric training pipelines with concrete evidence snippets.",
       "width": 1200,
       "height": 534,
-      "size_bytes": 165574
+      "size_bytes": 165541
     },
     {
       "id": "03_dual_pill_agentic_distillation",
@@ -184,7 +184,7 @@
       "when_to_pick": "Pick for multi-stage train-freeze-infer pipelines integrating dual-modality imagery and latent condensation.",
       "width": 1200,
       "height": 630,
-      "size_bytes": 184496
+      "size_bytes": 170035
     },
     {
       "id": "07_sim2real_humanoid_motion_rl",
@@ -269,7 +269,7 @@
       "when_to_pick": "Pick for mathematically intensive multimodal retrieval, uncertainty modeling, or optimal-transport papers.",
       "width": 1200,
       "height": 572,
-      "size_bytes": 211086
+      "size_bytes": 211022
     },
     {
       "id": "12_scholarly_serif_backbone_blocks",
@@ -302,8 +302,8 @@
       "signature_components": "Colored community graphs, braided disentanglement helix, Weight-share SuperNet, 3-stage curriculum search DAGs",
       "when_to_pick": "Pick for GNN, NAS, disentangled representation, or multi-stage evolutionary/curriculum search frameworks.",
       "width": 1200,
-      "height": 469,
-      "size_bytes": 132397
+      "height": 459,
+      "size_bytes": 115759
     },
     {
       "id": "14_single_accent_sparse_kernel",
@@ -422,7 +422,7 @@
       "when_to_pick": "Pick for 3D reconstruction, neural rendering, Gaussian splatting, or multi-view geometric transformer pipelines.",
       "width": 1200,
       "height": 449,
-      "size_bytes": 119099
+      "size_bytes": 119098
     },
     {
       "id": "21_dashdot_swimlanes_kvcache_system",
@@ -490,24 +490,24 @@
       "when_to_pick": "Pick for CVPR/ICCV/CoRL 3D scene generation, embodied perception, or multimodal foundation-model Bento teasers.",
       "width": 1200,
       "height": 511,
-      "size_bytes": 125201
+      "size_bytes": 125184
     },
     {
       "id": "25_sharp_navy_hardware_three_buses",
       "file": "25_sharp_navy_hardware_three_buses.jpg",
       "group": "C",
       "sheet": "sheet_3_systems_3d_embodied.png",
-      "diagram_type": "Visual-first CXL 3.0 & GDDR6-PIM near-memory hardware architecture",
+      "diagram_type": "Zero-box-wall sculptural 3D CXL 3.0 & GDDR6-PIM silicon architecture",
       "domain": "Computer Architecture / ISCA-MICRO-ASPLOS",
-      "typography": "Single-tier concise Times New Roman labels (zero prose subtitles)",
-      "surface_and_borders": "Open pure white canvas with borderless pale slabs, 3D silicon stacks, trapezoids & physical DRAM dies",
-      "palette_mood": "Cool steel-blue silicon & SRAM balanced against warm apricot PNM/PIM compute cores",
-      "arrow_style": "Three wide-corridor flush semantic buses (black CXL trunk, blue intra-die bank bus, dashed amber control)",
-      "signature_components": "Pinned Host CPU die, CXL flits, trapezoidal switch & decoder, circular PC, 4-lane MAC reduction tree + sigmoid pill, 3D 8-bank SRAM stack, 4-BG GDDR6-PIM dies",
-      "when_to_pick": "Pick for ISCA/MICRO/ASPLOS hardware accelerators and near-memory architectures without heavy text-box walls.",
+      "typography": "Single-tier concise Times New Roman labels + inline math",
+      "surface_and_borders": "Open pure white canvas with one whisper-light mist wash, 3D silicon geometry & sunlit-cream zoom inset (zero header-bar boxes)",
+      "palette_mood": "Refined Morandi slate-teal memory, warm terracotta compute, sage-olive control & warm-sand silicon substrates",
+      "arrow_style": "Three flush 18px-spaced semantic wires (charcoal CXL, steel-teal SRAM/Psum, dashed terracotta VLIW control)",
+      "signature_components": "3D CXL flit slabs, unboxed 4x4 crossbar lattice, VLIW ribbon, 3D packed INT4 weight prism, open MAC tree + SFU curve, 8 fanned 3D SRAM blades, physical 4-BG DRAM dies & sunlit-cream zoomed SIMD micro-circuit",
+      "when_to_pick": "Pick for ISCA/MICRO/ASPLOS hardware accelerators and near-memory architectures showcasing sculptural 3D silicon without box walls.",
       "width": 1200,
-      "height": 560,
-      "size_bytes": 135818
+      "height": 543,
+      "size_bytes": 139375
     },
     {
       "id": "26_gpu_memory_pyramid_kv_kernels",
@@ -524,24 +524,24 @@
       "when_to_pick": "Pick for FlashAttention, sparse kernel tiling, memory-coalescing, or GPU systems optimization figures.",
       "width": 896,
       "height": 862,
-      "size_bytes": 119357
+      "size_bytes": 119351
     },
     {
       "id": "27_gpu_tensor_memory_hierarchy",
       "file": "27_gpu_tensor_memory_hierarchy.jpg",
       "group": "C",
       "sheet": "sheet_3_systems_3d_embodied.png",
-      "diagram_type": "Open-canvas GPU memory pyramid, async Gantt pipeline & 3D SM dataflow",
+      "diagram_type": "Pure open-white GPU memory heat pyramid, 128B XOR bank swizzle, 4-track Gantt & unboxed SM FlashAttention",
       "domain": "GPU Architecture / MLSys / Tensor Kernels",
-      "typography": "Single-tier concise Times New Roman labels + clean math operators",
-      "surface_and_borders": "Open pure white canvas split by one vertical dashed rule (zero outer cages or box walls)",
-      "palette_mood": "Balanced glacier-blue memory hierarchy, warm apricot WGMMA ops, and seafoam-teal Online Softmax accents",
-      "arrow_style": "Clean 3-tier bus syntax + curved dashed orange mbarrier handoffs + closed recurrence loop",
-      "signature_components": "4-tier frustum bandwidth pyramid + latency bars, staggered WG0/WG1/WG2 Gantt timeline, 3D HBM stack, trapezoidal TMA, 3D XOR-swizzled Q/K/V cubes, circular mbarrier ring, 5x5 score matrix & Softmax curve",
-      "when_to_pick": "Pick for modern GPU kernel scheduling, FlashAttention pipelining, or hardware-software co-design figures.",
+      "typography": "Single-tier concise Times New Roman labels + floating serif equations",
+      "surface_and_borders": "Pure open #FFFFFF canvas split solely by one vertical dashed rule (zero header-bar boxes or outer cages)",
+      "palette_mood": "Warm gold-to-coral-to-rose memory speed heat gradient paired with pastel XOR swizzle, amber WGMMA & emerald-teal Softmax",
+      "arrow_style": "Clean semantic wire syntax + curved dashed orange mbarrier handoffs + closed alpha_j recurrence loop",
+      "signature_components": "Clip-proof heat-gradient pyramid + latency bars, Linear-vs-XOR bank-conflict Latin square, 4-track WG0-WG3 Gantt timeline, 3D tilted HBM slabs, TMA funnel, circular mbarrier ring + phase bits, ping-pong SMEM grids, dual 3D WGMMA arrays, bare 6x6 causal heatmap + colorbar, Online Softmax & 3D O_tile prism",
+      "when_to_pick": "Pick for modern GPU kernel scheduling, FlashAttention pipelining, bank-conflict analysis, or hardware-software co-design on pure open white.",
       "width": 1200,
-      "height": 551,
-      "size_bytes": 99204
+      "height": 539,
+      "size_bytes": 134535
     }
   ]
 }

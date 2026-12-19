@@ -49,17 +49,15 @@ automatically by `tests/test_suite.py` and `.github/workflows/ci.yml` on
    lines and `<= 10,500` characters; hard CI ceiling `170` lines / `11,000`
    characters). Place detailed visual grammars, API references, and asset
    catalogs in `references/`.
-4. **Compact Visual Exemplar Vault**: All **44 built-in zero-blemish top-venue
-   and original composable visual exemplars**
-   (`01_multipanel_vivid_adapter.jpg` through
-   `44_orig_composable_workflow_arch.jpg`) and all **5 visual contact sheets**
-   (`inspiration_sheet.png`, `sheet_1_architectures_pipelines.png`,
-   `sheet_2_mechanisms_math_circuits.png`, `sheet_3_systems_3d_embodied.png`,
-   `sheet_4_composable_originals.png`) registered in
-   `skills/drawio-diagram-builder/assets/exemplars/manifest.json` must exist on
-   disk, match the exact directory listing, and remain compact (progressive
-   JPEGs on pure `#FFFFFF` grounds; contact-sheet PNGs `< 650 KB` each; total
-   `assets/exemplars/` footprint `< 9.5 MB`).
+4. **Compact Visual Exemplar Vault**: All **27 built-in zero-blemish,
+   ultra-high-density visual exemplars** (`01_multipanel_vivid_adapter.jpg`
+   through `27_gpu_tensor_memory_hierarchy.jpg`) and all **4 visual contact
+   sheets** (`inspiration_sheet.png`, `sheet_1_architectures_pipelines.png`,
+   `sheet_2_mechanisms_math_circuits.png`, `sheet_3_systems_3d_embodied.png`)
+   registered in `skills/drawio-diagram-builder/assets/exemplars/manifest.json`
+   must exist on disk, match the exact directory listing, and remain compact
+   (crisp JPEGs on pure `#FFFFFF` grounds; contact-sheet PNGs `< 650 KB` each;
+   total `assets/exemplars/` footprint `< 7.5 MB`).
 5. **Zero False-Positive Structural Checks**: `sanitize_drawio.py` validates
    deterministic XML/ID/reference invariants only — never add heuristic
    geometry, overlap, or aesthetic rules to static validators.
@@ -160,21 +158,25 @@ Before opening a pull request, verify:
 
 - [ ] `python -B tests/test_suite.py -v` passes all automated tests with zero
       errors or leftover temporary files.
-- [ ] Any new or modified `.drawio` files among our **17 canonical editable
+- [ ] Any new or modified `.drawio` files among our **21 canonical editable
       examples** in `examples/` (`prism_multimodal_router.drawio`,
-      `verifiable_code_rl_pipeline.drawio`, `hybrid_state_transformer.drawio`,
-      `trajectory_curriculum_agent.drawio`, `spectral_causal_alignment.drawio`,
-      `multimodal_video_condenser.drawio`, `twophase_graph_retrieval.drawio`,
-      `sim2real_embodied_world.drawio`, `progressive_flow_diffusion.drawio`,
-      `speculative_tree_kernel.drawio`, `gpu_tensor_memory_hierarchy.drawio`,
-      `vertical_macro_micro_tower.drawio`,
-      `physics_neural_radiance_optics.drawio`, `bento_3d_scene_composer.drawio`,
-      `adaptive_data_curriculum_engine.drawio`, `elastic_cluster_fabric.drawio`,
-      `skill_architecture.drawio`) pass
+      `verifiable_code_rl_pipeline.drawio`, `knowledge_mining_mechanism.drawio`,
+      `agentic_selective_distillation.drawio`,
+      `continual_embodied_policy.drawio`, `omnidoc_curation_engine.drawio`,
+      `video_condensation_fusion.drawio`, `sim2real_humanoid_motion_rl.drawio`,
+      `hybrid_state_transformer.drawio`,
+      `invariant_graph_nas_framework.drawio`,
+      `dynamic_kv_indexer_kernel.drawio`, `temporal_codebook_forecaster.drawio`,
+      `residual_bus_moe_architecture.drawio`, `neural_circuit_mechanisms.drawio`,
+      `isometric_3d_restoration_tree.drawio`, `disaggregated_gpu_serving.drawio`,
+      `time_resolved_neural_rendering.drawio`,
+      `manifold_flow_editing_mechanism.drawio`,
+      `gpu_tensor_memory_hierarchy.drawio`,
+      `vertical_macro_micro_tower.drawio`, `skill_architecture.drawio`) pass
       `python skills/drawio-diagram-builder/scripts/sanitize_drawio.py <file> --json`
       with zero embedded SVG `<text>` elements and have been visually audited
-      via `render_drawio.py --scale 2`, with all **18 showcase PNGs** in
-      `assets/showcase/` (`16` original research showcase figures plus
+      via `render_drawio.py --scale 2`, with all **22 showcase PNGs** in
+      `assets/showcase/` (`20` high-density showcase figures plus
       `architecture.png` and `comparison_before_after.png`) up to date.
 - [ ] All relative file, image, and Markdown section anchor links across
       `README.md`, `README_zh.md`, `CHANGELOG.md`, and `CONTRIBUTING.md`

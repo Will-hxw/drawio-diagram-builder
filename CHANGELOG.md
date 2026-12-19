@@ -5,6 +5,86 @@ All notable changes to `drawio-diagram-builder` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.7.0] - 2026-12-20
+
+### Summary — Show-Never-Label Visual Encoding Density Overhaul, 20 High-Density Editable Showcases (Restoring Knowledge Mining), Photorealistic Studio Media & Cleaned 27-Exemplar Vault
+
+`2.7.0` enforces our highest visual density bar yet — eliminating low-density
+text-box flowcharts and fake geometric SVG renders across the entire repository,
+restoring the iconic zero-radius **Knowledge Mining Mechanism** (`#10`),
+personally hand-crafting and visually verifying **20 ultra-high-density editable
+`.drawio` showcase figures** (including genuine photorealistic Cornell-box
+optics, Tiger-to-Cat flow-editing strips, thermal-IR video stacks, and pure-white
+human-to-humanoid retargeting sequences), and purging 15 rejected exemplars to
+curate a razor-sharp **27-exemplar vault across 4 contact sheets** (`5.41 MB`).
+
+### Added
+
+- **20 Ultra-High-Density Publication-Grade Editable `.drawio` Showcase Figures (`examples/` & `assets/showcase/`)**:
+  - Restored `knowledge_mining_mechanism.drawio` (strict `0px` Swiss-sharp
+    `Times New Roman` matrix-mining mechanism, rendered cleanly at `3602×2177`),
+    upgraded `omnidoc_curation_engine.drawio`, `dynamic_kv_indexer_kernel.drawio`,
+    `temporal_codebook_forecaster.drawio`, `neural_circuit_mechanisms.drawio`,
+    `disaggregated_gpu_serving.drawio` (sharpened `0px` hardware stacks),
+    `gpu_tensor_memory_hierarchy.drawio` (enriched Hopper/Blackwell specs), and
+    added/rebuilt `continual_embodied_policy.drawio`,
+    `residual_bus_moe_architecture.drawio`, `isometric_3d_restoration_tree.drawio`,
+    `agentic_selective_distillation.drawio`, `video_condensation_fusion.drawio`,
+    `sim2real_humanoid_motion_rl.drawio`, `invariant_graph_nas_framework.drawio`,
+    `time_resolved_neural_rendering.drawio`,
+    `manifold_flow_editing_mechanism.drawio`, and
+    `vertical_macro_micro_tower.drawio` alongside `prism_multimodal_router.drawio`,
+    `verifiable_code_rl_pipeline.drawio`, `hybrid_state_transformer.drawio`, and
+    `skill_architecture.drawio` (**21 canonical editable `.drawio` files** and
+    **22 tracked showcase PNGs**, all passing `sanitize_drawio.validate_structure()`
+    with `errors == []` and `svg_with_text == 0`).
+- **Photorealistic Studio Media & Thermal-IR Visual Grounding**:
+  - Replaced synthetic geometric SVG approximations with authentic aspect-locked
+    studio renders across `time_resolved_neural_rendering.drawio` (SIGGRAPH
+    Cornell-box glass sphere & ceramic mirror render),
+    `manifold_flow_editing_mechanism.drawio` (photorealistic 5-frame Tiger-to-Cat
+    editing filmstrips), `sim2real_humanoid_motion_rl.drawio` (pure-white studio
+    human-to-humanoid retargeting pose sequences), and
+    `video_condensation_fusion.drawio` (paired RGB and thermal-infrared frame
+    stacks).
+
+### Changed
+
+- **Show-Never-Label Visual Encoding Density Law (`SKILL.md` & `references/`)**:
+  - Tightened plain text-only box cap to **`< 35%`** as **Veto #1**, banning
+    sparse big-box label flowcharts and fake geometric SVG renders for physical
+    optics, 3D scenes, robots, or photographic editing strips.
+  - Updated `SKILL.md` (pure English, `<= 165` lines / `<= 10,800` chars),
+    `references/ccfa-visual-grammar.md`, `references/intake-and-assets.md`, and
+    `references/visual-critic-harness.md` to align with **27 exemplars**,
+    **4 contact sheets**, **20 showcase URLs**, and **100 icons (`v2.3.0`)**.
+- **Cleaned 27-Exemplar Zero-Blemish Visual Vault (`skills/drawio-diagram-builder/assets/exemplars/`)**:
+  - Purged 15 lower-density or off-standard exemplars (`04`, `08`, `09`, `16`,
+    `28`, `31`–`37`, `40`–`42`, plus redundant `43`/`39`) and reorganized the
+    surviving **27 museum-grade exemplars** into three balanced `3×3` domain
+    contact sheets (`sheet_1_architectures_pipelines.png`,
+    `sheet_2_mechanisms_math_circuits.png`, `sheet_3_systems_3d_embodied.png`)
+    plus the `3×4` top-12 sampler `inspiration_sheet.png` (`manifest.json`
+    `version: 2.7.0`, total footprint `5.41 MB`).
+- **4-Way Version Parity (`2.7.0`), Bilingual Docs & Verification Suite**:
+  - Synchronized `2.7.0` across `VERSION`, `skill-meta.json`, `SKILL.md`
+    frontmatter, and `assets/exemplars/manifest.json`; updated `README.md`,
+    `README_zh.md`, `CONTRIBUTING.md`, and `tests/test_suite.py` for all 21
+    canonical `.drawio` files, 22 showcase PNGs, 27 exemplars, 4 contact sheets,
+    and 100 icons.
+
+### Removed
+
+- **Deleted 11 lower-density `v2.6.0` showcase pairs** from `examples/` and
+  `assets/showcase/` (`trajectory_curriculum_agent`, `spectral_causal_alignment`,
+  `multimodal_video_condenser`, `twophase_graph_retrieval`,
+  `sim2real_embodied_world`, `progressive_flow_diffusion`,
+  `speculative_tree_kernel`, `physics_neural_radiance_optics`,
+  `bento_3d_scene_composer`, `adaptive_data_curriculum_engine`, and
+  `elastic_cluster_fabric`), along with `sheet_4_composable_originals.png`.
+
+---
+
 ## [2.6.0] - 2026-12-20
 
 ### Summary — Anti-Layout-Plagiarism Overhaul to 16 Original Topologies, Fill-the-Box Typography, 44-Exemplar Vault & 100-Icon Ecosystem

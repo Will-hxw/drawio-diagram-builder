@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Comprehensive zero-dependency test suite for drawio-diagram-builder v2.6.0.
+"""Comprehensive zero-dependency test suite for drawio-diagram-builder v2.7.0.
 
 Uses Python 3.8+ standard library unittest only; runs all temporary artifacts in
 isolated temp directories with zero workspace side effects.
@@ -128,7 +128,7 @@ class TestPackagingAndBudget(unittest.TestCase):
         ex_manifest = json.loads((EXEMPLARS_DIR / "manifest.json").read_text(encoding="utf-8"))
         v_ex = str(ex_manifest.get("version", "")).strip()
         self.assertRegex(v_file, r"^\d+\.\d+\.\d+$")
-        self.assertEqual(v_file, "2.6.0", f"Expected VERSION == 2.6.0, got {v_file}")
+        self.assertEqual(v_file, "2.7.0", f"Expected VERSION == 2.7.0, got {v_file}")
         self.assertEqual(v_file, v_meta, "VERSION and skill-meta.json version mismatch")
         self.assertEqual(v_file, v_fm, "VERSION and SKILL.md frontmatter metadata.version mismatch")
         self.assertEqual(v_file, v_ex, "VERSION and assets/exemplars/manifest.json version mismatch")
@@ -1259,7 +1259,7 @@ class TestSyncSkill(unittest.TestCase):
 
 
 # ---------------------------------------------------------------------------
-# Test 8: Built-In 44-Exemplar Vault, 17 Canonical Examples & README Parity
+# Test 8: Built-In 27-Exemplar Vault, 21 Canonical Examples & README Parity
 # ---------------------------------------------------------------------------
 
 class TestVisualExemplars(unittest.TestCase):
@@ -1268,7 +1268,6 @@ class TestVisualExemplars(unittest.TestCase):
         "sheet_1_architectures_pipelines.png",
         "sheet_2_mechanisms_math_circuits.png",
         "sheet_3_systems_3d_embodied.png",
-        "sheet_4_composable_originals.png",
     )
 
     def test_exemplars_manifest_contact_sheets_files_and_size_budget(self) -> None:
@@ -1278,8 +1277,8 @@ class TestVisualExemplars(unittest.TestCase):
         self.assertIsNone(_CJK_RE.search(manifest_raw), "Unexpected CJK character in exemplars manifest.json")
         manifest = json.loads(manifest_raw)
 
-        self.assertEqual(manifest.get("version"), "2.6.0", "Expected exemplars manifest version 2.6.0")
-        self.assertEqual(manifest.get("count"), 44, "Expected exemplars manifest count == 44")
+        self.assertEqual(manifest.get("version"), "2.7.0", "Expected exemplars manifest version 2.7.0")
+        self.assertEqual(manifest.get("count"), 27, "Expected exemplars manifest count == 27")
         self.assertEqual(
             manifest.get("contact_sheet"),
             "inspiration_sheet.png",
@@ -1296,7 +1295,7 @@ class TestVisualExemplars(unittest.TestCase):
             f"Unexpected contact sheets in manifest: {sorted(sheet_by_file.keys())}",
         )
 
-        # Verify all 5 PNG contact sheets exist, are valid PNGs, non-empty, and match manifest dimensions
+        # Verify all 4 PNG contact sheets exist, are valid PNGs, non-empty, and match manifest dimensions
         for sheet_name in self.EXPECTED_SHEETS:
             entry = sheet_by_file[sheet_name]
             cs_path = EXEMPLARS_DIR / sheet_name
@@ -1317,14 +1316,14 @@ class TestVisualExemplars(unittest.TestCase):
             self.assertEqual(cs_h, entry.get("height"), f"Manifest height mismatch for {sheet_name}")
             expected_files.add(sheet_name)
 
-        # Verify all 44 real JPEG exemplars (01_..44_) exist, are valid JPEGs, and have complete metadata
+        # Verify all 27 high-density JPEG exemplars (01_..27_) exist, are valid JPEGs, and have complete metadata
         exemplars = manifest.get("exemplars", [])
         self.assertIsInstance(exemplars, list)
-        self.assertEqual(len(exemplars), 44, f"Expected exactly 44 built-in visual exemplars, found {len(exemplars)}")
+        self.assertEqual(len(exemplars), 27, f"Expected exactly 27 built-in visual exemplars, found {len(exemplars)}")
 
         seen_ids = set()
         seen_prefixes = set()
-        group_counts = {"A": 0, "B": 0, "C": 0, "D": 0}
+        group_counts = {"A": 0, "B": 0, "C": 0}
         group_sheets = set(self.EXPECTED_SHEETS[1:])
         sheet_counts = {s: 0 for s in group_sheets}
         for entry in exemplars:
@@ -1358,7 +1357,7 @@ class TestVisualExemplars(unittest.TestCase):
 
             fname = entry.get("file", "")
             self.assertTrue(fname.endswith(".jpg"), f"Exemplar '{ex_id}' file must be JPEG: {fname}")
-            self.assertRegex(fname, r"^(?:0[1-9]|[1-3]\d|4[0-4])_.*\.jpg$", f"Unexpected exemplar numbering: {fname}")
+            self.assertRegex(fname, r"^(?:0[1-9]|1\d|2[0-7])_.*\.jpg$", f"Unexpected exemplar numbering: {fname}")
             seen_prefixes.add(fname[:3])
             expected_files.add(fname)
             jpg_path = EXEMPLARS_DIR / fname
@@ -1376,21 +1375,20 @@ class TestVisualExemplars(unittest.TestCase):
 
         self.assertEqual(
             seen_prefixes,
-            {f"{i:02d}_" for i in range(1, 45)},
-            f"Exemplar filenames must cover exact prefixes 01_..44_, got {sorted(seen_prefixes)}",
+            {f"{i:02d}_" for i in range(1, 28)},
+            f"Exemplar filenames must cover exact prefixes 01_..27_, got {sorted(seen_prefixes)}",
         )
         self.assertEqual(
             group_counts,
-            {"A": 10, "B": 10, "C": 10, "D": 14},
+            {"A": 9, "B": 9, "C": 9},
             f"Unexpected group split: {group_counts}",
         )
         self.assertEqual(
             sheet_counts,
             {
-                "sheet_1_architectures_pipelines.png": 10,
-                "sheet_2_mechanisms_math_circuits.png": 10,
-                "sheet_3_systems_3d_embodied.png": 10,
-                "sheet_4_composable_originals.png": 14,
+                "sheet_1_architectures_pipelines.png": 9,
+                "sheet_2_mechanisms_math_circuits.png": 9,
+                "sheet_3_systems_3d_embodied.png": 9,
             },
             f"Unexpected per-sheet exemplar split: {sheet_counts}",
         )
@@ -1399,32 +1397,32 @@ class TestVisualExemplars(unittest.TestCase):
             for ref_id in entry.get("exemplar_ids", []):
                 self.assertIn(ref_id, seen_ids, f"Contact sheet {sheet_name} references unknown exemplar: {ref_id}")
 
-        # 100% disk-to-manifest parity for exemplars/ (44 JPGs + 5 PNG sheets)
+        # 100% disk-to-manifest parity for exemplars/ (27 JPGs + 4 PNG sheets)
         actual_files = {p.name for p in EXEMPLARS_DIR.iterdir() if p.is_file() and p.name != "manifest.json"}
         self.assertEqual(actual_files, expected_files, "Disk exemplar files do not match manifest.json")
 
-        # Total assets/exemplars/ footprint < 9.5 MB
+        # Total assets/exemplars/ footprint < 7.5 MB
         total_bytes = sum(p.stat().st_size for p in EXEMPLARS_DIR.rglob("*") if p.is_file())
         self.assertLess(
             total_bytes,
-            9_500_000,
-            f"Total assets/exemplars/ footprint exceeds 9.5 MB limit: {total_bytes:,} B ({total_bytes / 1_000_000:.2f} MB)",
+            7_500_000,
+            f"Total assets/exemplars/ footprint exceeds 7.5 MB limit: {total_bytes:,} B ({total_bytes / 1_000_000:.2f} MB)",
         )
 
         for obsolete in (
+            "sheet_4_composable_originals.png",
+            "04_teal_violet_credit_assignment.jpg",
+            "08_tabbed_serif_agent_memory.jpg",
+            "09_twophase_kg_rag_pipeline.jpg",
+            "16_minimal_serif_diffusion_flow.jpg",
+            "28_bilevel_robot_force_control.jpg",
+            "31_orig_trajectory_skill_pyramid.jpg",
+            "37_orig_speculative_tree_kernel.jpg",
+            "40_orig_physics_radiance_optics.jpg",
+            "41_orig_bento_3d_scene_composer.jpg",
+            "42_orig_horizontal_data_curriculum.jpg",
             "embodied_hybrid.png",
             "crisp_systems.png",
-            "editorial_credit_plots.png",
-            "isometric_morandi_3d.png",
-            "clean_systems_swimlane.png",
-            "vivid_multipanel.png",
-            "editorial_pipeline.png",
-            "serif_matrix_mechanism.png",
-            "scholarly_serif_glic.png",
-            "continual_bowtie_iga.png",
-            "sparse_kernel_single_accent.png",
-            "hardware_block_cxl_pim.png",
-            "data_engine_radial_hatch.png",
         ):
             self.assertFalse((EXEMPLARS_DIR / obsolete).exists(), f"Obsolete exemplar still present: {obsolete}")
 
@@ -1433,20 +1431,24 @@ class TestExamplesIntegrity(unittest.TestCase):
     SHOWCASE_EXAMPLE_STEMS = (
         "prism_multimodal_router",
         "verifiable_code_rl_pipeline",
+        "knowledge_mining_mechanism",
+        "agentic_selective_distillation",
+        "continual_embodied_policy",
+        "omnidoc_curation_engine",
+        "video_condensation_fusion",
+        "sim2real_humanoid_motion_rl",
         "hybrid_state_transformer",
-        "trajectory_curriculum_agent",
-        "spectral_causal_alignment",
-        "multimodal_video_condenser",
-        "twophase_graph_retrieval",
-        "sim2real_embodied_world",
-        "progressive_flow_diffusion",
-        "speculative_tree_kernel",
+        "invariant_graph_nas_framework",
+        "dynamic_kv_indexer_kernel",
+        "temporal_codebook_forecaster",
+        "residual_bus_moe_architecture",
+        "neural_circuit_mechanisms",
+        "isometric_3d_restoration_tree",
+        "disaggregated_gpu_serving",
+        "time_resolved_neural_rendering",
+        "manifold_flow_editing_mechanism",
         "gpu_tensor_memory_hierarchy",
         "vertical_macro_micro_tower",
-        "physics_neural_radiance_optics",
-        "bento_3d_scene_composer",
-        "adaptive_data_curriculum_engine",
-        "elastic_cluster_fabric",
     )
 
     CANONICAL_DRAWIO_STEMS = SHOWCASE_EXAMPLE_STEMS + ("skill_architecture",)
@@ -1460,7 +1462,6 @@ class TestExamplesIntegrity(unittest.TestCase):
         # Earlier deleted showcase pairs
         "ccf_adapter_architecture",
         "rl_training_pipeline",
-        "knowledge_mining_mechanism",
         "glic_graph_transformer",
         "continual_grounding_iga",
         "sparse_attention_kernel",
@@ -1471,22 +1472,28 @@ class TestExamplesIntegrity(unittest.TestCase):
         "agentic_credit_assignment",
         "isometric_vision_restoration",
         "disaggregated_llm_serving",
-        # v2.6.0 deleted layout-cloned showcase pairs
         "spectral_memory_mechanism",
         "embodied_continual_policy",
-        "dynamic_kv_indexer_kernel",
-        "neural_circuit_mechanisms",
         "hetero_cxl_accelerator",
-        "omnidoc_curation_engine",
-        "temporal_codebook_forecaster",
         "isometric_3d_scene_pipeline",
-        "disaggregated_gpu_serving",
+        # v2.7.0 deleted low-density v2.6.0 pairs
+        "trajectory_curriculum_agent",
+        "spectral_causal_alignment",
+        "multimodal_video_condenser",
+        "twophase_graph_retrieval",
+        "sim2real_embodied_world",
+        "progressive_flow_diffusion",
+        "speculative_tree_kernel",
+        "physics_neural_radiance_optics",
+        "bento_3d_scene_composer",
+        "adaptive_data_curriculum_engine",
+        "elastic_cluster_fabric",
     )
 
-    def test_all_17_canonical_drawio_files_pass_structural_validation_and_zero_svg_text(self) -> None:
+    def test_all_21_canonical_drawio_files_pass_structural_validation_and_zero_svg_text(self) -> None:
         examples_dir = ROOT / "examples"
         self.assertTrue(examples_dir.is_dir(), f"Missing examples directory: {examples_dir}")
-        self.assertEqual(len(self.CANONICAL_DRAWIO_STEMS), 17)
+        self.assertEqual(len(self.CANONICAL_DRAWIO_STEMS), 21)
 
         for stem in self.CANONICAL_DRAWIO_STEMS:
             drawio_file = examples_dir / f"{stem}.drawio"
@@ -1505,14 +1512,14 @@ class TestExamplesIntegrity(unittest.TestCase):
         self.assertEqual(
             actual_stems,
             set(self.CANONICAL_DRAWIO_STEMS),
-            f"examples/*.drawio does not match exact 17 canonical files: {sorted(actual_stems)}",
+            f"examples/*.drawio does not match exact 21 canonical files: {sorted(actual_stems)}",
         )
 
-    def test_all_18_showcase_pngs_exist_and_obsolete_clones_removed(self) -> None:
+    def test_all_22_showcase_pngs_exist_and_obsolete_files_removed(self) -> None:
         examples_dir = ROOT / "examples"
         showcase_dir = ROOT / "assets" / "showcase"
         self.assertTrue(showcase_dir.is_dir(), f"Missing showcase directory: {showcase_dir}")
-        self.assertEqual(len(self.REQUIRED_SHOWCASE_PNGS), 18)
+        self.assertEqual(len(self.REQUIRED_SHOWCASE_PNGS), 22)
 
         for png_name in self.REQUIRED_SHOWCASE_PNGS:
             png_path = showcase_dir / png_name
@@ -1550,19 +1557,19 @@ class TestReadmeShowcaseParity(unittest.TestCase):
             self.assertTrue(readme_path.is_file(), f"Missing {readme_name}")
             content = readme_path.read_text(encoding="utf-8")
 
-            # Must reference all 16 showcase PNGs + architecture.png + comparison_before_after.png (18 total)
+            # Must reference all 20 showcase PNGs + architecture.png + comparison_before_after.png (22 total)
             for png_name in TestExamplesIntegrity.REQUIRED_SHOWCASE_PNGS:
                 rel = f"assets/showcase/{png_name}"
                 self.assertIn(rel, content, f"{readme_name} missing required showcase reference: {rel}")
 
-            # Must reference all 17 canonical editable .drawio examples
+            # Must reference all 21 canonical editable .drawio examples
             for stem in TestExamplesIntegrity.CANONICAL_DRAWIO_STEMS:
                 rel = f"examples/{stem}.drawio"
                 self.assertIn(rel, content, f"{readme_name} missing required example reference: {rel}")
 
             # Zero broken local file links among assets/showcase/*.png & examples/*.drawio
             refs = sorted(set(ref_re.findall(content)))
-            self.assertGreaterEqual(len(refs), 35, f"Too few showcase/example links found in {readme_name}")
+            self.assertGreaterEqual(len(refs), 43, f"Too few showcase/example links found in {readme_name}")
             for rel_path in refs:
                 self.assertTrue(
                     (ROOT / rel_path).is_file(),

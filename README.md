@@ -8,7 +8,7 @@
 
 <p>
 An original scientific diagramming skill for top-tier research papers, built for Claude Code, Codex, Cursor, and Antigravity.<br />
-Transform paper drafts, mathematical formulations, experimental media, and codebases into natively editable <code>.drawio</code> source files, crisp previews, and LaTeX-ready cropped vector PDFs — aligned to your exact visual taste.
+Transform paper drafts, mathematical formulations, experimental media, and codebases into natively editable <code>.drawio</code> source files, crisp previews, and LaTeX-ready cropped vector PDFs — engineered for high visual density and publication aesthetics.
 </p>
 
 <p>
@@ -68,7 +68,7 @@ Install the drawio-diagram-builder skill from https://github.com/Will-hxw/drawio
 
 Authoring camera-ready figures for NeurIPS, CVPR, ICLR, ICML, OSDI, or RSS exposes fundamental friction in conventional workflows. **PowerPoint is built for presentation slides rather than graph topologies**: shifting a module **detaches connectors**, binary `.pptx` archives **cannot be diffed in Git or surgically patched**, and PDF export frequently introduces font drift and uneven margins. **Raster image AI** breaks down even earlier in scientific publishing — pixel synthesis **corrupts mathematical notation**, misroutes causal arrows, and **forces full regeneration** whenever a reviewer requests a renamed symbol or an extra ablation branch.
 
-`drawio-diagram-builder` solves both bottlenecks by pairing **native `.drawio` vector graph semantics** with **interactive visual direction**. Engineered primarily for **original scientific creation** directly from paper drafts, mathematical formulations, experimental results, and ideas — **not merely copying reference figures** — it helps you compose a visual language tailored to your manuscript's exact narrative, while also supporting visual-style alignment with any reference figure on demand. Every deliverable remains **100% natively editable** with attached orthogonal routing in **draw.io Desktop and VS Code**, **Git-friendly plain-text version control**, and **lossless cropped vector PDFs** ready for LaTeX.
+`drawio-diagram-builder` solves both bottlenecks by pairing **native `.drawio` vector graph semantics** with **interactive visual direction and ultra-high visual encoding density**. Engineered primarily for **original scientific creation** directly from paper drafts, mathematical formulations, experimental media, and ideas — **not merely imitating existing figures** — it translates abstract mechanisms into **matrices, histograms, signal waveforms, unrolled temporal tracks, 3D prisms, and genuine studio renders** rather than sparse boxes with text labels. Every deliverable remains **100% natively editable** with attached orthogonal routing in **draw.io Desktop and VS Code**, **Git-friendly plain-text version control**, and **lossless cropped vector PDFs** ready for LaTeX.
 
 <img src="./assets/showcase/comparison_before_after.png" width="100%" alt="Before and after comparison showing raw LLM diagram output versus drawio-diagram-builder" />
 
@@ -79,22 +79,22 @@ Authoring camera-ready figures for NeurIPS, CVPR, ICLR, ICML, OSDI, or RSS expos
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>44 Built-In Top-Venue &amp; Composable Visual Exemplars</h3>
-      Grounds visual judgment in <strong>44 curated top-venue and original composable visual exemplars</strong> spanning architectures, mathematical mechanisms, neural circuits, optics, 3D geometry, hardware, and distributed systems. <strong>Typography, palette, surface framing, corner geometry, and connector syntax compose freely</strong> to synthesize bespoke manuscript-specific topologies rather than cloning fixed templates.
+      <h3>27 Curated High-Density Top-Venue Visual Exemplars</h3>
+      Grounds visual judgment in <strong>27 zero-blemish, ultra-high-density visual exemplars</strong> spanning architectures, mathematical mechanisms, neural circuits, physical optics, 3D vision, embodied robotics, and GPU systems. <strong>Typography, palette, surface framing, corner geometry, and connector syntax compose freely</strong> to synthesize manuscript-specific topologies rather than cloning sparse templates.
     </td>
     <td width="50%" valign="top">
-      <h3>Interactive Tailored Visual Direction Before Drawing</h3>
-      Leads a focused consultation on <strong>narrative topology, canvas scale, typography, color temperature, framing, corner sharpness, and domain micro-components</strong> before writing a single shape — turning manuscripts, experimental media, and codebases into bespoke original figures with immediate aesthetic alignment.
+      <h3>Show-Never-Label Visual Density &amp; Authentic Media</h3>
+      Replaces hollow text-box flowcharts with <strong>genuine visual encodings inside every module</strong> — similarity matrices with colorbars, probability bar histograms, trajectory dot-chains, waveforms, bipartite token graphs, 3D prisms, and <strong>aspect-locked real photos or photorealistic studio renders</strong> instead of crude geometric approximations.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <h3>100 Borderless Academic, Robotics &amp; Official AI Brand Icons + Fill-the-Box Editable Text</h3>
-      Includes <strong>100 borderless pure-color academic, robotics, 3D-geometry, and pure-ink operator icons</strong> — featuring <strong>7 official AI and ML ecosystem brand marks</strong> — paired with <strong>generously scaled, box-filling natively editable vector text and genuine serif mathematical typesetting</strong> so every label stays sharp and readable in draw.io and PDF.
+      Includes <strong>100 borderless pure-color academic, robotics, 3D-geometry, and pure-ink operator icons</strong> — featuring <strong>7 official AI and ML ecosystem brand marks</strong> — paired with <strong>generously scaled, box-filling natively editable vector text and genuine serif mathematical typesetting</strong> so every label stays sharp in draw.io and PDF.
     </td>
     <td width="50%" valign="top">
       <h3>Offline 2&times; Visual Critique &amp; Surgical Auto-Repair</h3>
-      Renders <strong>local 2&times; high-resolution previews</strong> via draw.io Desktop or headless Chrome/Edge to inspect zoomed crops for legibility, alignment, routing, and layering, then applies <strong>targeted surgical repairs</strong> that leave verified regions untouched across late-stage edits and rebuttal cycles.
+      Renders <strong>local 2&times; high-resolution previews</strong> via draw.io Desktop or headless Chrome/Edge to inspect zoomed crops for encoding density, legibility, alignment, routing, and layering, then applies <strong>targeted surgical repairs</strong> that leave verified regions untouched across late-stage edits and rebuttal cycles.
     </td>
   </tr>
 </table>
@@ -103,7 +103,7 @@ Authoring camera-ready figures for NeurIPS, CVPR, ICLR, ICML, OSDI, or RSS expos
 
 ## Showcase Gallery
 
-Scientific visual design spans **both full-width framework teasers and compact focused mechanism, kernel, physics, and hardware figures** — never confined to a single house template. All **16 showcase figures below are genuinely original, 100%-editable `.drawio` diagrams** authored with `drawio-diagram-builder`, demonstrating **16 distinct topologies, visual languages, and diagram types**. Open any `.drawio` source file to inspect and edit every block, matrix cell, equation, waveform, optical ray, and connector natively.
+Scientific visual design spans **both full-width framework teasers and compact focused mechanism, kernel, physics, and hardware figures** — never confined to a single house style. All **20 showcase figures below are 100%-editable `.drawio` diagrams** crafted with `drawio-diagram-builder`, demonstrating **20 distinct high-density topologies, visual languages, and scientific domains**. Open any `.drawio` source file to inspect and edit every block, matrix cell, equation, curve, optical ray, and connector natively.
 
 ### 1. OmniRoute — Multi-Panel Vision–Audio Gating Architecture with Zoom Callouts
 
@@ -119,103 +119,131 @@ Frames a two-stage post-training workflow in **warm editorial typography on an a
 
 <img src="./assets/showcase/verifiable_code_rl_pipeline.png" width="100%" alt="CodeForge-RL two-stage cold-start distillation and execution-verified RL pipeline" />
 
-### 3. HybGraph-SSM — Hierarchical Dual-Path Graph–State Backbone Anatomy
+### 3. Reusable Knowledge Mining & Alignment-Guided Continual Prompt Learning
+
+Applies **strict zero-radius sharp geometry and unified serif mathematical typesetting** across a dual-stage continual learning mechanism, packing **six-by-six grayscale similarity and difference matrices with continuous colorbars, a horizontal score histogram, diagonal-hatched prompt strips, and exact inline equations**.
+[Editable `.drawio`](./examples/knowledge_mining_mechanism.drawio)
+
+<img src="./assets/showcase/knowledge_mining_mechanism.png" width="100%" alt="Reusable knowledge mining and alignment-guided continual prompt learning mechanism" />
+
+### 4. Self-Bootstrapped Selective Distillation & Efficiency-Aware GRPO
+
+Pairs **deep-teal and deep-plum solid pill headers** over crisp white analytical cards, encoding **on-policy trajectory dot-chains, salient error markers, Student-versus-Teacher token probability bar histograms, an inline sigmoid length-bonus curve, and full joint training objectives**.
+[Editable `.drawio`](./examples/agentic_selective_distillation.drawio)
+
+<img src="./assets/showcase/agentic_selective_distillation.png" width="100%" alt="Self-bootstrapped selective distillation and efficiency-aware GRPO architecture" />
+
+### 5. Continual Embodied Policy & Intra-Group Bowtie Consolidation
+
+Partitions **continual training and online deployment** across a crisp vertical dashed divider in **classic serif notation**, combining **real embodied task frames, frozen-versus-trainable bowtie adapters, a Voronoi skill-cluster map, and a switch-gated consolidation inset**.
+[Editable `.drawio`](./examples/continual_embodied_policy.drawio)
+
+<img src="./assets/showcase/continual_embodied_policy.png" width="100%" alt="Continual embodied policy and intra-group bowtie consolidation framework" />
+
+### 6. OmniDoc — Closed-Loop Document Curation & Verification Data Engine
+
+Centers a **three-stage scientific corpus engine** around a **warm radial glow and diagonally hatched pretraining and fine-tuning pools**, uniting numbered crimson stage flags, document thumbnails, multi-model verification gates, and high-precision annotation loops.
+[Editable `.drawio`](./examples/omnidoc_curation_engine.drawio)
+
+<img src="./assets/showcase/omnidoc_curation_engine.png" width="100%" alt="OmniDoc closed-loop document curation and verification data engine" />
+
+### 7. Multi-Stage RGB & Thermal-IR Video Condensation and Fusion
+
+Stacks **Training Stage I, Training Stage II, and the test-time Inference Pipeline** under **slate metallic stage headers**, combining **real RGB and thermal-infrared frame stacks, learnable spatiotemporal grids, bipartite query-aggregation graphs, rotary temporal arcs, and a translucent stage zoom cone**.
+[Editable `.drawio`](./examples/video_condensation_fusion.drawio)
+
+<img src="./assets/showcase/video_condensation_fusion.png" width="100%" alt="Multi-stage RGB and thermal-IR video condensation and fusion pipeline" />
+
+### 8. Sim-to-Real Humanoid Motion Tracking & Delta-Action Policy Fine-Tuning
+
+Composes an **open four-panel robotics framework divided by crisp dashed rules**, integrating **studio human-to-humanoid retargeting pose sequences, unrolled temporal dynamics tracks with translucent parabolic recurrence ribbons, golden bidirectional reward arrows, and a diagonal zoom cone into aligned simulation physics**.
+[Editable `.drawio`](./examples/sim2real_humanoid_motion_rl.drawio)
+
+<img src="./assets/showcase/sim2real_humanoid_motion_rl.png" width="100%" alt="Sim-to-real humanoid motion tracking and delta-action policy fine-tuning" />
+
+### 9. HybGraph-SSM — Hierarchical Dual-Path Graph–State Backbone Anatomy
 
 Distills a dual-path graph and state-space architecture into **scholarly minimalist serif clarity**, partitioning an **open white canvas with vertical dashed dividers** to present **stacked fractional tensor dimensions, residual skip loops, and embedded local-to-global topology micro-graphs**.
 [Editable `.drawio`](./examples/hybrid_state_transformer.drawio)
 
 <img src="./assets/showcase/hybrid_state_transformer.png" width="100%" alt="HybGraph-SSM hierarchical dual-path graph-state backbone anatomy" />
 
-### 4. TrajCraft — Three-Stage Trajectory Rollout, Skill Pyramid & Calibrated RL
+### 10. Disentangled Invariant Graph Encoder & Curriculum SuperNet NAS
 
-Structures a three-column agentic RL workflow under **jewel-toned solid pill stage headers on borderless pale slabs**, pairing **pass-and-fail multi-turn trajectory rollouts** with a **three-tier trapezoidal skill pyramid**, an inline **shorter-trajectory sigmoid bonus curve**, and a step-level calibrated policy objective.
-[Editable `.drawio`](./examples/trajectory_curriculum_agent.drawio)
+Structures a three-stage graph architecture search framework across **borderless cool-gray architectural slabs**, pairing **colored community graphs, a braided disentanglement helix, a Weight-share SuperNet, and a three-stage progressive curriculum search timeline**.
+[Editable `.drawio`](./examples/invariant_graph_nas_framework.drawio)
 
-<img src="./assets/showcase/trajectory_curriculum_agent.png" width="100%" alt="TrajCraft three-stage trajectory rollout, skill pyramid and calibrated RL" />
+<img src="./assets/showcase/invariant_graph_nas_framework.png" width="100%" alt="Disentangled invariant graph encoder and curriculum SuperNet NAS framework" />
 
-### 5. SpecAlign — Quadrant Causal Affinity, Divergence Segmentation & Spectral Credit Allocation
+### 11. Dynamic Sparse Attention Kernel & Lightning KV Indexer
 
-Organizes a four-quadrant mathematical alignment mechanism with **color-coded vertical left-bar headers and full serif typesetting**, integrating a **grayscale cross-turn affinity matrix with continuous colorbar**, a **divergence segmentation curve**, an **episode-to-span allocation tree**, and a **spectral cutoff importance histogram**.
-[Editable `.drawio`](./examples/spectral_causal_alignment.drawio)
+Maps a bottom-to-top sparse attention compute graph in **restrained monochrome ink with a single focal spotlight accent**, detailing **stacked multi-head key-value capsules, rotary position projections, a lightning indexer, and a Top-k sparse selector**.
+[Editable `.drawio`](./examples/dynamic_kv_indexer_kernel.drawio)
 
-<img src="./assets/showcase/spectral_causal_alignment.png" width="100%" alt="SpecAlign quadrant causal affinity, divergence segmentation and spectral credit allocation" />
+<img src="./assets/showcase/dynamic_kv_indexer_kernel.png" width="100%" alt="Dynamic sparse attention kernel and lightning KV indexer" />
 
-### 6. ClipDistill — Three-Column Dark-Metallic Multi-View Video Condensation Architecture
+### 12. Dual-Path Temporal Codebook Quantization & Residual Forecaster
 
-Composes a three-column multimodal condensation architecture under **dark slate-metallic stage caps**, linking **aspect-locked multi-view robotics RGB frames and filmstrip timelines** through **tapered temporal-merge and spatial-prune trapezoids**, a **cross-frame attention heatmap**, and a **3D point-cloud trajectory reconstruction**.
-[Editable `.drawio`](./examples/multimodal_video_condenser.drawio)
+Integrates **patch-wise quantization, dual-path residual forecasting, and reliability-aware codebook clustering** across borderless pale-gray stage slabs, embedding **continuous multi-channel signal waveforms, residual addition nodes, and codebook cluster updates**.
+[Editable `.drawio`](./examples/temporal_codebook_forecaster.drawio)
 
-<img src="./assets/showcase/multimodal_video_condenser.png" width="100%" alt="ClipDistill three-column dark-metallic multi-view video condensation architecture" />
+<img src="./assets/showcase/temporal_codebook_forecaster.png" width="100%" alt="Dual-path temporal codebook quantization and residual forecaster" />
 
-### 7. GraphIndex — Split Dual-Phase Community Graph Indexing & Hop-Bounded Evidence Retrieval
+### 13. Residual-Bus Hybrid Attention & Sparse Mixture-of-Experts Backbone
 
-Separates offline indexing from online multi-hop retrieval via a **clean vertical split and border-straddling pill titles**, pairing a **three-community knowledge skeleton graph and quantized dense vector store** with **numbered step badges, hop-bounded subgraph pruning, and a thresholded score bar chart**.
-[Editable `.drawio`](./examples/twophase_graph_retrieval.drawio)
+Presents a tall **LaTeX-serif vertical hybrid stack** alongside a **parallel burgundy cross-layer residual highway**, clearly distinguishing **shared experts, active routed experts, and ghost inactive experts** with crisp hairline ink and an inline router gate distribution.
+[Editable `.drawio`](./examples/residual_bus_moe_architecture.drawio)
 
-<img src="./assets/showcase/twophase_graph_retrieval.png" width="100%" alt="GraphIndex split dual-phase community graph indexing and hop-bounded evidence retrieval" />
+<img src="./assets/showcase/residual_bus_moe_architecture.png" width="100%" alt="Residual-bus hybrid attention and sparse Mixture-of-Experts backbone" />
 
-### 8. MotionLoop — Closed-Loop Sim-to-Real Residual Adaptation & Bilevel Force-Position Control
+### 14. Dual-Stream Neural Circuit Mechanisms & Causal Intervention Pathways
 
-Connects stacked **borderless pastel simulation and deployment stages** through a **right-side crimson calibration feedback loop**, uniting **frozen-versus-trainable bowtie residual adapters**, **real wrist-camera and 3D point-cloud observations**, dual-rate control badges, and an **online contact-spike force tracking plot**.
-[Editable `.drawio`](./examples/sim2real_embodied_world.drawio)
+Illustrates a **mechanistic dual-stream neural circuit** using **strict semantic wire color coding** to separate vector streams, matrix streams, write gates, and read heads across stacked attention and feed-forward sub-layers with compact tensor signatures.
+[Editable `.drawio`](./examples/neural_circuit_mechanisms.drawio)
 
-<img src="./assets/showcase/sim2real_embodied_world.png" width="100%" alt="MotionLoop closed-loop sim-to-real residual adaptation and bilevel force-position control" />
+<img src="./assets/showcase/neural_circuit_mechanisms.png" width="100%" alt="Dual-stream neural circuit mechanisms and causal intervention pathways" />
 
-### 9. LatentFlow — Geometric Rectified Transport Manifold & Multi-Scale Velocity DiT Backbone
+### 15. Morandi Isometric 3D Feature Prisms & 2D Structural-Entropy Coding Tree
 
-Contrasts a **left-side open-canvas rectified versus curved diffusion transport manifold** with a **right-side multi-scale velocity Transformer backbone**, pairing **stippled Gaussian noise and concentric structured token strips** with a crisp **crimson time-conditioning bus** and unified serif equations.
-[Editable `.drawio`](./examples/progressive_flow_diffusion.drawio)
+Combines **low-saturation Morandi 3D isometric encoder-decoder prisms** with **real degraded-to-restored imagery, six parallel restoration orderings, evolving feature-similarity graphs, and a 2D structural-entropy coding tree** unified under serif notation.
+[Editable `.drawio`](./examples/isometric_3d_restoration_tree.drawio)
 
-<img src="./assets/showcase/progressive_flow_diffusion.png" width="100%" alt="LatentFlow geometric rectified transport manifold and multi-scale velocity DiT backbone" />
+<img src="./assets/showcase/isometric_3d_restoration_tree.png" width="100%" alt="Morandi isometric 3D feature prisms and 2D structural-entropy coding tree" />
 
-### 10. DraftVerify — Left-to-Right Speculative Draft Tree, Causal Mask & Rejection Commit Circuit
+### 16. Disaggregated Prefill–Decode GPU Serving & Tiered KV-Cache Cluster
 
-Traces a left-to-right speculative decoding circuit in **crisp monochrome academic ink accented by a single emerald commitment path**, unifying a **branching candidate draft tree**, a **seven-by-seven causal tree attention mask**, and a **thresholded rejection-sampling probability histogram** committing verified tokens alongside a bonus token.
-[Editable `.drawio`](./examples/speculative_tree_kernel.drawio)
+Organizes a **disaggregated LLM serving system** across **tricolor dash-dot horizontal swimlanes and sharp zero-radius hardware stacks**, connecting cache-aware schedulers, **stacked GPU/CPU/SSD KV-cache pools, a central RDMA transfer hub, and explicit latency-throughput SLO formulations**.
+[Editable `.drawio`](./examples/disaggregated_gpu_serving.drawio)
 
-<img src="./assets/showcase/speculative_tree_kernel.png" width="100%" alt="DraftVerify left-to-right speculative draft tree, causal mask and rejection commit circuit" />
+<img src="./assets/showcase/disaggregated_gpu_serving.png" width="100%" alt="Disaggregated prefill-decode GPU serving and tiered KV-cache cluster" />
 
-### 11. WarpTile — Sharp-Navy GPU Memory Hierarchy Pyramid & SM Warp-Tile Execution Fabric
+### 17. Physically-Based Time-Resolved Neural Rendering & Transient Radiance Curves
 
-Renders a **strict zero-radius deep-navy hardware blueprint** linking a **four-tier GPU memory bandwidth pyramid** to a **Streaming Multiprocessor execution fabric**, organizing asynchronous loaders, **banked SRAM tiles**, a **two-by-two Tensor Core array**, and **three color-coded data and warp-barrier synchronization buses**.
+Pairs a **photorealistic dark-studio Cornell-box glass-and-mirror render** overlaid with **collinear multi-bounce optical rays, pulsed emitter rings, and zoomed surface insets** alongside **strict zero-radius equation cards and stacked direct-versus-indirect transient radiance curves**.
+[Editable `.drawio`](./examples/time_resolved_neural_rendering.drawio)
+
+<img src="./assets/showcase/time_resolved_neural_rendering.png" width="100%" alt="Physically-based time-resolved neural rendering and transient radiance curves" />
+
+### 18. Geometric Manifold Comparison of ODE Inversion & FlowEdit
+
+Contrasts **three generative image-editing formulations across an open white three-column canvas** split by crisp vertical dashed dividers, uniting **translucent radial manifold clouds, curved ODE trajectories, tangent velocity-subtraction parallelograms, and photorealistic five-frame Tiger-to-Cat filmstrips**.
+[Editable `.drawio`](./examples/manifold_flow_editing_mechanism.drawio)
+
+<img src="./assets/showcase/manifold_flow_editing_mechanism.png" width="100%" alt="Geometric manifold comparison of ODE inversion and FlowEdit" />
+
+### 19. Sharp-Navy GPU Tensor Memory Hierarchy & SM Warp-Tile Execution Fabric
+
+Renders a **strict zero-radius deep-navy hardware blueprint** linking a **four-tier GPU memory bandwidth pyramid** to a **Streaming Multiprocessor execution fabric**, detailing **asynchronous TMA loaders, banked SRAM tiles, a two-by-two Tensor Core MMA array, online softmax rescaling, and three semantic bus tiers**.
 [Editable `.drawio`](./examples/gpu_tensor_memory_hierarchy.drawio)
 
-<img src="./assets/showcase/gpu_tensor_memory_hierarchy.png" width="100%" alt="WarpTile sharp-navy GPU memory hierarchy pyramid and SM warp-tile execution fabric" />
+<img src="./assets/showcase/gpu_tensor_memory_hierarchy.png" width="100%" alt="Sharp-navy GPU tensor memory hierarchy and SM warp-tile execution fabric" />
 
-### 12. HyperTower — Vertical Macro Hybrid Tower with Dual Zoomed Sparse-MoE & Linear-SSM Cores
+### 20. Vertical Macro Hybrid Tower with Dual Sunlit-Amber Micro Zoom Panels
 
-Pairs a **bottom-up vertical hybrid language-model tower and burgundy multi-hop residual spine** on the left with **two stacked horizontal zoomed cores** on the right, detailing **active-versus-ghost sparse Mixture-of-Experts routing with an inline gate histogram** above a **gated linear state-space recurrence core**.
+Pairs a **monochrome vertical macro language-model tower, nested loop markers, and straight diagonal specification callouts** on the left with **two sunlit-amber crimson-dashed micro expansion panels** on the right detailing **shared-plus-routed SwiGLU MoE and a gated linear-attention kernel**.
 [Editable `.drawio`](./examples/vertical_macro_micro_tower.drawio)
 
-<img src="./assets/showcase/vertical_macro_micro_tower.png" width="100%" alt="HyperTower vertical macro hybrid tower with dual zoomed sparse-MoE and linear-SSM cores" />
-
-### 13. RayTrace-Diff — Multi-Bounce Optical Transport, Temporal Radiance Decay & Neural BRDF
-
-Combines an **open-canvas multi-bounce optical transport schematic** featuring a **pulsed light emitter, specular reflection lobe, and pinhole camera sensor** with right-hand **zero-radius sharp panels** for the **rendering integral, time-of-flight direct-versus-indirect radiance decay curves, and a hash-grid neural material integrator**.
-[Editable `.drawio`](./examples/physics_neural_radiance_optics.drawio)
-
-<img src="./assets/showcase/physics_neural_radiance_optics.png" width="100%" alt="RayTrace-Diff multi-bounce optical transport, temporal radiance decay and neural BRDF" />
-
-### 14. SceneCraft-3D — Asymmetric Matte Bento 3D Instance Lifting with Zoom Lenses & Contact Graph
-
-Arranges an **asymmetric matte Bento grid** embedding **five aspect-locked multi-view RGB and 3D point-cloud renders**, using **dual circular optical zoom lenses** to map lifted object meshes into a composed scene before enforcing **anti-penetration and static-stability constraints** via a typed spatial contact graph.
-[Editable `.drawio`](./examples/bento_3d_scene_composer.drawio)
-
-<img src="./assets/showcase/bento_3d_scene_composer.png" width="100%" alt="SceneCraft-3D asymmetric matte Bento 3D instance lifting with zoom lenses and contact graph" />
-
-### 15. CorpusForge — Four-Stage Radial-Halo Semantic Deduplication & Curriculum Packaging Engine
-
-Maps a **four-stage horizontal data-engineering pipeline** from multi-source harvesting through a **soft-pink radial-halo semantic pool with diagonal hatching and a three-cluster Voronoi partition**, advancing into a **cascaded verifier funnel, a difficulty cutoff histogram**, and **hatched curriculum packaging pools**.
-[Editable `.drawio`](./examples/adaptive_data_curriculum_engine.drawio)
-
-<img src="./assets/showcase/adaptive_data_curriculum_engine.png" width="100%" alt="CorpusForge four-stage radial-halo semantic deduplication and curriculum packaging engine" />
-
-### 16. MeshServe — Sharp Zero-Radius Three-Column Disaggregated GPU & Tiered RDMA Memory Fabric
-
-Partitions a **disaggregated LLM serving cluster** across **three sharp zero-radius dash-dot architectural columns**, connecting a **prefix radix trie router** through a **mirrored high-speed crossbar** between **stacked prefill and decode GPU pools**, **three-tier disaggregated memory racks**, and a **crisp service-level constraint box**.
-[Editable `.drawio`](./examples/elastic_cluster_fabric.drawio)
-
-<img src="./assets/showcase/elastic_cluster_fabric.png" width="100%" alt="MeshServe sharp zero-radius three-column disaggregated GPU and tiered RDMA memory fabric" />
+<img src="./assets/showcase/vertical_macro_micro_tower.png" width="100%" alt="Vertical macro hybrid tower with dual sunlit-amber micro zoom panels" />
 
 ---
 
@@ -225,7 +253,7 @@ Partitions a **disaggregated LLM serving cluster** across **three sharp zero-rad
 
 <img src="./assets/showcase/architecture.png" width="100%" alt="drawio-diagram-builder end-to-end workflow" />
 
-1. **Interactive Taste Alignment** — Distills your paper draft, codebase, real experimental media, or optional reference figure alongside the built-in 44-exemplar visual vault, locking in **original topology, typography, palette, borders, corner sharpness, and visual density** before synthesis begins.
+1. **Interactive Taste Alignment** — Distills your paper draft, codebase, real experimental media, or optional reference figure alongside the built-in 27-exemplar high-density vault, locking in **topology, visual encoding density, typography, palette, borders, and corner sharpness** before synthesis begins.
 2. **Composable Vector Synthesis** — Constructs a clean, grid-aligned **native `.drawio` graph** combining box-filling legible labels, genuine serif mathematical notation, affinity matrices, waveforms, histograms, optical paths, 3D geometry, 100 borderless academic, robotics, and AI brand icons, and **aspect-locked real media** with unobstructed orthogonal routing.
 3. **Offline 2× Visual Audit, Surgical Repair & Export** — Validates XML structure, renders **local 2× previews** offline via draw.io Desktop or headless Chrome/Edge, inspects zoomed crops to apply **targeted surgical repairs** without disturbing verified regions, and delivers **`.drawio`, crisp PNG, and cropped LaTeX vector PDF** files ready for roundtrip refinement in draw.io Desktop or VS Code.
 
@@ -233,7 +261,7 @@ Partitions a **disaggregated LLM serving cluster** across **three sharp zero-rad
 
 ## Contributing
 
-Contributions — borderless academic micro-icons, original editable `.drawio` figures across new domains, rendering improvements, and documentation refinements — are warmly welcomed. Please review [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a pull request.
+Contributions — borderless academic micro-icons, high-density editable `.drawio` figures across new domains, rendering improvements, and documentation refinements — are warmly welcomed. Please review [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a pull request.
 
 ## License
 

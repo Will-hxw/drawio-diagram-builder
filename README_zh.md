@@ -8,7 +8,7 @@
 
 <p>
 面向顶会与顶刊科研论文的原创矢量绘图 Skill，原生适配 Claude Code、Codex、Cursor 与 Antigravity。<br />
-将论文手稿、数学公式、真实实验素材与代码库转化为原生可编辑的 <code>.drawio</code> 源文件、高清预览图与适用于 LaTeX 的裁边矢量 PDF，精准契合您的学术审美与叙事逻辑。
+将论文手稿、数学公式、真实实验素材与代码库转化为原生可编辑的 <code>.drawio</code> 源文件、高清预览图与适用于 LaTeX 的裁边矢量 PDF，兼顾高信息密度与学术出版美学。
 </p>
 
 <p>
@@ -68,7 +68,7 @@ npx skills add Will-hxw/drawio-diagram-builder
 
 在撰写 NeurIPS、CVPR、ICLR、ICML、OSDI 或 RSS 等高水平论文时，传统制图工作流存在难以回避的结构性瓶颈。**PowerPoint 本质上服务于演示幻灯片而非图拓扑结构**：调整模块位置往往导致 **连线脱落**，二进制 `.pptx` 归档 **无法纳入 Git 文本比对或执行局部增量修补**，导出 PDF 亦常伴随字体漂移与边距失衡。**光栅 AI 生图模型** 在学术出版场景下更具局限性——像素级合成极易 **造成数学符号失真与因果箭头错位**，一旦审稿人要求微调符号下标或增补消融分支，作者便不得不 **全盘重绘**。
 
-`drawio-diagram-builder` 将 **原生 `.drawio` 矢量图语义** 与 **交互式视觉导演协同** 有机结合。工具以 **面向论文、实验数据与研究构想的原创科研制图** 为核心定位——**绝非仅用于模仿参考图**，而是从您的论点与结构出发量身构建专属视觉语言；同时在您提供参考论文配图时，亦可精准对齐其排版气质与版面节奏。最终交付物保持 **100% 原生矢量可编辑性**，具备自动吸附的正交连线、**Git 友好的纯文本版本控制**、**draw.io Desktop 与 VS Code** 无缝二次精修能力，以及可直接插入 LaTeX 的 **无损裁边矢量 PDF**。
+`drawio-diagram-builder` 将 **原生 `.drawio` 矢量图语义** 与 **交互式视觉导演协同、超高信息密度编码** 有机结合。工具以 **面向论文手稿、数学推导、实验素材与研究构想的原创科研制图** 为核心定位——**绝非空洞的文字方框流程图**，而是将抽象算法具象为 **矩阵色标、概率直方图、信号波形、时序展开轨迹、三维特征棱柱与真实写实渲染画面**；同时在您提供参考论文配图时，亦可精准对齐其排版气质与版面节奏。最终交付物保持 **100% 原生矢量可编辑性**，具备自动吸附的正交连线、**Git 友好的纯文本版本控制**、**draw.io Desktop 与 VS Code** 无缝二次精修能力，以及可直接插入 LaTeX 的 **无损裁边矢量 PDF**。
 
 <img src="./assets/showcase/comparison_before_after.png" width="100%" alt="普通大模型输出与 drawio-diagram-builder 生成效果对比" />
 
@@ -79,12 +79,12 @@ npx skills add Will-hxw/drawio-diagram-builder
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>内置 44 幅顶会与可组合视觉范例</h3>
-      以 <strong>44 幅精选顶会与原创可组合科研范例</strong> 锚定视觉审美基准，覆盖方法总览、数学机理、神经回路、光学物理、3D 几何、硬件架构与分布式系统。<strong>字体层级、色彩体系、容器框架、圆角几何与连线语法自由组合</strong>，面向每篇论文的叙事逻辑量身合成原创拓扑，拒绝套用僵化模板。
+      <h3>内置 27 幅高信息密度顶会视觉范例</h3>
+      以 <strong>27 幅严选零瑕疵、高信息密度的顶会视觉范例</strong> 锚定审美基准，覆盖方法总览、数学机理、神经回路、物理光学、三维视觉、具身机器人与 GPU 系统架构。<strong>字体层级、色彩体系、容器框架、圆角几何与连线语法自由组合</strong>，面向每篇论文的叙事逻辑量身合成拓扑，拒绝套用空洞模板。
     </td>
     <td width="50%" valign="top">
-      <h3>落笔前的定制化交互式视觉导演协同</h3>
-      在生成图形之前先行开展高信息密度的结构化视觉对齐，明确 <strong>叙事拓扑、画幅尺度、字体家族、色温对比、边框与锐角语言及领域微组件</strong>，将论文手稿、实验素材与代码库转化为高度契合稿件气质的原创插图。
+      <h3>以图显意的高密度视觉编码与真实实验媒体</h3>
+      彻底告别大框配少字的空洞流程图，在模块内部嵌入 <strong>真实数学与结构微组件</strong>——相似度矩阵与色标、概率条形直方图、轨迹节点链、连续波形、二分注意力图、三维棱柱，以及 <strong>锁定比例的实拍照片或写实渲染图</strong>，杜绝廉价的几何渐变替代。
     </td>
   </tr>
   <tr>
@@ -94,7 +94,7 @@ npx skills add Will-hxw/drawio-diagram-builder
     </td>
     <td width="50%" valign="top">
       <h3>本地 2&times; 高清视觉审校与定点自动修复</h3>
-      依托本地 draw.io Desktop 或无头 Chrome/Edge 离线渲染 <strong>2&times; 高清预览图</strong>，对局部放大切片逐项审校可读性、对齐精度、连线避让与图层遮挡，并实施 <strong>不扰动既有优质区域的定点微调修复</strong>，高效支撑投稿冲刺与审稿返修。
+      依托本地 draw.io Desktop 或无头 Chrome/Edge 离线渲染 <strong>2&times; 高清预览图</strong>，对局部放大切片逐项审校信息密度、可读性、对齐精度、连线避让与图层遮挡，并实施 <strong>不扰动既有优质区域的定点微调修复</strong>，高效支撑投稿冲刺与审稿返修。
     </td>
   </tr>
 </table>
@@ -103,7 +103,7 @@ npx skills add Will-hxw/drawio-diagram-builder
 
 ## 作品展示
 
-优秀的科研视觉表达 **贯通全景双栏方法总览图与紧凑聚焦的算子、机理、光学及硬件剖析图**，从不受限于单一固定版式。以下 **16 幅作品均为 `drawio-diagram-builder` 原创绘制的 100% 原生可编辑 `.drawio` 科研配图**，涵盖 **16 种截然不同的空间拓扑、视觉风格与图表类型**。点击任意 `.drawio` 源文件链接，即可在 draw.io 中原生打开并修改每一处模块、矩阵单元、数学公式、光路、波形与连接路径。
+优秀的科研视觉表达 **贯通全景双栏方法总览图与紧凑聚焦的算子、机理、光学及硬件剖析图**，从不受限于单一固定版式。以下 **20 幅作品均为 `drawio-diagram-builder` 绘制的 100% 原生可编辑 `.drawio` 科研配图**，涵盖 **20 种截然不同的高信息密度空间拓扑、视觉语言与学科领域**。点击任意 `.drawio` 源文件链接，即可在 draw.io 中原生打开并修改每一处模块、矩阵单元、数学公式、光路、波形与连接路径。
 
 ### 1. OmniRoute — 带放大视锥的多面板视听门控架构
 
@@ -119,103 +119,131 @@ npx skills add Will-hxw/drawio-diagram-builder
 
 <img src="./assets/showcase/verifiable_code_rl_pipeline.png" width="100%" alt="CodeForge-RL 两阶段冷启动蒸馏与执行验证强化学习管线" />
 
-### 3. HybGraph-SSM — 层次化双路径图–状态空间主干解剖
+### 3. 可复用知识挖掘与对齐引导持续提示学习机制
+
+在双阶段持续学习机制中贯彻 **严格零圆角锐利几何与全衬线数学排版**，精密排布 **带连续渐变色标的六阶灰度相似度与差分矩阵、横向评分直方图、斜纹融合提示条带及密集内联推导公式**。
+[可编辑 `.drawio` 源文件](./examples/knowledge_mining_mechanism.drawio)
+
+<img src="./assets/showcase/knowledge_mining_mechanism.png" width="100%" alt="可复用知识挖掘与对齐引导持续提示学习机制" />
+
+### 4. 自举选择性蒸馏与效率感知群体相对策略优化
+
+以 **深青与深紫实心胶囊阶段栏** 统领净白分析卡片，高密度呈现 **在线策略轨迹节点链、关键错误步标记、师生令牌概率条形直方图、内联 S 形长度奖励曲线与联合训练目标方程**。
+[可编辑 `.drawio` 源文件](./examples/agentic_selective_distillation.drawio)
+
+<img src="./assets/showcase/agentic_selective_distillation.png" width="100%" alt="自举选择性蒸馏与效率感知群体相对策略优化架构" />
+
+### 5. 持续具身策略学习与组内蝴蝶结适配器融合
+
+以 **垂直长虚线与经典纯衬线排版** 清晰划分持续训练阶段与在线部署阶段，整合 **真实具身任务图像序列、冻结与可训练蝴蝶结适配器、Voronoi 技能聚类视图及开关门控合并放大面板**。
+[可编辑 `.drawio` 源文件](./examples/continual_embodied_policy.drawio)
+
+<img src="./assets/showcase/continual_embodied_policy.png" width="100%" alt="持续具身策略学习与组内蝴蝶结适配器融合框架" />
+
+### 6. OmniDoc — 闭环文档语料筛选与验证数据引擎
+
+围绕 **柔暖径向焦晕与斜纹预训练/微调数据集池** 构建三阶段科学语料工程闭环，有机结合 **深红编号阶段旗标、多模态文档缩略图、多模型质量校验门与高精度标注筛选流水线**。
+[可编辑 `.drawio` 源文件](./examples/omnidoc_curation_engine.drawio)
+
+<img src="./assets/showcase/omnidoc_curation_engine.png" width="100%" alt="OmniDoc 闭环文档语料筛选与验证数据引擎" />
+
+### 7. 多阶段 RGB 与热红外视频浓缩及跨模态融合框架
+
+通过 **岩灰金属质感阶段顶帽** 纵向串联训练阶段一、训练阶段二与测试期推理管线，融合 **真实 RGB 与热红外图像帧栈、可学习时空浓缩网格、查询驱动二分聚合图、旋转时序对齐弧线与半透明阶段放大视锥**。
+[可编辑 `.drawio` 源文件](./examples/video_condensation_fusion.drawio)
+
+<img src="./assets/showcase/video_condensation_fusion.png" width="100%" alt="多阶段 RGB 与热红外视频浓缩及跨模态融合框架" />
+
+### 8. 人形机器人仿真到实机运动跟踪与增量动作微调
+
+在 **粗虚线划分的四面板开放纯白画布** 上以全衬线排版刻画人形控制闭环，融合 **纯白背景人机动作重定向序列、带半透明抛物循环弧线的四步时序展开轨、金色双向奖励箭头与对齐物理仿真斜向放大视锥**。
+[可编辑 `.drawio` 源文件](./examples/sim2real_humanoid_motion_rl.drawio)
+
+<img src="./assets/showcase/sim2real_humanoid_motion_rl.png" width="100%" alt="人形机器人仿真到实机运动跟踪与增量动作微调框架" />
+
+### 9. HybGraph-SSM — 层次化双路径图–状态空间主干解剖
 
 以 **极简克制的纯衬线学术视觉语言** 刻画双路径主干网络，通过 **垂直长虚线分割留白画布**，利落组织 **堆叠分式张量维度标注、残差跳跃环路以及内嵌局部与全局拓扑微图**。
 [可编辑 `.drawio` 源文件](./examples/hybrid_state_transformer.drawio)
 
 <img src="./assets/showcase/hybrid_state_transformer.png" width="100%" alt="HybGraph-SSM 层次化双路径图–状态空间主干解剖" />
 
-### 4. TrajCraft — 三阶段轨迹采样、技能金字塔与校准强化学习框架
+### 10. 解耦不变图编码器与课程超网神经架构搜索
 
-在 **无边框淡色底板与宝石色实心胶囊阶段栏** 之上串联三列智能体强化学习闭环，有机结合 **成败多轮轨迹采样池**、**三层梯形技能金字塔**、内联 **短轨迹奖励 S 形曲线** 与步级优势掩码策略更新。
-[可编辑 `.drawio` 源文件](./examples/trajectory_curriculum_agent.drawio)
+在 **无边框浅灰建筑底板** 上展开三阶段图神经架构搜索框架，细腻呈现 **彩色社区拓扑图、双股解耦螺旋结构、权重共享超网算子矩阵与三阶段渐进式课程搜索演进路径**。
+[可编辑 `.drawio` 源文件](./examples/invariant_graph_nas_framework.drawio)
 
-<img src="./assets/showcase/trajectory_curriculum_agent.png" width="100%" alt="TrajCraft 三阶段轨迹采样、技能金字塔与校准强化学习框架" />
+<img src="./assets/showcase/invariant_graph_nas_framework.png" width="100%" alt="解耦不变图编码器与课程超网神经架构搜索框架" />
 
-### 5. SpecAlign — 四象限因果亲和矩阵、散度分段与谱归因权重分配
+### 11. 动态稀疏注意力核与闪电键值索引器
 
-采用 **分色竖条左标与全衬线学术排版** 构筑四象限数学对齐机理图，精密融合 **带连续渐变色标的跨轮次灰度亲和矩阵**、**散度跃迁分段曲线**、**片段至轮次层次归因树** 与 **谱截断权重直方图**。
-[可编辑 `.drawio` 源文件](./examples/spectral_causal_alignment.drawio)
+以 **极净黑白学术墨线基线配单一焦点高亮色** 自底向上刻画稀疏注意力计算图，紧凑表达 **多头堆叠键值胶囊、局部旋转位置编码、闪电索引器与 Top-k 稀疏选择器**。
+[可编辑 `.drawio` 源文件](./examples/dynamic_kv_indexer_kernel.drawio)
 
-<img src="./assets/showcase/spectral_causal_alignment.png" width="100%" alt="SpecAlign 四象限因果亲和矩阵、散度分段与谱归因权重分配" />
+<img src="./assets/showcase/dynamic_kv_indexer_kernel.png" width="100%" alt="动态稀疏注意力核与闪电键值索引器" />
 
-### 6. ClipDistill — 深色金属质感三列多视角视频浓缩架构
+### 12. 双路径时序码本量化与残差预测架构
 
-以 **深岩灰金属质感阶段顶帽** 统领三列多视角视频浓缩架构，将 **锁定比例的第三视角与腕部相机实拍帧及胶片时间条** 经由 **时序合并与空间剪枝梯形算子**、**跨帧注意力热力图** 与压缩隐空间网格无缝推进至 **3D 点云与轨迹重建输出**。
-[可编辑 `.drawio` 源文件](./examples/multimodal_video_condenser.drawio)
+在无边框浅灰阶段板上串联 **切片量化、双路径残差预测与可靠性感知码本增量更新**，内嵌 **连续多通道时序波形切片、残差求和节点与伪码本聚类分布视图**。
+[可编辑 `.drawio` 源文件](./examples/temporal_codebook_forecaster.drawio)
 
-<img src="./assets/showcase/multimodal_video_condenser.png" width="100%" alt="ClipDistill 深色金属质感三列多视角视频浓缩架构" />
+<img src="./assets/showcase/temporal_codebook_forecaster.png" width="100%" alt="双路径时序码本量化与残差预测架构" />
 
-### 7. GraphIndex — 双阶段社区知识图索引与跳数受限证据检索
+### 13. 跨层残差总线混合注意力与稀疏专家主干
 
-借助 **利落垂直中线与跨边框胶囊标题** 清晰区隔离线图索引与在线多跳证据检索，左侧呈现 **三社区知识骨架图与稠密向量库**，右侧以 **编号流程徽章** 串联双种子匹配、**跳数受限子图剪枝** 与 **阈值评分条形图**。
-[可编辑 `.drawio` 源文件](./examples/twophase_graph_retrieval.drawio)
+以 **LaTeX 衬线纵向主干栈** 搭配左侧 **酒红色跨层残差高速总线**，利落区分 **共享专家、激活路由专家与半透明休眠幽灵专家**，并以内联门控直方图呈现动态路由权重。
+[可编辑 `.drawio` 源文件](./examples/residual_bus_moe_architecture.drawio)
 
-<img src="./assets/showcase/twophase_graph_retrieval.png" width="100%" alt="GraphIndex 双阶段社区知识图索引与跳数受限证据检索" />
+<img src="./assets/showcase/residual_bus_moe_architecture.png" width="100%" alt="跨层残差总线混合注意力与稀疏专家主干" />
 
-### 8. MotionLoop — 闭环仿真到实机残差适应与双层力位控制
+### 14. 双流神经回路机理与因果读写干预通路
 
-通过 **右侧深红在线校准闭环** 连通上下两层 **无边框淡彩仿真与实机部署阶段板**，将 **冻结基座与可训练残差蝴蝶结适配器**、**真实腕部视觉与 3D 点云观测**、双频阻抗控制徽标及 **在线接触力尖峰跟踪曲线** 融为一体。
-[可编辑 `.drawio` 源文件](./examples/sim2real_embodied_world.drawio)
+面向机制可解释性研究，以 **严格语义分色总线** 清晰区隔向量流、矩阵流、写入门控与读取头，串联堆叠注意力与前馈子层、矩阵网格及读写子模块签名。
+[可编辑 `.drawio` 源文件](./examples/neural_circuit_mechanisms.drawio)
 
-<img src="./assets/showcase/sim2real_embodied_world.png" width="100%" alt="MotionLoop 闭环仿真到实机残差适应与双层力位控制" />
+<img src="./assets/showcase/neural_circuit_mechanisms.png" width="100%" alt="双流神经回路机理与因果读写干预通路" />
 
-### 9. LatentFlow — 几何拉直传输流形与多尺度速度场扩散主干
+### 15. 莫兰迪等轴三维特征棱柱与二维结构熵编码树
 
-左侧在 **开放留白画布上直觉对比拉直流轨迹与弯曲扩散常微分路径**，右侧展开 **多尺度速度场扩散 Transformer 主干**，以 **斑点高斯噪声与同心结构化令牌条带** 配合 **深红时间条件总线** 与全衬线公式清晰表达生成传输机理。
-[可编辑 `.drawio` 源文件](./examples/progressive_flow_diffusion.drawio)
+以 **低饱和莫兰迪色调与等轴测三维编解码特征棱柱** 融合 **真实退化至复原热红外图像、六种并行复原排序通路、动态演化的特征相似度图与二维结构熵编码树**。
+[可编辑 `.drawio` 源文件](./examples/isometric_3d_restoration_tree.drawio)
 
-<img src="./assets/showcase/progressive_flow_diffusion.png" width="100%" alt="LatentFlow 几何拉直传输流形与多尺度速度场扩散主干" />
+<img src="./assets/showcase/isometric_3d_restoration_tree.png" width="100%" alt="莫兰迪等轴三维特征棱柱与二维结构熵编码树" />
 
-### 10. DraftVerify — 自左向右投机草稿树、因果掩码与拒绝提交电路
+### 16. 预填充与解码分离式 GPU 推理及分级缓存集群
 
-在 **极净黑白学术墨线基线** 之上以 **单一祖母绿采纳路径** 贯穿自左向右的投机解码验证电路，紧凑整合 **树状候选草稿展开**、**七阶树形因果注意力掩码矩阵** 以及 **带拒绝阈值的采样概率直方图**，清晰呈现缓存提交与奖励令牌生成。
-[可编辑 `.drawio` 源文件](./examples/speculative_tree_kernel.drawio)
+在纯白画布上以 **三色点划线水平泳道与严格零圆角硬件节点栈** 刻画分离式大模型推理系统，连通缓存感知调度器、**堆叠 GPU/CPU/SSD 分级缓存池、中央高速 RDMA 传输引擎与显式延迟吞吐约束公式**。
+[可编辑 `.drawio` 源文件](./examples/disaggregated_gpu_serving.drawio)
 
-<img src="./assets/showcase/speculative_tree_kernel.png" width="100%" alt="DraftVerify 自左向右投机草稿树、因果掩码与拒绝提交电路" />
+<img src="./assets/showcase/disaggregated_gpu_serving.png" width="100%" alt="预填充与解码分离式 GPU 推理及分级缓存集群" />
 
-### 11. WarpTile — 深海军蓝锐角 GPU 显存层次金字塔与流式多处理器执行阵列
+### 17. 物理时域神经渲染与多跳瞬态辐射衰减曲线
 
-以 **全图严格零圆角深海军蓝硬件蓝图语言** 贯通左侧 **四层 GPU 显存带宽金字塔** 与右侧 **流式多处理器执行阵列**，规整排布异步张量加载、**分体 SRAM 瓦片**、**二乘二张量核心阵列** 及 **三层语义分色数据与线程束同步总线**。
+左侧将 **写实暗室康奈尔盒玻璃球与陶瓷镜渲染画面** 与 **共线多跳光线路径、脉冲光源同心波环及双局部放大框** 精密叠加，右侧以 **严格零圆角学术公式面板** 展开渲染积分方程与堆叠直达/间接瞬态辐射曲线。
+[可编辑 `.drawio` 源文件](./examples/time_resolved_neural_rendering.drawio)
+
+<img src="./assets/showcase/time_resolved_neural_rendering.png" width="100%" alt="物理时域神经渲染与多跳瞬态辐射衰减曲线" />
+
+### 18. 常微分反演与流编辑机制的三列几何流形对比
+
+在 **垂直虚线划分的三列留白纯白画布** 上系统对比三种生成图像编辑理论，将 **半透明径向概率流形云、弯曲传输轨迹、切向速度差平行四边形** 与下方 **写实五帧猛虎到橘猫渐变胶片条** 精确对齐。
+[可编辑 `.drawio` 源文件](./examples/manifold_flow_editing_mechanism.drawio)
+
+<img src="./assets/showcase/manifold_flow_editing_mechanism.png" width="100%" alt="常微分反演与流编辑机制的三列几何流形对比" />
+
+### 19. 深海军蓝锐角 GPU 显存层次金字塔与张量核心执行阵列
+
+以 **全图严格零圆角深海军蓝硬件蓝图语言** 贯通左侧 **四层 GPU 显存带宽金字塔** 与右侧 **流式多处理器执行阵列**，规整排布 **异步张量加载器、分体 SRAM 瓦片、二乘二张量核心阵列、在线归一化与三层语义分色同步总线**。
 [可编辑 `.drawio` 源文件](./examples/gpu_tensor_memory_hierarchy.drawio)
 
-<img src="./assets/showcase/gpu_tensor_memory_hierarchy.png" width="100%" alt="WarpTile 深海军蓝锐角 GPU 显存层次金字塔与流式多处理器执行阵列" />
+<img src="./assets/showcase/gpu_tensor_memory_hierarchy.png" width="100%" alt="深海军蓝锐角 GPU 显存层次金字塔与张量核心执行阵列" />
 
-### 12. HyperTower — 纵向混合主干塔与双层稀疏混合专家及线性状态空间放大核心
+### 20. 纵向宏观混合主干塔与双层暖金微架构放大面板
 
-左侧构建 **自底向上的混合大模型主干塔与酒红跨层残差脊总线**，右侧通过虚线呼出展开 **上下双层横向解剖面板**，分别刻画 **含内联门控直方图与休眠幽灵专家的细粒度稀疏混合专家层** 以及 **门控线性状态空间循环核心**。
+左侧构建 **黑白极简纵向大模型主干塔、嵌套倍乘环路与七条直连斜向规格标注**，右侧展开 **两幅深红虚线暖金微架构放大面板**，详尽解剖 **共享与路由混合专家层及门控线性注意力核心**。
 [可编辑 `.drawio` 源文件](./examples/vertical_macro_micro_tower.drawio)
 
-<img src="./assets/showcase/vertical_macro_micro_tower.png" width="100%" alt="HyperTower 纵向混合主干塔与双层稀疏混合专家及线性状态空间放大核心" />
-
-### 13. RayTrace-Diff — 多跳光学传输、时域辐射衰减与神经材质积分
-
-左侧在 **开放光学平台上精准绘制脉冲光源、镜面反射瓣、次级反弹面与针孔相机传感器的多跳光路传输**，右侧以 **利落零圆角双层学术面板** 依次呈现 **渲染积分方程、飞行时间直达与间接衰减曲线** 及 **哈希网格神经材质体渲染积分管线**。
-[可编辑 `.drawio` 源文件](./examples/physics_neural_radiance_optics.drawio)
-
-<img src="./assets/showcase/physics_neural_radiance_optics.png" width="100%" alt="RayTrace-Diff 多跳光学传输、时域辐射衰减与神经材质积分" />
-
-### 14. SceneCraft-3D — 非对称哑光便当盒三维实例重建、光学放大镜与空间接触图
-
-采用 **非对称哑光便当盒网格布局** 嵌入 **五幅锁定原始比例的多视角实景与 3D 点云渲染图**，借助 **双圆形光学放大镜** 将单体三维网格精准映射至组合场景，并在右下方通过 **语义分色空间接触图与符号距离场物理约束** 完成防穿透与稳定性优化。
-[可编辑 `.drawio` 源文件](./examples/bento_3d_scene_composer.drawio)
-
-<img src="./assets/showcase/bento_3d_scene_composer.png" width="100%" alt="SceneCraft-3D 非对称哑光便当盒三维实例重建、光学放大镜与空间接触图" />
-
-### 15. CorpusForge — 四阶段径向焦晕语义去重与课程分装语料引擎
-
-沿纯净水平流线展开 **四阶段大规模科学语料工程引擎**，由多源采集汇入带 **柔粉径向焦晕、斜纹边界与三簇 Voronoi 划分的语义去重池**，继而穿越 **级联验证漏斗与难度阈值直方图**，最终分装为 **斜纹预训练与强化学习课程池** 送入训练集群。
-[可编辑 `.drawio` 源文件](./examples/adaptive_data_curriculum_engine.drawio)
-
-<img src="./assets/showcase/adaptive_data_curriculum_engine.png" width="100%" alt="CorpusForge 四阶段径向焦晕语义去重与课程分装语料引擎" />
-
-### 16. MeshServe — 严格零圆角三列分离式 GPU 推理与分层 RDMA 内存织网
-
-在纯白画布上以 **严格零圆角三列点划线架构栏** 刻画 **预填充与解码分离式大模型推理集群**，将 **前缀基数树路由与准入闸门** 经由中轴对称 **高速全互联交换矩阵** 串联 **堆叠预填充与解码 GPU 算力池**、**三层分离式存储阵列** 及右下 **服务等级约束优化模块**。
-[可编辑 `.drawio` 源文件](./examples/elastic_cluster_fabric.drawio)
-
-<img src="./assets/showcase/elastic_cluster_fabric.png" width="100%" alt="MeshServe 严格零圆角三列分离式 GPU 推理与分层 RDMA 内存织网" />
+<img src="./assets/showcase/vertical_macro_micro_tower.png" width="100%" alt="纵向宏观混合主干塔与双层暖金微架构放大面板" />
 
 ---
 
@@ -225,7 +253,7 @@ npx skills add Will-hxw/drawio-diagram-builder
 
 <img src="./assets/showcase/architecture.png" width="100%" alt="drawio-diagram-builder 端到端工作流程" />
 
-1. **交互式审美对齐** — 解析您的论文手稿、代码库、真实实验图像或可选参考图，结合内置 44 幅顶会与原创可组合范例库，在落笔前协同锁定 **原创拓扑结构、字体层级、色彩体系、边框与锐角语言及信息密度**。
+1. **交互式审美对齐** — 解析您的论文手稿、代码库、真实实验图像或可选参考图，结合内置 27 幅高信息密度顶会范例库，在落笔前协同锁定 **叙事拓扑、视觉编码密度、字体层级、色彩体系、边框与锐角语言**。
 2. **可组合矢量合成** — 按严谨栅格构建 **原生 `.drawio` 图模型**，精准排布满格高可读文字、标准衬线数学公式、亲和矩阵、信号波形、直方图、光学路径、3D 几何原语、100 枚无黑边学术、机器人与 AI 品牌图标及 **锁定比例的真实实验媒体**，确保正交连线通透无遮挡。
 3. **本地 2× 视觉审校、定点修复与导出** — 校验 XML 结构完整性，通过本地 draw.io Desktop 或无头 Chrome/Edge 离线渲染 **2× 高清预览图**，针对放大切片实施 **不扰动已验证区域的定点微调修复**，最终交付 **`.drawio` 源文件、高清 PNG 与 LaTeX 裁边矢量 PDF**，并支持在 draw.io Desktop 或 VS Code 中持续双向精修。
 
@@ -233,7 +261,7 @@ npx skills add Will-hxw/drawio-diagram-builder
 
 ## 参与贡献
 
-欢迎贡献无黑边学术微图标、跨学科原创可编辑 `.drawio` 论文配图、离线渲染优化与文档完善。提交 Pull Request 前请参阅 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+欢迎贡献无黑边学术微图标、跨学科高信息密度可编辑 `.drawio` 论文配图、离线渲染优化与文档完善。提交 Pull Request 前请参阅 [CONTRIBUTING.md](./CONTRIBUTING.md)。
 
 ## 开源协议
 

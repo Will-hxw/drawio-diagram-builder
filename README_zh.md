@@ -184,7 +184,7 @@ npx skills add Will-hxw/drawio-diagram-builder
 
 ### 12. 层次化块稀疏路由器与融合 Flash-GQA 注意力核
 
-在 **极净黑白学术墨线基线** 之上以 **单一翡翠高亮路由通道** 自左向右展开双路稀疏注意力计算图，高密度整合 **多头堆叠令牌胶囊、四乘六分页键值缓存库、十柱阈值重要性直方图、二进制 Top-k 掩码条、六阶块稀疏因果矩阵、在线对数和指数融合与 Sigmoid 门控输出**。
+以 **克制雅致的冰蓝、淡紫灰与青瓷冷色调学术配色** 自左向右展开双路稀疏注意力计算图，高密度整合 **多头堆叠令牌胶囊、四乘六分页键值缓存库、十柱阈值重要性直方图、二进制 Top-k 掩码条、六阶块稀疏因果矩阵、标准堆叠分式方程、在线对数和指数融合与 Sigmoid 门控输出**。
 [可编辑 `.drawio` 源文件](./examples/dynamic_kv_indexer_kernel.drawio)
 
 <img src="./assets/showcase/dynamic_kv_indexer_kernel.png" width="100%" alt="层次化块稀疏路由器与融合 Flash-GQA 注意力核" />
@@ -240,17 +240,17 @@ npx skills add Will-hxw/drawio-diagram-builder
 
 ### 20. CXL 3.0 与 GDDR6-PIM 异构近存加速芯片架构
 
-以 **严格零圆角深海军蓝芯片微架构蓝图** 精密呈现 **带 Flit 队列的 CXL 3.0 协议端口、一致性片上交叉开关、微指令缓冲池、四路 SIMD 近存归约树、八体无冲突共享 SRAM、十六通道四 Bank-Group GDDR6-PIM 芯片及三层语义总线**。
+在 **舒展留白的纯白画布上以纯图形硬件语言** 刻画近存加速芯片，有机串联 **带物理引脚的主机硅片、梯形 CXL 交换机与 VLIW 译码器、微指令令牌条、四路乘加归约树与激活单元、三维八体共享 SRAM 立体栈、十六通道条纹四 Bank-Group 存算晶片及三层齐平语义总线**。
 [可编辑 `.drawio` 源文件](./examples/cxl_pim_accelerator_fabric.drawio)
 
 <img src="./assets/showcase/cxl_pim_accelerator_fabric.png" width="100%" alt="CXL 3.0 与 GDDR6-PIM 异构近存加速芯片架构" />
 
-### 21. 深海军蓝锐角 GPU 显存层次、XOR 银行交错与流式多处理器执行织网
+### 21. GPU 显存带宽金字塔、异步流水时间轴与三维张量核心数据流
 
-以 **超高密度严格零圆角深海军蓝硬件蓝图** 贯通左侧 **带周期延迟柱的四层带宽金字塔与 128B 无冲突 XOR 交错矩阵** 以及右侧 **持久化线程束组执行流水**，细粒度刻画 **四阶段屏障环形队列、双缓冲 SRAM 瓦片、二乘二张量脉动子阵列与在线 Softmax 概率柱**。
+在 **单一垂直虚线划分的开放纯白画布** 上，左侧将 **四层带宽金字塔、比例延迟柱与异步交错执行的生产者–消费者 Gantt 流水时间轴** 直观对齐，右侧以 **三维 HBM 堆叠、梯形 TMA、三维 XOR 交错 SRAM 瓦片立方体、圆形四阶段屏障环、五阶注意力热力矩阵、平滑 Online Softmax 曲线与闭环残差递推** 呈现完整数据通路。
 [可编辑 `.drawio` 源文件](./examples/gpu_tensor_memory_hierarchy.drawio)
 
-<img src="./assets/showcase/gpu_tensor_memory_hierarchy.png" width="100%" alt="深海军蓝锐角 GPU 显存层次、XOR 银行交错与流式多处理器执行织网" />
+<img src="./assets/showcase/gpu_tensor_memory_hierarchy.png" width="100%" alt="GPU 显存带宽金字塔、异步流水时间轴与三维张量核心数据流" />
 
 ### 22. 纵向宏观混合主干塔与双层暖金微架构放大面板
 

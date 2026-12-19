@@ -7,7 +7,7 @@ description: >-
   Supports original creation from papers/math/code/media, style transfer, exact
   reference reproduction, and surgical human-in-the-loop editing in draw.io.
 metadata:
-  version: "2.8.0"
+  version: "2.9.0"
 ---
 
 # Draw.io Scientific Publication Diagram Builder
@@ -31,12 +31,13 @@ self-auditing** — NEVER rigid template clones or sparse text-box flowcharts.
    figure** tailored to the user's paper (reserve 1:1 skeleton copying strictly
    for explicit Exact Replica mode). Keep full visual context in the primary
    authoring thread; never offload drawing to context-starved workers.
-2. **#1 Law — Show, Never Just Label (`< 35%` Plain Boxes)**:
-   Never draw hollow boxes holding 2-3 words linked by arrows! Encode internal
-   mechanism visually inside modules using `references/component-design-vocabulary.md`:
-   matrices+colorbars, probability histograms, dot-chains, waveforms/curves,
-   bipartite token graphs, unrolled temporal tracks with recurrence ribbons, 3D
-   prisms, bank-swizzle grids, concrete code/prompt snippets, and real photos.
+2. **#1 Law — Visual Graphics First, Never Box-Walls (`< 35%` Plain Boxes)**:
+   A figure's essence is **VISUAL GRAPHICS**, never a wall of rectangles packed
+   with text! Ban BOTH hollow sparse boxes AND "fake density" nested rectangles
+   stuffed with prose specs. Encode mechanism directly via
+   `references/component-design-vocabulary.md`: 3D stacks, trapezoids, matrices,
+   histograms, Gantt timelines, circular rings, waveforms/curves, bipartite
+   graphs, recurrence arcs, physical silicon/robot graphics, and real photos.
 3. **Never Be Monotonous (Divergent Component & Surface Variety)**:
    One scientific concept has 4-6 distinct ways to be drawn (e.g., a Router can
    be a thresholded bar histogram, Voronoi k-means partition, switch gate, or
@@ -47,17 +48,21 @@ self-auditing** — NEVER rigid template clones or sparse text-box flowcharts.
 
 ## 9 Hard Non-Negotiable Anti-Slop Vetoes
 
-1. **Zero Sparse Big-Box Slop (`< 35%` Plain Boxes) & Zero Fake 3D/Optics SVG**:
-   Pack authentic internal micro-visuals; embed genuine aspect-locked studio
-   photos/renders (`aspect=fixed`) or Desktop drop slots for physical optics,
-   3D scenes, human/robot poses, or photo strips — never cartoon SVG blobs.
+1. **Zero Box-Wall Prose Slop (`< 35%` Plain Boxes) & Zero Fake 3D/Optics SVG**:
+   Ban BOTH sparse empty boxes AND nested walls of rectangles packed with text!
+   Use authentic graphical encodings + concise `1-4` word labels; embed real
+   aspect-locked studio photos/renders (`aspect=fixed`) or Desktop drop slots
+   for physical optics, 3D scenes, human/robot poses, or photo strips.
 2. **Zero AI Pastel-Fill+Dark-Colored-Border Boxes, Excess Roundness & Muddy Surfaces**:
    NEVER draw light pastel fill + darker colored stroke; keep strict `0px` sharp
    corners on hardware, matrices, tables, memory pools, and systems (never round
    every container!); ZERO muddy gray cylinders or cheap gradients. Anchor on
    `#000000`/`#172B51` ink or borderless slabs (`strokeColor=none`); soft tint
    is allowed ONLY on dashed outer stages or tricolor dash-dot swimlanes.
-3. **Zero Two-Tier `<b>Bold</b><br/>Regular` Subtitle Cards** inside modules.
+3. **Zero Two-Tier `<b>Bold</b><br/>Regular` Subtitle Cards & Zero AI Middle-Dot (`·`) Joining**:
+   NEVER stack a bold title over regular prose/spec lines inside a box, and NEVER
+   join phrases with AI middle-dots (`A · B · C`, `&middot;`, `•`) anywhere in a
+   figure! Keep labels single-tier, concise, and mathematically pure.
 4. **Fill-the-Box Maximum Legible Typography & Hero Math Scaling**:
    Compact canvas (`900-1250px` focused, `1250-1520px` overview; never `1650px+`).
    Fill `~75-82%` of box height/width (`3-5px` snug margin; `15-22px` primary,
@@ -72,11 +77,12 @@ self-auditing** — NEVER rigid template clones or sparse text-box flowcharts.
    keep only concise panel markers (`a,b` / `A,B` / `(a),(b)`) or stage tags.
 7. **Zero Generic Arrow Legends**: Arrows self-explain; allow only `< 8%`
    inline symbol keys or explicit multi-bus hardware/circuit keys when needed.
-8. **Zero Visual Collisions, Z-Order Occlusion & Causal Arrowhead Bugs**:
-   Never let interior slabs/cards overlap stage header caps or obscure edges;
-   place crossing edges AFTER opaque frames in XML; zero arrow-over-text,
-   arrow-through-box, inverted arrowheads, white-box edge cutouts
-   (`labelBackgroundColor=none` + offset), clipped text, or icon-on-border clash.
+8. **Zero Visual Collisions, Edge-Grazing Arrows, Z-Order Occlusion & Broken Math**:
+   Never let slabs overlap stage headers or obscure edges (place crossing edges
+   AFTER opaque frames in XML); keep `>= 14px` clearance so arrows NEVER graze
+   box borders; zero arrow-over-text, inverted arrowheads, white-box edge
+   cutouts (`labelBackgroundColor=none` + offset), clipped text, icon clashes,
+   or clipped HTML `&radic;` radicals (prefer verified stacked `math_label()`).
 9. **100% Native Editable Text (`svg_with_text == 0`) & Aspect-Locked Media**:
    Zero `<text>` inside embedded SVGs; lock media aspect ratios (`aspect=fixed`).
 

@@ -5,6 +5,55 @@ All notable changes to `drawio-diagram-builder` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.9.0] - 2026-12-20
+
+### Summary — Visual-First Graphical Density Law (Anti-Box-Wall & Zero Middle-Dot Slop), Cool-Tone #12 Math Fix & Ground-Up Non-Box Hardware Rebuilds (#20, #21)
+
+`2.9.0` eliminates the subtle "fake density = wall of prose-stuffed rectangles"
+anti-pattern and AI middle-dot (`·`) phrasing from both our showcase gallery and
+core skill guardrails, rebuilding `#20` and `#21` from scratch with genuine
+non-rectangular hardware graphics (pinned CPU silicon dies, 3D isometric
+HBM/SRAM stacks, staggered async Gantt execution pipelines, circular barrier
+rings, heatmaps, and smooth Softmax curves) and refining `#12` with a cool
+academic palette and crisp stacked-fraction attention equations.
+
+### Changed
+
+- **Visual-First Hardware & Kernel Showcase Upgrades**:
+  - **Refined `#12` (`dynamic_kv_indexer_kernel.drawio`)**: Eliminated AI
+    middle-dot (`·`) phrasing, replaced fragile `&radic;d` with a crisp stacked
+    `math_label()` fraction `d_k^{1/2}`, and upgraded the palette to a refined
+    cool-tone glacier-sky, periwinkle, and seafoam academic scheme.
+  - **Completely Rebuilt `#20` (`cxl_pim_accelerator_fabric.drawio`)**: Replaced
+    nested rectangular prose blocks and bulky boxed legend with open-canvas
+    visual hardware graphics — pinned Host CPU silicon die, CXL Flit pills,
+    trapezoidal CXL switch & VLIW decoder, circular PC, 4-lane circular MAC
+    reduction tree + sigmoid pill, 3D isometric 8-bank SRAM stack, striped
+    4-bank-group GDDR6-PIM dies with inline MAC/Acc circles, flush wide-corridor
+    buses, and an ultra-slim borderless bottom key.
+  - **Completely Rebuilt `#21` (`gpu_tensor_memory_hierarchy.drawio`)**:
+    Replaced the right-hand rectangle wall with an open pure-white canvas split
+    by one vertical dashed divider — spacious 4-tier bandwidth pyramid +
+    latency bar chart + staggered async `WG0/WG1/WG2` Gantt execution timeline
+    on the left, paired with a 3D HBM stack, trapezoidal TMA funnel, 3D
+    XOR-swizzled `Q/K/V` cubes, circular 4-stage `mbarrier` ring, 5×5 score
+    matrix, smooth Online Softmax plot, closed `α_j` recurrence loop, and 3D
+    `O_tile` cube on the right.
+- **New Ironclad Anti-Slop Laws in Skill Core (`v2.9.0`)**:
+  - Updated `SKILL.md`, `references/ccfa-visual-grammar.md`,
+    `references/component-design-vocabulary.md`,
+    `references/intake-and-assets.md`, and `references/visual-critic-harness.md`
+    to strictly prohibit: (1) **box-wall prose stuffing** (fake density via
+    nested text rectangles), (2) **AI middle-dot (`·`) phrase joining**,
+    (3) **arrow-grazing-box-edge** (`>= 14px` corridor clearance), and
+    (4) **unverified/clipped HTML `&radic;` radicals**.
+- **Refreshed 27-Exemplar Vault (`5.38 MB`) & 4-Way Version Parity (`2.9.0`)**:
+  - Refreshed `#14`, `#25`, `#27`, all 4 contact sheets, `VERSION`,
+    `skill-meta.json`, `SKILL.md`, `assets/exemplars/manifest.json`, bilingual
+    READMEs, and `tests/test_suite.py`.
+
+---
+
 ## [2.8.0] - 2026-12-20
 
 ### Summary — Original-Creation Divergent Skill Playbook, Zero-Bloat Two-Pass Self-Audit, Bug Fix on #7, Original #12 Sparse Kernel, Ultra-Dense Hardware #20/#21 & 22 High-Density Editable Showcases

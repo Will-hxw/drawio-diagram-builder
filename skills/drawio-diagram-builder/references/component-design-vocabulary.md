@@ -70,14 +70,18 @@ plain boxes)** across every diagram.
 
 ---
 
-## 6. Memory, Caching, Hardware & Distributed Systems
+## 6. Memory, Caching, Hardware & Distributed Systems (Visual Silicon, NOT Box Walls!)
+
+**Critical Rule**: Never draw hardware architectures as nested walls of
+rectangles stuffed with text specs! Express hardware physically and visually:
 
 | Visual Encoding Option | When It Shines | Vault Exemplar | Craft Recipe |
 | :--- | :--- | :---: | :--- |
-| **4-Tier Bandwidth Pyramid + Cycle-Latency Bars** | GPU memory walls, HBM/L2/SMEM/RMEM specs | `#26,#27` | Strict `0px` sharp frustum pyramid paired with log-scale latency bars |
-| **Conflict-Free 128B XOR Bank-Swizzle Matrix** | Shared SRAM banking, TMA coalescing | `#27` | `4x8` sharp color-permuted matrix showing `(col ^ row) mod 8` |
-| **2x2 Tensor Core Systolic Array + mbarrier Ring** | Hopper/Blackwell SM warp-group kernels | `#27` | Sharp peach MMA blocks with `2x4` micro-MAC grids + 4-stage ping-pong ring |
-| **CXL / PIM Die with Bank-Group Subarrays** | ISCA/ASPLOS accelerators, near-memory compute | `#25` | `0px` deep-navy die + micro-op buffer + ALU reduction tree + 4-BG DRAM |
+| **4-Tier Bandwidth Pyramid + Cycle-Latency Bars** | GPU memory walls, HBM/L2/SMEM/RMEM specs | `#26,#27` | Open-canvas frustum pyramid + proportional horizontal latency bar chart |
+| **Staggered Async Warp-Group Gantt Pipeline** | Producer-consumer overlap, latency hiding | `#27` | 3 horizontal swim-tracks (`WG0/WG1/WG2`) with staggered colored bars + dashed barrier arcs |
+| **3D Isometric HBM / Banked SRAM Silicon Stacks** | Multi-bank SRAM, HBM3e stacks, swizzled tiles | `#25,#27` | Isometric layered silicon cubes with diagonal XOR bank-swizzle top grids |
+| **Circular Multi-Stage `mbarrier` Ring & Trapezoids** | Ping-pong pipeline sync, TMA copy, VLIW decode | `#25,#27` | Dashed circular ring with directional nodes + tapered trapezoid funnels |
+| **Pinned CPU Silicon Die + 4-BG Striped DRAM + Circular MACs** | ISCA/ASPLOS CXL/PIM accelerators, near-memory | `#25` | Silicon chip with perimeter pins + striped DRAM arrays + row buffer + circular `x/+` MACs |
 | **Tricolor Dash-Dot Swimlanes + Stacked KV Pools** | OSDI/SOSP/MLSys disaggregated LLM serving | `#21` | Horizontal Prefill / KV / Decode dash-dot lanes + `0px` GPU/CPU/SSD stacks |
 
 ---

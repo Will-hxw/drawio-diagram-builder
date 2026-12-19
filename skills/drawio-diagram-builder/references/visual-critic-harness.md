@@ -29,16 +29,19 @@ both global publication taste and concrete pixel-level collisions.
 
 Inspect the full rendered 2x PNG at once and verify ALL 6 global gates:
 
-1. **Show-Never-Label Visual Encoding Density (`< 35%` Plain Boxes)**:
-   Does the figure pack genuine internal micro-visuals (matrices+colorbars,
-   histograms, dot-chains, waveforms/curves, bipartite graphs, bank-swizzle
-   grids, unrolled tracks, 3D prisms, code cards, or real photos)? Reject hollow
-   "big rectangle + 2-3 words + arrow" flowcharts immediately (`MAJOR_REWORK`).
+1. **Visual Graphics First — ZERO Box-Wall Prose Slop (`< 35%` Plain Boxes)**:
+   Check BOTH failure modes immediately (`MAJOR_REWORK` if violated):
+   - *Sparse Empty Boxes*: giant hollow rectangles holding 2-3 words.
+   - *Fake-Density Box Walls*: walls of nested rectangles stuffed with multi-line
+     prose explanations and specs!
+   Verify authentic graphical encodings dominate (3D stacks, trapezoids, Gantt
+   timelines, circular rings, matrices, histograms, curves, physical silicon/
+   robot graphics, real photos) with concise `1-4` word single-tier labels!
 2. **Visual Variety & Non-Stereotyped Craft**:
-   Are surfaces, borders, corners, and component encodings thoughtfully matched
-   to the manuscript (NOT monotonous identical rounded boxes in the same fixed
-   colors)? Verify zero cartoon SVG gradient fakes for photorealistic optics,
-   3D scenes, human/robot poses, or photo-editing strips.
+   Are surfaces, shapes, palette, and component encodings thoughtfully matched
+   to the manuscript (NOT monotonous rectangles in the same flat colors)? Verify
+   zero cartoon SVG gradient fakes for photorealistic optics, 3D scenes,
+   human/robot poses, or photo-editing strips.
 3. **Zero AI Pastel-Fill+Dark-Colored-Border Boxes, Excess Roundness & Muddy Cylinders**:
    Reject light-blue+dark-blue / light-orange+dark-orange / light-green+dark-green
    / light-purple+dark-purple module boxes, rounded corners on hardware /
@@ -46,12 +49,13 @@ Inspect the full rendered 2x PNG at once and verify ALL 6 global gates:
    gray 3D cylinders or cheap gradients. Module ink MUST be `#000000`/`#172B51`
    or borderless `strokeColor=none` (soft tint ONLY on dashed outer stages or
    tricolor dash-dot swimlanes).
-4. **Fill-the-Box Legible Typography & Hero Math Scaling**:
+4. **Fill-the-Box Typography, Hero Math, ZERO Two-Tier Subtitles & ZERO AI Middle-Dots (`·`)**:
    Compact canvas (`900-1250px` focused, `1250-1520px` multi-panel; never
    `1650px+`). Labels fill `~75-82%` of box height/width (`3-5px` margin;
-   `15-22px` primary, `24-30px` hardware, `18-26px` headers). Hero equations
-   and objectives scale prominently larger (`16-22px+`) than helper tags. Zero
-   two-tier `<b>Bold</b><br/>Regular` subtitle stacks inside boxes.
+   `15-22px` primary, `24-30px` hardware, `18-26px` headers). Scale hero
+   equations prominently larger than helper tags. **STRICT BLOCKER**: Zero
+   two-tier `<b>Bold</b><br/>Regular` subtitle stacks inside boxes, AND zero
+   AI middle-dot (`·`, `&middot;`, `•`) phrase joining anywhere in the figure!
 5. **Clean Academic Framing**:
    Zero top figure banner title inside canvas (captions belong in LaTeX
    `\caption{}`), zero generic software arrow legend (`-> Sync`, `--> Data`),
@@ -75,17 +79,19 @@ these **6 exact fatal micro-bugs** (ANY hit is an instant `BLOCKER`):
      bottom corner of a stage title cap!).
    - Check EVERY edge crossing an opaque stage frame or backing slab — it MUST
      sit **AFTER** that frame in `<root>` XML so zero line segments vanish!
-2. **Arrow-Over-Text & Arrow-Through-Box / Pill**:
+2. **Arrow-Over-Text, Arrow-Through-Box & Arrow-Grazing-Box-Edge**:
    - Trace every connector shaft, skip jumper, bus stub, and callout ray: zero
      line crossing a variable (`rho x rho`, `s_t`, `K, V`), stage header, badge,
-     or unrelated box!
+     or unrelated box, AND keep `>= 14px` whitespace corridor so no arrow grazes
+     or hugs an unrelated box border (and zero disconnected floating bus taps!).
 3. **Wrong or Inverted Causal Arrowhead Direction**:
    - Trace every `source -> target` head along forward passes, residual skips,
      loss updates, and feedback loops. Fix any backward or ambiguous arrowhead!
-4. **Clipped Text, Unexpected Line Wraps, or Tight Margins**:
-   - Scan every box and pyramid/trapezoid interior for text grazing borders,
-     unintended 2-line wrapping colliding with inner sub-graphics, clipped
-     subscripts/overlines, or cropped canvas margins!
+4. **Clipped Text, Broken Math Radicals (`&radic;`), or Tight Margins**:
+   - Scan every box, pyramid tier, and equation for text grazing borders,
+     unintended 2-line wraps, clipped subscripts/overlines, or broken/clipped
+     HTML `&radic;` square-root glyphs (use crisp stacked `math_label()` /
+     `d^{1/2}` verified at 2x zoom)!
 5. **Icon-on-Border Overlap & White-Box Edge Cutouts**:
    - Verify every icon clears borders cleanly and every edge label uses
      `labelBackgroundColor=none` with clean perpendicular `label_offset` (zero

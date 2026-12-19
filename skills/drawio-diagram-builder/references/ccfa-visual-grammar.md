@@ -12,14 +12,19 @@ density** so every pixel carries authentic scientific structure.
 
 Every publication-grade scientific figure obeys five discipline-agnostic laws:
 
-1. **Show, Never Just Label — Ultra-High Visual Encoding Density (#1 Law)**:
-   Flagship CCF-A figures NEVER settle for giant sparse rectangles holding 2-3
-   words linked by arrows. Pack genuine visual encodings directly inside stages
-   and modules: real similarity/causal matrices + colorbars, probability bar
-   histograms, trajectory dot-chains, waveforms/curves, bipartite token graphs,
-   unrolled temporal tracks with recurrence arcs, 3D feature prisms, concrete
-   code/prompt evidence cards, and genuine aspect-locked photos/renders — keeping
-   plain text-only boxes strictly **`< 35%`** of visual mass.
+1. **Visual Graphics First — True Graphical Density, NEVER Box-Wall Prose Slop (#1 Law)**:
+   A scientific figure is a **GRAPHIC**, not a wall of nested rectangles packed
+   with prose explanations! Ban **both** extremes of AI slop:
+   - *Sparse Empty Boxes*: giant rectangles holding 2-3 words linked by arrows.
+   - *Fake-Density Box Walls*: dozens of nested sharp rectangles stuffed with
+     `Bold Title + regular spec list` prose and AI middle-dots (`A · B · C`).
+   Instead, convey rich scientific information **visually**: 3D silicon/memory
+   stacks, staggered Gantt execution timelines, circular state rings, similarity
+   matrices + colorbars, probability bar histograms, dot-chains, waveforms &
+   curves, bipartite token graphs, trapezoids, bowties, pure-ink math operators,
+   and genuine aspect-locked photos/renders — keeping plain rectangular text
+   boxes strictly **`< 35%`** of visual elements, with concise `1-4` word
+   single-tier labels!
 2. **Salience Matches Relevance & Gestalt Before Cages (Bang Wong, *Nature Methods*)**:
    Visual weight (contrast, saturation, stroke thickness, spatial isolation) must
    track scientific importance. Establish hierarchy through alignment, proximity,
@@ -90,15 +95,16 @@ diversity**:
 
 ### The 9 Hard Anti-Slop Vetoes (Zero Exceptions)
 
-1. **Veto #1 — ZERO Sparse Big-Box Label Slop (`< 35%` Plain Boxes) & ZERO Fake Geometric 3D/Optics SVG**:
-   - NEVER draw giant hollow boxes holding only 2-3 words connected by arrows.
-     Pack real internal micro-visuals (matrices+colorbars, histograms, dot-chains,
-     curves, bipartite graphs, unrolled tracks, concrete code/prompt snippets,
-     real media) so plain text-only boxes stay strictly `< 35%`.
+1. **Veto #1 — ZERO Box-Wall Prose Slop (`< 35%` Plain Boxes) & ZERO Fake Geometric 3D/Optics SVG**:
+   - NEVER draw hollow sparse boxes OR walls of nested rectangles packed with
+     multi-line prose! Replace rectangular text blocks with true graphical forms
+     (3D stacks, trapezoids, matrices, Gantt timelines, circular rings, curves,
+     histograms, physical silicon/robot graphics, real media) so plain text
+     rectangles stay strictly `< 35%`.
    - NEVER fake photorealistic optics/Cornell renders, 3D scenes, human/robot
      pose sequences, or photographic editing strips using cartoon SVG gradient
-     shapes — embed genuine studio renders/photos (`aspect=fixed`) or Desktop drop
-     slots!
+     shapes — embed genuine studio renders/photos (`aspect=fixed`) or Desktop
+     drop slots!
 2. **Veto #2 — ZERO Light-Fill+Dark-Colored-Border AI Boxes, Excess AI Roundness & Muddy AI Surfaces**:
    - NEVER draw light pastel fills with darker colored strokes (light-blue+dark-blue,
      light-orange+dark-orange, light-green+dark-green, light-purple+dark-purple).
@@ -110,9 +116,12 @@ diversity**:
      OR **pure borderless flat/pale slabs (`strokeColor=none`)**. Soft editorial
      tint is allowed ONLY on subtle dashed outer stage frames or tricolor
      dash-dot system swimlanes.
-3. **Veto #3 — ZERO Two-Tier `<b>Bold</b><br/>Regular` Subtitle Cards**:
-   Never stack a bold title over a muted/regular subtitle line inside module
-   boxes. Use concise single-tier labels fitted snugly inside compact boxes.
+3. **Veto #3 — ZERO Two-Tier `<b>Bold</b><br/>Regular` Subtitle Cards & ZERO AI Middle-Dot (`·`) Joining**:
+   - NEVER stack a bold title over regular/muted subtitle lines or bullet specs
+     inside a module box! Use concise single-tier `1-4` word labels.
+   - NEVER join phrases or specs with AI middle-dots (`·`, `&middot;`, `•`, e.g.
+     `compute · 8.4x fewer FLOPs` or `128B Swizzle · Multicast · Zero-Reg`). That
+     is an unmistakable AI copywriting tell banned from publication figures!
 4. **Veto #4 — Fill-the-Box Maximum Legible Typography & Hero Math Scaling**:
    Keep canvases compact (`900-1250px` focused, `1250-1520px` dense multi-panel;
    never `1650px+`). Size every module label, equation, and legend label to the
@@ -140,12 +149,15 @@ diversity**:
    symbol keys (`inline_key`) or explicit multi-bus hardware/circuit keys when
    `>= 3` genuinely non-obvious glyphs, hatchings, or typed buses exist (`#04`,
    `#17`, `#25`, `#27`).
-8. **Veto #8 — Strict Z-Order, Routing & Geometry Integrity**:
+8. **Veto #8 — Strict Z-Order, Routing Clearance, Arrowheads & Verified Math Glyphs**:
    Connectors crossing opaque stage frames or slabs MUST appear **AFTER** those
-   opaque frames in `<root>` XML so lines never disappear behind panels. Zero
+   opaque frames in `<root>` XML so lines never disappear behind panels. Maintain
+   `>= 14px` clearance so arrows NEVER graze or hug unrelated box borders; zero
    arrow-over-text, zero arrow-through-box/pill, zero white-box edge cutouts
    (always `labelBackgroundColor=none` + perpendicular `label_offset`), zero
-   inverted causal arrowheads, zero icon-on-border overlap, zero dead whitespace.
+   inverted causal arrowheads, zero icon-on-border overlap, and zero broken
+   HTML `&radic;` radicals (verify every square root/fraction at 2x zoom; prefer
+   stacked `math_label()` / `d^{1/2}`).
 9. **Veto #9 — 100% Native Editable Text (`svg_with_text == 0`) & Aspect-Locked
    Real Media (`aspect=fixed`)**:
    Every word, equation, and tick label must be native draw.io HTML text (zero

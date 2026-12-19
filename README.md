@@ -184,7 +184,7 @@ Structures a three-stage graph architecture search framework across **borderless
 
 ### 12. Hierarchical Block-Sparse Router & Fused Flash-GQA Attention Kernel
 
-Maps a **left-to-right dual-lane sparse attention architecture** in **restrained monochrome ink highlighted by a single emerald spotlight lane**, uniting **stacked multi-head token capsules, a four-by-six paged KV memory bank, a ten-bar thresholded importance histogram, a binary Top-k mask strip, a six-by-six block-sparse causal matrix, online Log-Sum-Exp merging, and a sigmoid output gate**.
+Maps a **left-to-right dual-lane sparse attention architecture** in a **refined cool-tone glacier-sky, periwinkle, and seafoam academic palette**, uniting **stacked multi-head token capsules, a four-by-six paged KV memory bank, a ten-bar thresholded importance histogram, a binary Top-k mask strip, a six-by-six block-sparse causal matrix, stacked-fraction attention equations, online Log-Sum-Exp merging, and a sigmoid output gate**.
 [Editable `.drawio`](./examples/dynamic_kv_indexer_kernel.drawio)
 
 <img src="./assets/showcase/dynamic_kv_indexer_kernel.png" width="100%" alt="Hierarchical block-sparse router and fused Flash-GQA attention kernel" />
@@ -240,17 +240,17 @@ Contrasts **three generative image-editing formulations across an open white thr
 
 ### 20. CXL 3.0 & GDDR6-PIM Heterogeneous Near-Memory Accelerator Fabric
 
-Details a **strict zero-radius deep-navy computer-architecture microdiagram** uniting a **CXL 3.0 protocol port with Flit FIFOs, a coherence NoC crossbar, a concrete micro-op instruction buffer, a four-ALU near-memory reduction tree, an eight-bank SRAM scratchpad, sixteen four-bank-group GDDR6-PIM dies, and three semantic bus tiers**.
+Illustrates a **visual-first CXL 3.0 and GDDR6-PIM hardware architecture on an open white canvas**, combining a **pinned Host CPU silicon die, trapezoidal switch and VLIW decoder, compact opcode stream, four-lane MAC reduction tree with sigmoid unit, three-dimensional eight-bank SRAM stack, sixteen striped four-bank-group DRAM dies with inline circular MAC units, and three flush semantic buses**.
 [Editable `.drawio`](./examples/cxl_pim_accelerator_fabric.drawio)
 
 <img src="./assets/showcase/cxl_pim_accelerator_fabric.png" width="100%" alt="CXL 3.0 and GDDR6-PIM heterogeneous near-memory accelerator fabric" />
 
-### 21. GPU Tensor Memory Hierarchy, XOR Swizzle & SM Persistent Warp-Group Fabric
+### 21. GPU Memory Bandwidth Hierarchy, Async Warp-Group Pipeline & 3D SM Dataflow
 
-Renders an **ultra-dense strict zero-radius hardware blueprint** linking a **four-tier bandwidth pyramid with cycle-latency meters and a conflict-free 128B XOR bank-swizzle map** to a **persistent SM warp-group pipeline** featuring a **four-stage barrier ring, double-buffered SRAM tiles, a two-by-two WGMMA systolic array, and fused online softmax bars**.
+Unites an **open-canvas four-tier memory bandwidth pyramid with proportional latency bars and a staggered asynchronous producer-consumer execution timeline** on the left with a **three-dimensional HBM and XOR-swizzled SRAM tile dataflow** on the right featuring a **trapezoidal TMA funnel, circular four-stage barrier ring, five-by-five score matrix, smooth Online Softmax curve, and closed recurrence loop**.
 [Editable `.drawio`](./examples/gpu_tensor_memory_hierarchy.drawio)
 
-<img src="./assets/showcase/gpu_tensor_memory_hierarchy.png" width="100%" alt="GPU tensor memory hierarchy, XOR swizzle and SM persistent warp-group fabric" />
+<img src="./assets/showcase/gpu_tensor_memory_hierarchy.png" width="100%" alt="GPU memory bandwidth hierarchy, async warp-group pipeline and 3D SM dataflow" />
 
 ### 22. Vertical Macro Hybrid Tower with Dual Sunlit-Amber Micro Zoom Panels
 

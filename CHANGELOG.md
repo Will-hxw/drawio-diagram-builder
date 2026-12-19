@@ -5,6 +5,76 @@ All notable changes to `drawio-diagram-builder` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.8.0] - 2026-12-20
+
+### Summary — Original-Creation Divergent Skill Playbook, Zero-Bloat Two-Pass Self-Audit, Bug Fix on #7, Original #12 Sparse Kernel, Ultra-Dense Hardware #20/#21 & 22 High-Density Editable Showcases
+
+`2.8.0` elevates `drawio-diagram-builder` from high-fidelity diagramming into a
+**true original-creation Scientific Visual Director**: introducing a dedicated
+12-concept divergent component-design playbook
+(`references/component-design-vocabulary.md`), tightening visual verification
+into a fast zero-bloat two-pass micro-bug sweep, fixing the Stage B header
+occlusion on `video_condensation_fusion.drawio`, completely re-authoring
+`dynamic_kv_indexer_kernel.drawio` with a brand-new original topology,
+rebuilding `gpu_tensor_memory_hierarchy.drawio` at ISCA/MLSys micro-density, and
+adding two new ultra-dense editable showcase figures
+(`cxl_pim_accelerator_fabric.drawio` and `continual_drift_calibration.drawio`,
+bringing the repository to **22 showcase figures / 23 canonical `.drawio`
+files**).
+
+### Added
+
+- **New Divergent Component-Level Craft Playbook (`skills/drawio-diagram-builder/references/component-design-vocabulary.md`)**:
+  - Catalogs **12 core scientific concepts × 4–6 divergent publication-grade
+    visual encodings each** (Inputs/Media, Encoders/Backbones, Attention/Routing,
+    Trajectories/Dynamics, Distributions/Manifolds, Hardware/Memory, Graphs/Trees,
+    8 non-monotonous Surface/Framing idioms, Zooms, Hero Math, Physical Media,
+    and Compact Keys) so agents design original figures tailored to each paper
+    rather than repeating uniform boxes.
+- **2 New Ultra-High-Density Editable Showcase Figures (`examples/` & `assets/showcase/`)**:
+  - `cxl_pim_accelerator_fabric.drawio`: Strict `0px` deep-navy CXL 3.0 &
+    GDDR6-PIM accelerator blueprint with Flit FIFOs, 2×6 NoC crossbar, concrete
+    micro-op instruction buffer, 4× SIMD ALU reduction tree, 8-bank SRAM
+    scratchpad, ×16 4-bank-group PIM dies, and 3 explicit semantic buses.
+  - `continual_drift_calibration.drawio`: Earthy olive-ochre dual drift
+    calibration architecture featuring 45° diagonally hatched model trapezoids,
+    low-rank bowtie factorization, 3-region MoE Voronoi k-means partitioning,
+    and rotated real-photo pixel fusion.
+
+### Changed
+
+- **Re-Authored & Upgraded Showcase Figures**:
+  - **Fixed `video_condensation_fusion.drawio`**: Eliminated Stage B interior
+    green slab overlap with the `B. Training Stage II` metallic header cap.
+  - **Completely Re-Authored `dynamic_kv_indexer_kernel.drawio`**: Invented a
+    brand-new Left-to-Right dual-lane hierarchical block-sparse router & Flash-GQA
+    attention topology (4×6 paged KV bank, 10-bar thresholded importance
+    histogram, binary Top-k mask strip, 6×6 block-sparse causal matrix, parallel
+    local window, online LSE merge, sigmoid gate & residual highway) in crisp
+    monochrome + single emerald spotlight styling.
+  - **Rebuilt `gpu_tensor_memory_hierarchy.drawio` at Ultra Hardware Density**:
+    Added horizontal log-scale cycle-latency meters, a 4×8 128B conflict-free
+    XOR SRAM bank-swizzle map, a 4-stage `mbarrier` ping-pong ring,
+    double-buffered `Q/K/V` tile grids, 2×2 WGMMA systolic micro-MAC arrays, and
+    fused online softmax probability bars.
+- **Refreshed 27-Exemplar Vault (`5.51 MB`) & Fast Zero-Bloat Two-Pass Self-Audit**:
+  - Replaced exemplars `#05`, `#06`, `#08`, `#14`, `#15`, `#17`, `#21`, `#25`,
+    and `#27` with our latest 2× editable renders (`23 / 27` exemplars backed
+    directly by editable `.drawio` files) and rebuilt all 4 contact sheets.
+  - Upgraded `SKILL.md`, `agents/openai.yaml`, `references/ccfa-visual-grammar.md`,
+    `references/intake-and-assets.md`, and `references/visual-critic-harness.md`
+    to `2.8.0` with input/asset triage, multi-granular collaborative blueprint
+    consultation, and a fast zero-bloat two-pass visual sweep catching header/slab
+    occlusion, arrow-over-text, causal arrowhead bugs, clipped text, icon clashes,
+    and SVG `<text>`.
+- **4-Way Version Parity (`2.8.0`), Bilingual Docs & Verification Suite**:
+  - Synchronized `2.8.0` across `VERSION`, `skill-meta.json`, `SKILL.md`
+    frontmatter, and `assets/exemplars/manifest.json`; updated `README.md`,
+    `README_zh.md`, `CONTRIBUTING.md`, and `tests/test_suite.py` for all **23
+    canonical `.drawio` examples** and **24 showcase PNGs**.
+
+---
+
 ## [2.7.0] - 2026-12-20
 
 ### Summary — Show-Never-Label Visual Encoding Density Overhaul, 20 High-Density Editable Showcases (Restoring Knowledge Mining), Photorealistic Studio Media & Cleaned 27-Exemplar Vault

@@ -103,7 +103,7 @@ npx skills add Will-hxw/drawio-diagram-builder
 
 ## 作品展示
 
-优秀的科研视觉表达 **贯通全景双栏方法总览图与紧凑聚焦的算子、机理、光学及硬件剖析图**，从不受限于单一固定版式。以下 **20 幅作品均为 `drawio-diagram-builder` 绘制的 100% 原生可编辑 `.drawio` 科研配图**，涵盖 **20 种截然不同的高信息密度空间拓扑、视觉语言与学科领域**。点击任意 `.drawio` 源文件链接，即可在 draw.io 中原生打开并修改每一处模块、矩阵单元、数学公式、光路、波形与连接路径。
+优秀的科研视觉表达 **贯通全景双栏方法总览图与紧凑聚焦的算子、机理、光学及硬件剖析图**，从不受限于单一固定版式。以下 **22 幅作品均为 `drawio-diagram-builder` 绘制的 100% 原生可编辑 `.drawio` 科研配图**，涵盖 **22 种截然不同的高信息密度空间拓扑、视觉语言与学科领域**。点击任意 `.drawio` 源文件链接，即可在 draw.io 中原生打开并修改每一处模块、矩阵单元、数学公式、光路、波形与连接路径。
 
 ### 1. OmniRoute — 带放大视锥的多面板视听门控架构
 
@@ -161,84 +161,98 @@ npx skills add Will-hxw/drawio-diagram-builder
 
 <img src="./assets/showcase/sim2real_humanoid_motion_rl.png" width="100%" alt="人形机器人仿真到实机运动跟踪与增量动作微调框架" />
 
-### 9. HybGraph-SSM — 层次化双路径图–状态空间主干解剖
+### 9. 橄榄赭石持续表示漂移校准与混合专家 Voronoi 分区
+
+采用 **典雅橄榄绿、赭石黄与陶土棕大地色系** 及 **45 度斜纹模型梯形**，有机串联 **低秩蝴蝶结全局漂移估计器、三区域 Voronoi 局部聚类路由器、旋转像素融合真实图像** 与右侧 **融合原型最近类均值推理模块**。
+[可编辑 `.drawio` 源文件](./examples/continual_drift_calibration.drawio)
+
+<img src="./assets/showcase/continual_drift_calibration.png" width="100%" alt="橄榄赭石持续表示漂移校准与混合专家 Voronoi 分区架构" />
+
+### 10. HybGraph-SSM — 层次化双路径图–状态空间主干解剖
 
 以 **极简克制的纯衬线学术视觉语言** 刻画双路径主干网络，通过 **垂直长虚线分割留白画布**，利落组织 **堆叠分式张量维度标注、残差跳跃环路以及内嵌局部与全局拓扑微图**。
 [可编辑 `.drawio` 源文件](./examples/hybrid_state_transformer.drawio)
 
 <img src="./assets/showcase/hybrid_state_transformer.png" width="100%" alt="HybGraph-SSM 层次化双路径图–状态空间主干解剖" />
 
-### 10. 解耦不变图编码器与课程超网神经架构搜索
+### 11. 解耦不变图编码器与课程超网神经架构搜索
 
 在 **无边框浅灰建筑底板** 上展开三阶段图神经架构搜索框架，细腻呈现 **彩色社区拓扑图、双股解耦螺旋结构、权重共享超网算子矩阵与三阶段渐进式课程搜索演进路径**。
 [可编辑 `.drawio` 源文件](./examples/invariant_graph_nas_framework.drawio)
 
 <img src="./assets/showcase/invariant_graph_nas_framework.png" width="100%" alt="解耦不变图编码器与课程超网神经架构搜索框架" />
 
-### 11. 动态稀疏注意力核与闪电键值索引器
+### 12. 层次化块稀疏路由器与融合 Flash-GQA 注意力核
 
-以 **极净黑白学术墨线基线配单一焦点高亮色** 自底向上刻画稀疏注意力计算图，紧凑表达 **多头堆叠键值胶囊、局部旋转位置编码、闪电索引器与 Top-k 稀疏选择器**。
+在 **极净黑白学术墨线基线** 之上以 **单一翡翠高亮路由通道** 自左向右展开双路稀疏注意力计算图，高密度整合 **多头堆叠令牌胶囊、四乘六分页键值缓存库、十柱阈值重要性直方图、二进制 Top-k 掩码条、六阶块稀疏因果矩阵、在线对数和指数融合与 Sigmoid 门控输出**。
 [可编辑 `.drawio` 源文件](./examples/dynamic_kv_indexer_kernel.drawio)
 
-<img src="./assets/showcase/dynamic_kv_indexer_kernel.png" width="100%" alt="动态稀疏注意力核与闪电键值索引器" />
+<img src="./assets/showcase/dynamic_kv_indexer_kernel.png" width="100%" alt="层次化块稀疏路由器与融合 Flash-GQA 注意力核" />
 
-### 12. 双路径时序码本量化与残差预测架构
+### 13. 双路径时序码本量化与残差预测架构
 
 在无边框浅灰阶段板上串联 **切片量化、双路径残差预测与可靠性感知码本增量更新**，内嵌 **连续多通道时序波形切片、残差求和节点与伪码本聚类分布视图**。
 [可编辑 `.drawio` 源文件](./examples/temporal_codebook_forecaster.drawio)
 
 <img src="./assets/showcase/temporal_codebook_forecaster.png" width="100%" alt="双路径时序码本量化与残差预测架构" />
 
-### 13. 跨层残差总线混合注意力与稀疏专家主干
+### 14. 跨层残差总线混合注意力与稀疏专家主干
 
 以 **LaTeX 衬线纵向主干栈** 搭配左侧 **酒红色跨层残差高速总线**，利落区分 **共享专家、激活路由专家与半透明休眠幽灵专家**，并以内联门控直方图呈现动态路由权重。
 [可编辑 `.drawio` 源文件](./examples/residual_bus_moe_architecture.drawio)
 
 <img src="./assets/showcase/residual_bus_moe_architecture.png" width="100%" alt="跨层残差总线混合注意力与稀疏专家主干" />
 
-### 14. 双流神经回路机理与因果读写干预通路
+### 15. 双流神经回路机理与因果读写干预通路
 
 面向机制可解释性研究，以 **严格语义分色总线** 清晰区隔向量流、矩阵流、写入门控与读取头，串联堆叠注意力与前馈子层、矩阵网格及读写子模块签名。
 [可编辑 `.drawio` 源文件](./examples/neural_circuit_mechanisms.drawio)
 
 <img src="./assets/showcase/neural_circuit_mechanisms.png" width="100%" alt="双流神经回路机理与因果读写干预通路" />
 
-### 15. 莫兰迪等轴三维特征棱柱与二维结构熵编码树
+### 16. 莫兰迪等轴三维特征棱柱与二维结构熵编码树
 
 以 **低饱和莫兰迪色调与等轴测三维编解码特征棱柱** 融合 **真实退化至复原热红外图像、六种并行复原排序通路、动态演化的特征相似度图与二维结构熵编码树**。
 [可编辑 `.drawio` 源文件](./examples/isometric_3d_restoration_tree.drawio)
 
 <img src="./assets/showcase/isometric_3d_restoration_tree.png" width="100%" alt="莫兰迪等轴三维特征棱柱与二维结构熵编码树" />
 
-### 16. 预填充与解码分离式 GPU 推理及分级缓存集群
+### 17. 预填充与解码分离式 GPU 推理及分级缓存集群
 
 在纯白画布上以 **三色点划线水平泳道与严格零圆角硬件节点栈** 刻画分离式大模型推理系统，连通缓存感知调度器、**堆叠 GPU/CPU/SSD 分级缓存池、中央高速 RDMA 传输引擎与显式延迟吞吐约束公式**。
 [可编辑 `.drawio` 源文件](./examples/disaggregated_gpu_serving.drawio)
 
 <img src="./assets/showcase/disaggregated_gpu_serving.png" width="100%" alt="预填充与解码分离式 GPU 推理及分级缓存集群" />
 
-### 17. 物理时域神经渲染与多跳瞬态辐射衰减曲线
+### 18. 物理时域神经渲染与多跳瞬态辐射衰减曲线
 
 左侧将 **写实暗室康奈尔盒玻璃球与陶瓷镜渲染画面** 与 **共线多跳光线路径、脉冲光源同心波环及双局部放大框** 精密叠加，右侧以 **严格零圆角学术公式面板** 展开渲染积分方程与堆叠直达/间接瞬态辐射曲线。
 [可编辑 `.drawio` 源文件](./examples/time_resolved_neural_rendering.drawio)
 
 <img src="./assets/showcase/time_resolved_neural_rendering.png" width="100%" alt="物理时域神经渲染与多跳瞬态辐射衰减曲线" />
 
-### 18. 常微分反演与流编辑机制的三列几何流形对比
+### 19. 常微分反演与流编辑机制的三列几何流形对比
 
 在 **垂直虚线划分的三列留白纯白画布** 上系统对比三种生成图像编辑理论，将 **半透明径向概率流形云、弯曲传输轨迹、切向速度差平行四边形** 与下方 **写实五帧猛虎到橘猫渐变胶片条** 精确对齐。
 [可编辑 `.drawio` 源文件](./examples/manifold_flow_editing_mechanism.drawio)
 
 <img src="./assets/showcase/manifold_flow_editing_mechanism.png" width="100%" alt="常微分反演与流编辑机制的三列几何流形对比" />
 
-### 19. 深海军蓝锐角 GPU 显存层次金字塔与张量核心执行阵列
+### 20. CXL 3.0 与 GDDR6-PIM 异构近存加速芯片架构
 
-以 **全图严格零圆角深海军蓝硬件蓝图语言** 贯通左侧 **四层 GPU 显存带宽金字塔** 与右侧 **流式多处理器执行阵列**，规整排布 **异步张量加载器、分体 SRAM 瓦片、二乘二张量核心阵列、在线归一化与三层语义分色同步总线**。
+以 **严格零圆角深海军蓝芯片微架构蓝图** 精密呈现 **带 Flit 队列的 CXL 3.0 协议端口、一致性片上交叉开关、微指令缓冲池、四路 SIMD 近存归约树、八体无冲突共享 SRAM、十六通道四 Bank-Group GDDR6-PIM 芯片及三层语义总线**。
+[可编辑 `.drawio` 源文件](./examples/cxl_pim_accelerator_fabric.drawio)
+
+<img src="./assets/showcase/cxl_pim_accelerator_fabric.png" width="100%" alt="CXL 3.0 与 GDDR6-PIM 异构近存加速芯片架构" />
+
+### 21. 深海军蓝锐角 GPU 显存层次、XOR 银行交错与流式多处理器执行织网
+
+以 **超高密度严格零圆角深海军蓝硬件蓝图** 贯通左侧 **带周期延迟柱的四层带宽金字塔与 128B 无冲突 XOR 交错矩阵** 以及右侧 **持久化线程束组执行流水**，细粒度刻画 **四阶段屏障环形队列、双缓冲 SRAM 瓦片、二乘二张量脉动子阵列与在线 Softmax 概率柱**。
 [可编辑 `.drawio` 源文件](./examples/gpu_tensor_memory_hierarchy.drawio)
 
-<img src="./assets/showcase/gpu_tensor_memory_hierarchy.png" width="100%" alt="深海军蓝锐角 GPU 显存层次金字塔与张量核心执行阵列" />
+<img src="./assets/showcase/gpu_tensor_memory_hierarchy.png" width="100%" alt="深海军蓝锐角 GPU 显存层次、XOR 银行交错与流式多处理器执行织网" />
 
-### 20. 纵向宏观混合主干塔与双层暖金微架构放大面板
+### 22. 纵向宏观混合主干塔与双层暖金微架构放大面板
 
 左侧构建 **黑白极简纵向大模型主干塔、嵌套倍乘环路与七条直连斜向规格标注**，右侧展开 **两幅深红虚线暖金微架构放大面板**，详尽解剖 **共享与路由混合专家层及门控线性注意力核心**。
 [可编辑 `.drawio` 源文件](./examples/vertical_macro_micro_tower.drawio)

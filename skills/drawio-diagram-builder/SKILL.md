@@ -1,95 +1,84 @@
 ---
 name: drawio-diagram-builder
 description: >-
-  Create, faithfully replicate, style-transfer, and surgically refine
-  publication-grade scientific architecture, method, pipeline, embodied hybrid,
-  systems, mechanism, and paradigm-comparison figures (Nature, Science, NeurIPS,
-  CVPR, ICLR, ICML, OSDI, SOSP, RSS) as natively editable .drawio files plus PNG
-  previews and LaTeX-ready cropped vector PDFs. Use for original paper figures,
-  ML/system architectures, codebase diagrams, or reference reproduction and
-  human-in-the-loop editing in draw.io.
+  Design original, high-density publication-grade scientific figures (Nature,
+  Science, NeurIPS, CVPR, ICLR, ICML, OSDI, SOSP, ISCA, RSS) as natively
+  editable .drawio files plus 2x PNG previews and cropped LaTeX vector PDFs.
+  Supports original creation from papers/math/code/media, style transfer, exact
+  reference reproduction, and surgical human-in-the-loop editing in draw.io.
 metadata:
-  version: "2.7.0"
+  version: "2.8.0"
 ---
 
 # Draw.io Scientific Publication Diagram Builder
 
-Author publication-grade, 100% natively editable `.drawio` scientific figures
-for flagship venues across AI, systems, robotics, and science: **Show-Never-Label
-visual encoding density, 27-exemplar visual grounding, Fill-the-Box legible
-typography, genuine photorealistic media, exact math notation, and surgical
-human-in-the-loop refinement**.
+Act as a **Scientific Visual Director & Vector Architect**. Turn manuscripts,
+equations, codebases, and experimental media into **100% natively editable
+`.drawio` figures** with **authentic visual diversity, ultra-high visual
+encoding density, Fill-the-Box typography, genuine media, and fast surgical
+self-auditing** — NEVER rigid template clones or sparse text-box flowcharts.
 
-## 27-Exemplar Vault & Show-Never-Label Density Law
+## Core Philosophy: Divergent Taste, Original Creation & High Density
 
-**Mandatory Grounding Gate**: Before drafting coordinates or XML, open
-`assets/exemplars/inspiration_sheet.png` or the matching domain contact sheet
-(`sheet_1_architectures_pipelines.png` #01-#09,
-`sheet_2_mechanisms_math_circuits.png` #10-#18,
-`sheet_3_systems_3d_embodied.png` #19-#27), then `read_file` 1-2 exact full-res
-exemplars (`assets/exemplars/<file>.jpg`).
-
-**#1 Law — Show, Never Just Label (Ultra-High Visual Encoding Density)**:
-Never draw giant hollow rectangles holding 2-3 words connected by arrows! Pack
-concrete scientific anatomy inside every stage — real matrices+colorbars,
-probability histograms, dot-chains, waveforms/curves, bipartite token graphs,
-unrolled temporal tracks with recurrence arcs, 3D prisms, concrete code/prompt
-cards, and genuine photorealistic frames — keeping plain text-only boxes `< 35%`.
-- **Decompose & Synthesize**: Remix independent axes & micro-components
-  (typography, ink, color temperature, framing, corners, wires, plots) into a
-  tailored topology for the user's paper (never blindly swap text in a cloned
-  skeleton outside Exact Replica mode). Keep full visual context in the primary
-  authoring thread — never offload drawing to context-starved workers.
-- **Scope & Scale**: Compact focused modules/kernels/hardware (`900-1250px`
-  wide) vs. dense multi-panel main frameworks (`1250-1520px`; never `1650px+`).
-- **Typography & Hero Math**: Anchor on 3 proven academic families (`Times New
-  Roman`, bold `Arial`/`Helvetica`, warm `Comic Sans MS`) + genuine TNR math
-  (`math_label()`), enforcing Fill-the-Box sizing (`~75-82%` fill) and larger
-  hero equations (`references/ccfa-visual-grammar.md`).
+1. **Study Divergently Before Planning (Never Clone One Skeleton)**:
+   Open `assets/exemplars/inspiration_sheet.png` or the domain contact sheet
+   (`sheet_1_architectures_pipelines.png` #01-#09,
+   `sheet_2_mechanisms_math_circuits.png` #10-#18,
+   `sheet_3_systems_3d_embodied.png` #19-#27) and `read_file` **2-3 contrasting
+   full-res exemplars** (`assets/exemplars/<file>.jpg`). Study how different
+   papers vary **macro topology, typography, surface texture, borders, corners,
+   arrows, and inner micro-components** — then invent a **bespoke original
+   figure** tailored to the user's paper (reserve 1:1 skeleton copying strictly
+   for explicit Exact Replica mode). Keep full visual context in the primary
+   authoring thread; never offload drawing to context-starved workers.
+2. **#1 Law — Show, Never Just Label (`< 35%` Plain Boxes)**:
+   Never draw hollow boxes holding 2-3 words linked by arrows! Encode internal
+   mechanism visually inside modules using `references/component-design-vocabulary.md`:
+   matrices+colorbars, probability histograms, dot-chains, waveforms/curves,
+   bipartite token graphs, unrolled temporal tracks with recurrence ribbons, 3D
+   prisms, bank-swizzle grids, concrete code/prompt snippets, and real photos.
+3. **Never Be Monotonous (Divergent Component & Surface Variety)**:
+   One scientific concept has 4-6 distinct ways to be drawn (e.g., a Router can
+   be a thresholded bar histogram, Voronoi k-means partition, switch gate, or
+   binary mask strip; a surface can be pure `#FFFFFF` with dashed rules,
+   borderless gray slabs, 45-deg hatching, alternating tonal bands, radial glow,
+   sunlit-amber zoom cards, matte Bento, or sharp `0px` deep-navy hardware).
+   Choose deliberately per component to fit the manuscript's exact narrative.
 
 ## 9 Hard Non-Negotiable Anti-Slop Vetoes
 
 1. **Zero Sparse Big-Box Slop (`< 35%` Plain Boxes) & Zero Fake 3D/Optics SVG**:
-   NEVER emit low-density boxes with 2-3 words floating in empty space; encode
-   real micro-visuals inside modules. NEVER fake photorealistic optics, 3D scenes,
-   human/robot poses, or photo-editing strips with crude SVG gradient blobs —
-   embed genuine aspect-locked photos/renders (`aspect=fixed`) or Desktop slots.
-2. **Zero Light-Fill+Dark-Colored-Border, Excess AI Roundness & Muddy Surfaces**:
-   NEVER draw light pastel fills with darker colored strokes; reserve sharp `0px`
-   corners for hardware, matrices, tables, memory pools, and systems (never round
-   every container!); NEVER use muddy AI gray cylinders or cheap gradients. Anchor
-   on `#000000`/`#172B51` ink or borderless pale slabs (`strokeColor=none`); soft
-   tint is allowed ONLY on dashed outer stages or dash-dot swimlanes.
+   Pack authentic internal micro-visuals; embed genuine aspect-locked studio
+   photos/renders (`aspect=fixed`) or Desktop drop slots for physical optics,
+   3D scenes, human/robot poses, or photo strips — never cartoon SVG blobs.
+2. **Zero AI Pastel-Fill+Dark-Colored-Border Boxes, Excess Roundness & Muddy Surfaces**:
+   NEVER draw light pastel fill + darker colored stroke; keep strict `0px` sharp
+   corners on hardware, matrices, tables, memory pools, and systems (never round
+   every container!); ZERO muddy gray cylinders or cheap gradients. Anchor on
+   `#000000`/`#172B51` ink or borderless slabs (`strokeColor=none`); soft tint
+   is allowed ONLY on dashed outer stages or tricolor dash-dot swimlanes.
 3. **Zero Two-Tier `<b>Bold</b><br/>Regular` Subtitle Cards** inside modules.
-4. **Fill-the-Box Maximum Legible Typography & Hero Math Scaling**: Size every
-   module label, equation, and legend label to the largest comfortable scale
-   filling its box (`~75-82%` height/width, snug `3-5px` breathing room; `15-22px`
-   primary, `24-30px` hardware, `18-26px` headers — NEVER tiny text floating in
-   oversized boxes!). Scale hero equations & loss symbols prominently larger than
-   helper labels (never force all math to one uniform small font size!).
-5. **Pure Borderless Icons & Authentic Brand Marks**: NEVER clunky dark-outlined
-   stickers or white cages (pure `#000000` line-art strictly for math operators).
-   Use the 7 verified `brand-*` icons (`brand-qwen`, `brand-deepseek`,
-   `brand-claude`, `brand-openai`, `brand-gemini`, `brand-pytorch`, `brand-hf`)
-   or neutral icons — never hand-approximate official logos.
-6. **Zero Top Figure Banner Titles Inside Canvas**: Captions belong in LaTeX
-   `\caption{}`; use sub-panel markers (`a,b`/`A,B`/`(a),(b)`) or stage tags.
-7. **Zero Arrow Legends**: Arrows self-explain; allow only compact `< 8%` inline
-   symbol keys or explicit multi-bus hardware/circuit keys when essential.
-8. **Strict Z-Order, Routing & Geometry Integrity**: Connectors crossing opaque
-   frames MUST sit AFTER opaque frames in XML; zero arrow-over-text,
-   arrow-through-box/pill, white-box cutouts (`labelBackgroundColor=none` +
-   offset), inverted arrowheads, icon-on-border overlap, or dead whitespace.
-9. **100% Native Editable Text (`svg_with_text == 0`) & Aspect-Locked Media
-   (`aspect=fixed`)**: Zero `<text>` inside embedded SVGs; lock media ratios.
-
-## Exact Replica Mode & Human-in-the-Loop Workflow
-
-- **Exact Replica**: Sample exact HEX, fonts, corners, strokes, surfaces, icons,
-  and micro-plots first; verify via paired `[Reference]` vs. `[Rendered PNG]`
-  diff (`references/visual-critic-harness.md` Section 6), zero unrequested drift.
-- **Collaborative Loop**: Align -> parametric `.drawio` -> offline render &
-  `<= 2` critic rounds -> ID-targeted `scripts/patch_drawio.py` -> `.drawio`/`.png`/`.pdf`.
+4. **Fill-the-Box Maximum Legible Typography & Hero Math Scaling**:
+   Compact canvas (`900-1250px` focused, `1250-1520px` overview; never `1650px+`).
+   Fill `~75-82%` of box height/width (`3-5px` snug margin; `15-22px` primary,
+   `24-30px` hardware, `18-26px` headers). Render math in `Times New Roman`
+   (`math_label()`), scaling hero equations prominently larger than helper notes.
+5. **Pure Borderless Icons & Authentic Brand Marks**:
+   No dark-outlined cartoon stickers or white cages (`#000` line-art strictly
+   for math operators). Use verified `brand-*` logos (`brand-qwen`,
+   `brand-deepseek`, `brand-claude`, `brand-openai`, `brand-gemini`,
+   `brand-pytorch`, `brand-hf`) or neutral icons — never hand-approximate logos.
+6. **Zero Top Figure Banner Titles Inside Canvas**: Use LaTeX `\caption{}`;
+   keep only concise panel markers (`a,b` / `A,B` / `(a),(b)`) or stage tags.
+7. **Zero Generic Arrow Legends**: Arrows self-explain; allow only `< 8%`
+   inline symbol keys or explicit multi-bus hardware/circuit keys when needed.
+8. **Zero Visual Collisions, Z-Order Occlusion & Causal Arrowhead Bugs**:
+   Never let interior slabs/cards overlap stage header caps or obscure edges;
+   place crossing edges AFTER opaque frames in XML; zero arrow-over-text,
+   arrow-through-box, inverted arrowheads, white-box edge cutouts
+   (`labelBackgroundColor=none` + offset), clipped text, or icon-on-border clash.
+9. **100% Native Editable Text (`svg_with_text == 0`) & Aspect-Locked Media**:
+   Zero `<text>` inside embedded SVGs; lock media aspect ratios (`aspect=fixed`).
 
 ## 6-Step Execution Pipeline
 
@@ -97,69 +86,74 @@ cards, and genuine photorealistic frames — keeping plain text-only boxes `< 35
 Run `python scripts/sync_skill.py` at start (or rely on background piggyback in
 `render_drawio.py`/`drawio_kit.py`; fail-open `exit 0`).
 
-### Step 1 — Honest Routing & Tailored Adaptive Visual Director Consultation
-- **Honest Routing**: Route quantitative plots (bar/line/scatter/ROC/CSV
-  heatmaps) to **Matplotlib/Seaborn** and formal proofs/commutative diagrams to
+### Step 1 — Input Triage & Multi-Granular Visual Director Consultation
+- **Honest Routing**: Route quantitative data plots (bar/line/scatter/ROC/CSV)
+  to **Matplotlib/Seaborn** and formal proofs/commutative diagrams to
   **Typst/TikZ**. Proceed here for method, architecture, pipeline, mechanism,
-  systems, embodied hybrid, and paradigm-comparison figures.
+  systems, hardware, embodied hybrid, and paradigm-comparison figures.
+- **Input & Asset Triage**: Inventory user inputs — paper/LaTeX, math, code,
+  raw ideas, experimental photos/renders, custom icons, or optional reference.
 - **Mode A — Direct Execution**: If inputs and style or reference are clear,
-  state the tailored topology & visual direction in 1 line, study the reference
-  or matched vault exemplar via `read_file`, and begin Step 2.
-- **Mode B — Adaptive Visual Director Consultation (1-2 Crisp Turns)**: Before
-  writing XML for an original figure without a reference, propose a bespoke
-  paper-tailored plan (`references/intake-and-assets.md`) with smart defaults:
-  1. **Scope, Bespoke Topology & Visual Density**: Propose an original spatial
-     backbone tailored to the paper's mechanism, column AR, width (`900-1250px`
-     compact vs. `1250-1520px` overview), and the exact internal micro-visuals
-     that replace text-only boxes (`< 35%` plain boxes).
-  2. **Decomposed Visual Axes**: Confirm **Typography & Hero Math Scale**
-     (Fill-the-Box `~75-82%` fit + larger hero equations), **Palette & Framing**,
-     **Borders & Corners** (`0px` sharp hardware/matrices/systems vs. crisp
-     `#000`/`#172B51` ink vs. borderless slabs), **Wires**, and **Icons/Real Media**.
-  3. **Visual Inspiration**: Share local 4 vault sheets (`inspiration_sheet.png`,
-     `sheet_1..3_*.png`) AND clickable raw GitHub URLs to our **20** editable
-     showcases (`https://raw.githubusercontent.com/Will-hxw/drawio-diagram-builder/main/assets/showcase/<name>.png`) so the researcher can remix axes freely.
+  state your tailored topology & component design plan in 1-2 lines, study the
+  reference or 2 contrasting vault exemplars via `read_file`, and begin Step 2.
+- **Mode B — Collaborative Design Blueprint (1-2 Crisp Turns)**: Before writing
+  XML for an original figure without a reference, propose smart, paper-specific
+  defaults (`references/intake-and-assets.md`) covering:
+  1. **Original Topology & Canvas Scope** (`900-1250px` vs. `1250-1520px`, AR).
+  2. **Style & Surface Variety**: Typography (`Times New Roman`, bold `Arial`,
+     or warm `Comic Sans MS`), color mood, surface texture, border/corner mix,
+     and arrow grammar.
+  3. **Component-Level Visual Encodings**: Explicitly state *how* each key
+     module will be visually drawn (`references/component-design-vocabulary.md`)
+     plus icons and real media to embed.
+  4. **Visual Inspiration**: Share local 4 vault sheets (`inspiration_sheet.png`,
+     `sheet_1..3_*.png`) AND 2-3 clickable raw GitHub showcase URLs
+     (`https://raw.githubusercontent.com/Will-hxw/drawio-diagram-builder/main/assets/showcase/<name>.png`) so the researcher can customize any detail before authoring.
 
-### Step 2 — Composable Vector Authoring & 3-Tier Assets
+### Step 2 — Parametric Vector Authoring & 3-Tier Assets
 - **Authoring**: Prefer parametric Python (`scripts/drawio_kit.py`: 8 Starter
   Seeds + `theme_overrides` + `OKABE_ITO_PALETTE` + 28 primitives + `NodeRef`/
-  `fit_zone` + `math_label()`). Load `references/ccfa-visual-grammar.md` and
-  `references/drawio-kit-api.md`; raw XML only for `<= 10`-box drafts.
+  `fit_zone` + `math_label()`). Raw XML only for `<= 10`-box drafts.
 - **3-Tier Assets** (`references/intake-and-assets.md`):
-  1. **Tier 1 (Built-in)**: **100** `24x24` SVG icons (`assets/icons/`, `v2.3.0`:
-     borderless pictorials, robotics/3D/reasoning glyphs, `#000` math ops, 7 `brand-*`).
-  2. **Tier 2 (Custom SVG)**: Inline `24x24` SVG (`<1.5 KB`, zero `<text>`/URLs,
-     borderless, `data-tint`) via `d.svg_inline(...)` (never fake photorealistic scenes!).
-  3. **Tier 3 (Real Media)**: Aspect-locked Base64 via `media_frame_slot`/`stacked_media`
-     or Desktop drop slots for physical optics, 3D renders, robots, and image strips.
+  1. **Tier 1**: **100** borderless/pure-ink/brand `24x24` SVGs (`assets/icons/`).
+  2. **Tier 2**: Inline `24x24` SVG (`<1.5 KB`, zero `<text>`/URLs, borderless)
+     via `d.svg_inline(...)` (never fake photorealistic scenes!).
+  3. **Tier 3**: Aspect-locked real media (`media_frame_slot`/`stacked_media`)
+     or clean Desktop drop slots.
 
-### Step 3 — Fast Offline Render (`render_drawio.py`)
+### Step 3 — Fast Offline 2x Render (`render_drawio.py`)
 ```bash
-python scripts/render_drawio.py <name>.drawio --out <name>.png --tiles auto
+python scripts/render_drawio.py <name>.drawio --out <name>.png --scale 2 --tiles auto
 ```
-Auto-heals/validates XML, renders pure-canvas PNG offline (`draw.io` CLI or
-headless Chrome/Edge), and slices overlapping tiles when width `> 1800px`.
 
-### Step 4 — 7-Axis Visual Critic & Surgical Patching (`<= 2` Rounds)
-Inspect `<name>.png` (and tiles) personally with fresh reviewer eyes against all
-**9 Hard Vetoes** + 7 axes (`references/visual-critic-harness.md`). Zero defect
-quotas — stop if Round 1 passes; else patch by ID (`<= 2` rounds; `0-1` Quick):
+### Step 4 — Fast, Zero-Bloat Two-Pass Self-Audit (`<= 2` Surgical Rounds)
+Inspect `<name>.png` (and tiles) personally (`references/visual-critic-harness.md`)
+without bloated JSON theater:
+- **Pass 1 (Global, 5s)**: Verify high density (`< 35%` plain boxes), visual
+  variety (non-stereotyped palette/surfaces), Fill-the-Box typography, hero
+  math scale, zero AI borders/excess roundness, zero top banner/arrow legend.
+- **Pass 2 (Micro-Bug Sweep, 10s)**: Hunt the 6 fatal bugs — header/slab
+  Z-order occlusion, arrow-over-text / arrow-through-box, wrong causal
+  arrowhead, clipped/wrapped text, icon-on-border / white cutout, SVG `<text>`
+  or distorted media. If clean -> **STOP & SHIP**. Else patch by ID (`<= 2` rounds):
 ```bash
 python scripts/patch_drawio.py <name>.drawio --inspect
 python scripts/patch_drawio.py <name>.drawio --ops ops.json
 ```
 
-### Step 5 — Publication 3-Piece Delivery & Collaborative Handoff
+### Step 5 — Publication 3-Piece Delivery & Iterative Handoff
 ```bash
 python scripts/render_drawio.py <name>.drawio --out <name>.png --pdf <name>.pdf
 ```
-Deliver `.drawio`, `.png`, and cropped vector `.pdf`; offer `scripts/preview_drawio.py` (`--web`).
+Deliver `.drawio`, `.png`, and cropped vector `.pdf`; support subsequent
+human-in-the-loop edits via `patch_drawio.py` or `scripts/preview_drawio.py`.
 
 ## Progressive Disclosure Reference Map
 
 | When You Need | Load Reference |
 | :--- | :--- |
-| Composable axes, Show-Never-Label density, 9 vetoes, Fill-the-Box, 8 Seeds | `references/ccfa-visual-grammar.md` |
-| Adaptive Visual Director intake, 27 exemplars + 4 sheets, 20 showcases, 100 icons | `references/intake-and-assets.md` |
-| `drawio_kit.py` & `patch_drawio.py` AST (28 primitives, `math_label`), CLI, XML | `references/drawio-kit-api.md` |
-| 9-veto gate, 7-axis Critic rubric, XML Z-order audit, tile pass, Exact Replica Diff | `references/visual-critic-harness.md` |
+| **Divergent component encodings (12 concepts x 4-6 styles)** | `references/component-design-vocabulary.md` |
+| Composable visual axes, surface variety, 9 vetoes, 8 Starter Seeds | `references/ccfa-visual-grammar.md` |
+| Input triage, blueprint consultation, 27 exemplars, 22 showcases, 100 icons | `references/intake-and-assets.md` |
+| `drawio_kit.py` & `patch_drawio.py` API (28 primitives, `math_label`), CLI | `references/drawio-kit-api.md` |
+| Fast two-pass visual self-audit, 6 fatal micro-bugs & Exact Replica Diff | `references/visual-critic-harness.md` |

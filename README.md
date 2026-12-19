@@ -103,7 +103,7 @@ Authoring camera-ready figures for NeurIPS, CVPR, ICLR, ICML, OSDI, or RSS expos
 
 ## Showcase Gallery
 
-Scientific visual design spans **both full-width framework teasers and compact focused mechanism, kernel, physics, and hardware figures** — never confined to a single house style. All **20 showcase figures below are 100%-editable `.drawio` diagrams** crafted with `drawio-diagram-builder`, demonstrating **20 distinct high-density topologies, visual languages, and scientific domains**. Open any `.drawio` source file to inspect and edit every block, matrix cell, equation, curve, optical ray, and connector natively.
+Scientific visual design spans **both full-width framework teasers and compact focused mechanism, kernel, physics, and hardware figures** — never confined to a single house style. All **22 showcase figures below are 100%-editable `.drawio` diagrams** crafted with `drawio-diagram-builder`, demonstrating **22 distinct high-density topologies, visual languages, and scientific domains**. Open any `.drawio` source file to inspect and edit every block, matrix cell, equation, curve, optical ray, and connector natively.
 
 ### 1. OmniRoute — Multi-Panel Vision–Audio Gating Architecture with Zoom Callouts
 
@@ -161,84 +161,98 @@ Composes an **open four-panel robotics framework divided by crisp dashed rules**
 
 <img src="./assets/showcase/sim2real_humanoid_motion_rl.png" width="100%" alt="Sim-to-real humanoid motion tracking and delta-action policy fine-tuning" />
 
-### 9. HybGraph-SSM — Hierarchical Dual-Path Graph–State Backbone Anatomy
+### 9. Earthy Continual Drift Calibration & MoE Voronoi Partitioning
+
+Combines **earthy olive, ochre, and terracotta academic styling** with **45-degree diagonally hatched model trapezoids**, pairing a **low-rank bowtie shift estimator**, a **three-region Voronoi k-means MoE router**, **rotated real-photo pixel fusion**, and **fused-prototype nearest-class-mean inference**.
+[Editable `.drawio`](./examples/continual_drift_calibration.drawio)
+
+<img src="./assets/showcase/continual_drift_calibration.png" width="100%" alt="Earthy continual drift calibration and MoE Voronoi partitioning architecture" />
+
+### 10. HybGraph-SSM — Hierarchical Dual-Path Graph–State Backbone Anatomy
 
 Distills a dual-path graph and state-space architecture into **scholarly minimalist serif clarity**, partitioning an **open white canvas with vertical dashed dividers** to present **stacked fractional tensor dimensions, residual skip loops, and embedded local-to-global topology micro-graphs**.
 [Editable `.drawio`](./examples/hybrid_state_transformer.drawio)
 
 <img src="./assets/showcase/hybrid_state_transformer.png" width="100%" alt="HybGraph-SSM hierarchical dual-path graph-state backbone anatomy" />
 
-### 10. Disentangled Invariant Graph Encoder & Curriculum SuperNet NAS
+### 11. Disentangled Invariant Graph Encoder & Curriculum SuperNet NAS
 
 Structures a three-stage graph architecture search framework across **borderless cool-gray architectural slabs**, pairing **colored community graphs, a braided disentanglement helix, a Weight-share SuperNet, and a three-stage progressive curriculum search timeline**.
 [Editable `.drawio`](./examples/invariant_graph_nas_framework.drawio)
 
 <img src="./assets/showcase/invariant_graph_nas_framework.png" width="100%" alt="Disentangled invariant graph encoder and curriculum SuperNet NAS framework" />
 
-### 11. Dynamic Sparse Attention Kernel & Lightning KV Indexer
+### 12. Hierarchical Block-Sparse Router & Fused Flash-GQA Attention Kernel
 
-Maps a bottom-to-top sparse attention compute graph in **restrained monochrome ink with a single focal spotlight accent**, detailing **stacked multi-head key-value capsules, rotary position projections, a lightning indexer, and a Top-k sparse selector**.
+Maps a **left-to-right dual-lane sparse attention architecture** in **restrained monochrome ink highlighted by a single emerald spotlight lane**, uniting **stacked multi-head token capsules, a four-by-six paged KV memory bank, a ten-bar thresholded importance histogram, a binary Top-k mask strip, a six-by-six block-sparse causal matrix, online Log-Sum-Exp merging, and a sigmoid output gate**.
 [Editable `.drawio`](./examples/dynamic_kv_indexer_kernel.drawio)
 
-<img src="./assets/showcase/dynamic_kv_indexer_kernel.png" width="100%" alt="Dynamic sparse attention kernel and lightning KV indexer" />
+<img src="./assets/showcase/dynamic_kv_indexer_kernel.png" width="100%" alt="Hierarchical block-sparse router and fused Flash-GQA attention kernel" />
 
-### 12. Dual-Path Temporal Codebook Quantization & Residual Forecaster
+### 13. Dual-Path Temporal Codebook Quantization & Residual Forecaster
 
 Integrates **patch-wise quantization, dual-path residual forecasting, and reliability-aware codebook clustering** across borderless pale-gray stage slabs, embedding **continuous multi-channel signal waveforms, residual addition nodes, and codebook cluster updates**.
 [Editable `.drawio`](./examples/temporal_codebook_forecaster.drawio)
 
 <img src="./assets/showcase/temporal_codebook_forecaster.png" width="100%" alt="Dual-path temporal codebook quantization and residual forecaster" />
 
-### 13. Residual-Bus Hybrid Attention & Sparse Mixture-of-Experts Backbone
+### 14. Residual-Bus Hybrid Attention & Sparse Mixture-of-Experts Backbone
 
 Presents a tall **LaTeX-serif vertical hybrid stack** alongside a **parallel burgundy cross-layer residual highway**, clearly distinguishing **shared experts, active routed experts, and ghost inactive experts** with crisp hairline ink and an inline router gate distribution.
 [Editable `.drawio`](./examples/residual_bus_moe_architecture.drawio)
 
 <img src="./assets/showcase/residual_bus_moe_architecture.png" width="100%" alt="Residual-bus hybrid attention and sparse Mixture-of-Experts backbone" />
 
-### 14. Dual-Stream Neural Circuit Mechanisms & Causal Intervention Pathways
+### 15. Dual-Stream Neural Circuit Mechanisms & Causal Intervention Pathways
 
 Illustrates a **mechanistic dual-stream neural circuit** using **strict semantic wire color coding** to separate vector streams, matrix streams, write gates, and read heads across stacked attention and feed-forward sub-layers with compact tensor signatures.
 [Editable `.drawio`](./examples/neural_circuit_mechanisms.drawio)
 
 <img src="./assets/showcase/neural_circuit_mechanisms.png" width="100%" alt="Dual-stream neural circuit mechanisms and causal intervention pathways" />
 
-### 15. Morandi Isometric 3D Feature Prisms & 2D Structural-Entropy Coding Tree
+### 16. Morandi Isometric 3D Feature Prisms & 2D Structural-Entropy Coding Tree
 
 Combines **low-saturation Morandi 3D isometric encoder-decoder prisms** with **real degraded-to-restored imagery, six parallel restoration orderings, evolving feature-similarity graphs, and a 2D structural-entropy coding tree** unified under serif notation.
 [Editable `.drawio`](./examples/isometric_3d_restoration_tree.drawio)
 
 <img src="./assets/showcase/isometric_3d_restoration_tree.png" width="100%" alt="Morandi isometric 3D feature prisms and 2D structural-entropy coding tree" />
 
-### 16. Disaggregated Prefill–Decode GPU Serving & Tiered KV-Cache Cluster
+### 17. Disaggregated Prefill–Decode GPU Serving & Tiered KV-Cache Cluster
 
 Organizes a **disaggregated LLM serving system** across **tricolor dash-dot horizontal swimlanes and sharp zero-radius hardware stacks**, connecting cache-aware schedulers, **stacked GPU/CPU/SSD KV-cache pools, a central RDMA transfer hub, and explicit latency-throughput SLO formulations**.
 [Editable `.drawio`](./examples/disaggregated_gpu_serving.drawio)
 
 <img src="./assets/showcase/disaggregated_gpu_serving.png" width="100%" alt="Disaggregated prefill-decode GPU serving and tiered KV-cache cluster" />
 
-### 17. Physically-Based Time-Resolved Neural Rendering & Transient Radiance Curves
+### 18. Physically-Based Time-Resolved Neural Rendering & Transient Radiance Curves
 
 Pairs a **photorealistic dark-studio Cornell-box glass-and-mirror render** overlaid with **collinear multi-bounce optical rays, pulsed emitter rings, and zoomed surface insets** alongside **strict zero-radius equation cards and stacked direct-versus-indirect transient radiance curves**.
 [Editable `.drawio`](./examples/time_resolved_neural_rendering.drawio)
 
 <img src="./assets/showcase/time_resolved_neural_rendering.png" width="100%" alt="Physically-based time-resolved neural rendering and transient radiance curves" />
 
-### 18. Geometric Manifold Comparison of ODE Inversion & FlowEdit
+### 19. Geometric Manifold Comparison of ODE Inversion & FlowEdit
 
 Contrasts **three generative image-editing formulations across an open white three-column canvas** split by crisp vertical dashed dividers, uniting **translucent radial manifold clouds, curved ODE trajectories, tangent velocity-subtraction parallelograms, and photorealistic five-frame Tiger-to-Cat filmstrips**.
 [Editable `.drawio`](./examples/manifold_flow_editing_mechanism.drawio)
 
 <img src="./assets/showcase/manifold_flow_editing_mechanism.png" width="100%" alt="Geometric manifold comparison of ODE inversion and FlowEdit" />
 
-### 19. Sharp-Navy GPU Tensor Memory Hierarchy & SM Warp-Tile Execution Fabric
+### 20. CXL 3.0 & GDDR6-PIM Heterogeneous Near-Memory Accelerator Fabric
 
-Renders a **strict zero-radius deep-navy hardware blueprint** linking a **four-tier GPU memory bandwidth pyramid** to a **Streaming Multiprocessor execution fabric**, detailing **asynchronous TMA loaders, banked SRAM tiles, a two-by-two Tensor Core MMA array, online softmax rescaling, and three semantic bus tiers**.
+Details a **strict zero-radius deep-navy computer-architecture microdiagram** uniting a **CXL 3.0 protocol port with Flit FIFOs, a coherence NoC crossbar, a concrete micro-op instruction buffer, a four-ALU near-memory reduction tree, an eight-bank SRAM scratchpad, sixteen four-bank-group GDDR6-PIM dies, and three semantic bus tiers**.
+[Editable `.drawio`](./examples/cxl_pim_accelerator_fabric.drawio)
+
+<img src="./assets/showcase/cxl_pim_accelerator_fabric.png" width="100%" alt="CXL 3.0 and GDDR6-PIM heterogeneous near-memory accelerator fabric" />
+
+### 21. GPU Tensor Memory Hierarchy, XOR Swizzle & SM Persistent Warp-Group Fabric
+
+Renders an **ultra-dense strict zero-radius hardware blueprint** linking a **four-tier bandwidth pyramid with cycle-latency meters and a conflict-free 128B XOR bank-swizzle map** to a **persistent SM warp-group pipeline** featuring a **four-stage barrier ring, double-buffered SRAM tiles, a two-by-two WGMMA systolic array, and fused online softmax bars**.
 [Editable `.drawio`](./examples/gpu_tensor_memory_hierarchy.drawio)
 
-<img src="./assets/showcase/gpu_tensor_memory_hierarchy.png" width="100%" alt="Sharp-navy GPU tensor memory hierarchy and SM warp-tile execution fabric" />
+<img src="./assets/showcase/gpu_tensor_memory_hierarchy.png" width="100%" alt="GPU tensor memory hierarchy, XOR swizzle and SM persistent warp-group fabric" />
 
-### 20. Vertical Macro Hybrid Tower with Dual Sunlit-Amber Micro Zoom Panels
+### 22. Vertical Macro Hybrid Tower with Dual Sunlit-Amber Micro Zoom Panels
 
 Pairs a **monochrome vertical macro language-model tower, nested loop markers, and straight diagonal specification callouts** on the left with **two sunlit-amber crimson-dashed micro expansion panels** on the right detailing **shared-plus-routed SwiGLU MoE and a gated linear-attention kernel**.
 [Editable `.drawio`](./examples/vertical_macro_micro_tower.drawio)

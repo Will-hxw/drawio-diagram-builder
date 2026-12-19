@@ -51,13 +51,17 @@ Every publication-grade scientific figure obeys five discipline-agnostic laws:
      loss symbols prominently larger (`16-22px+`) than inline annotations or
      helper labels (`13-15px`) — **NEVER force all math to one uniform small
      font size!**
-5. **Decomposed Axis Synthesis & Real Media Fidelity**:
-   Decompose exemplars from the **27-exemplar vault** into independent axes &
-   micro-components and synthesize a tailored spatial topology for the user's
-   paper (never blindly swap text in a cloned skeleton outside Exact Replica
-   mode). Whenever showing physical optics, 3D scenes, human/robot pose sequences,
-   or photographic editing strips, embed **real studio renders or photos
-   (`aspect=fixed`)** — NEVER fake them with cartoon SVG gradient shapes!
+5. **Divergent Original Synthesis, Surface Variety & Real Media Fidelity**:
+   Never become trapped in one monotonous style of uniform boxes and fixed
+   colors! Study 2-3 **contrasting** exemplars from the **27-exemplar vault**
+   plus `references/component-design-vocabulary.md`, decompose into independent
+   axes & micro-components, and vary surfaces deliberately per paper (pure
+   `#FFFFFF` open canvas, borderless gray slabs, 45-deg hatching, alternating
+   tonal bands, radial glow, vertical washes, sunlit-amber zoom panels, matte
+   Bento, or strict `0px` deep-navy hardware). Always invent a bespoke spatial
+   topology for the user's paper outside explicit Exact Replica mode, and embed
+   **real studio renders or photos (`aspect=fixed`)** for physical optics, 3D
+   scenes, human/robot poses, or photo strips — NEVER fake them in SVG!
 
 ---
 
@@ -75,7 +79,7 @@ and `sheet_1..3_*.png`), decompose into independent axes, and remix freely:
 | **4. Borders & Surfaces (Veto #2)** | **Crisp `#000000` ink (`1.1-1.8px`)** · **Deep navy `#172B51` structural borders** (`#25,#27`) · **Pure borderless flat/pale slabs (`strokeColor=none`)** & matte white Bento cards (`#13,#24`) · **Soft low-opacity elevation** (`soft_shadow=True`) · **45-deg diagonal hatching** (`#05,#08,#10`) | **STRICT VETO #2**: NEVER draw light pastel fills with darker colored borders (light-blue+dark-blue, light-orange+dark-orange, light-green+dark-green, light-purple+dark-purple), muddy AI gray cylinders, or cheap gradients. Module boxes MUST use crisp `#000000`/`#172B51` ink OR `strokeColor=none`! Soft tint is allowed ONLY on dashed outer stages or dash-dot swimlanes. |
 | **5. Corners & Functional Silhouettes (Zero Excess AI Roundness)** | **Strict `0px` Swiss sharp** (`#10,#21,#22,#25,#26,#27`: hardware, matrices, tables, memory pools, systems) · **Clean `6-10px` geometric** (`#07,#12,#16`) · **Selective `14-18px` apple / `50%` pills** + **functional silhouettes** | **Zero Excess AI Roundness**: Reserve sharp `0px` corners for hardware, matrices, tables, memory pools, tensor grids, and system racks — NEVER put rounded corners on every container! Encode computation in shape: trapezoids (`trapezoid_codec`), bowties (`bowtie_adapter`), chevrons (`chevron_step`), 3D prisms (`tensor_cuboid`). |
 | **6. Container & Framing Language** | **Open canvas (zero outer cages)** (`#07,#14,#23`) · **Vertical dashed `divider_line`s** (`#04,#07,#12,#23`) · **Borderless `backing_slab`s / vertical washes** (`#01,#09,#13,#20`) · **Matte Bento white cards** (`#24`) · **Deep-teal/plum pill or metallic caps** (`#03,#06`) · **Dashed stages / dash-dot swimlanes** (`#02,#21`) | Retire the cookie-cutter gray dashed box habit. Pick the lightest frame that separates stages cleanly. Connectors crossing opaque frames MUST sit AFTER opaque frames in XML Z-order. |
-| **7. Arrows, Semantic Wires & High-Density Micro-Visuals** | **Orthogonal crisp ink** · **Straight diagonal callouts & optical rays** (`#18,#22`) · **Translucent recurrence arcs & zoom cones** (`#06,#07`) · **Color-coded typed wires** (`#17,#25,#27`) · **`< 35%` plain text boxes** | Translate algorithms into authentic micro-visuals: similarity/mask matrices + colorbars (`#10,#26`), probability histograms & sigmoid curves (`#03`), waveforms & radiance curves (`#15,#22`), 3D prisms/meshes & manifolds (`#11,#19,#23`), Voronoi clusters (`#08`), bowties (`#04`), SuperNet DAGs & coding trees (`#13,#19`), and photorealistic media (`#06,#07,#22,#23,#24`). |
+| **7. Arrows, Semantic Wires & High-Density Micro-Visuals** | **Orthogonal crisp ink** · **Straight diagonal callouts & optical rays** (`#18,#22`) · **Translucent recurrence arcs & zoom cones** (`#06,#07`) · **Color-coded typed wires** (`#17,#25,#27`) · **`< 35%` plain text boxes** | Use `references/component-design-vocabulary.md` to translate algorithms into authentic micro-visuals: matrices+colorbars (`#10,#14`), thresholded histograms & binary masks (`#03,#14`), waveforms & radiance curves (`#15,#22`), 3D prisms & manifolds (`#11,#19,#23`), Voronoi clusters (`#08`), bowties (`#04`), bank-swizzle & systolic grids (`#25,#27`), SuperNet DAGs & coding trees (`#13,#19`), and photorealistic media (`#06,#07,#22,#23,#24`). |
 
 ---
 

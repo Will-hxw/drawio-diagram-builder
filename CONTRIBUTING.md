@@ -158,25 +158,26 @@ Before opening a pull request, verify:
 
 - [ ] `python -B tests/test_suite.py -v` passes all automated tests with zero
       errors or leftover temporary files.
-- [ ] Any new or modified `.drawio` files among our **21 canonical editable
+- [ ] Any new or modified `.drawio` files among our **23 canonical editable
       examples** in `examples/` (`prism_multimodal_router.drawio`,
       `verifiable_code_rl_pipeline.drawio`, `knowledge_mining_mechanism.drawio`,
       `agentic_selective_distillation.drawio`,
       `continual_embodied_policy.drawio`, `omnidoc_curation_engine.drawio`,
       `video_condensation_fusion.drawio`, `sim2real_humanoid_motion_rl.drawio`,
-      `hybrid_state_transformer.drawio`,
+      `continual_drift_calibration.drawio`, `hybrid_state_transformer.drawio`,
       `invariant_graph_nas_framework.drawio`,
       `dynamic_kv_indexer_kernel.drawio`, `temporal_codebook_forecaster.drawio`,
       `residual_bus_moe_architecture.drawio`, `neural_circuit_mechanisms.drawio`,
       `isometric_3d_restoration_tree.drawio`, `disaggregated_gpu_serving.drawio`,
       `time_resolved_neural_rendering.drawio`,
       `manifold_flow_editing_mechanism.drawio`,
+      `cxl_pim_accelerator_fabric.drawio`,
       `gpu_tensor_memory_hierarchy.drawio`,
       `vertical_macro_micro_tower.drawio`, `skill_architecture.drawio`) pass
       `python skills/drawio-diagram-builder/scripts/sanitize_drawio.py <file> --json`
       with zero embedded SVG `<text>` elements and have been visually audited
-      via `render_drawio.py --scale 2`, with all **22 showcase PNGs** in
-      `assets/showcase/` (`20` high-density showcase figures plus
+      via `render_drawio.py --scale 2`, with all **24 showcase PNGs** in
+      `assets/showcase/` (`22` high-density showcase figures plus
       `architecture.png` and `comparison_before_after.png`) up to date.
 - [ ] All relative file, image, and Markdown section anchor links across
       `README.md`, `README_zh.md`, `CHANGELOG.md`, and `CONTRIBUTING.md`

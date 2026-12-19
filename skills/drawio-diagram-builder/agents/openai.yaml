@@ -1,4 +1,4 @@
 interface:
   display_name: "Draw.io Diagram Builder"
-  short_description: "Build publication-grade scientific architecture diagrams as editable .drawio, PNG, and cropped vector PDF."
-  default_prompt: "Use $drawio-diagram-builder to design and render a publication-grade CCF-A scientific architecture diagram as editable .drawio, preview PNG, and LaTeX-ready vector PDF."
+  short_description: "Design original, high-density publication-grade scientific figures as natively editable .drawio, PNG, and cropped vector PDF."
+  default_prompt: "Use $drawio-diagram-builder to consult on visual taste, design a high-density publication-grade scientific figure tailored to my manuscript, and deliver editable .drawio, 2x PNG preview, and LaTeX-ready cropped vector PDF."

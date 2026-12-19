@@ -5,6 +5,109 @@ All notable changes to `drawio-diagram-builder` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.6.0] - 2026-12-20
+
+### Summary — Anti-Layout-Plagiarism Overhaul to 16 Original Topologies, Fill-the-Box Typography, 44-Exemplar Vault & 100-Icon Ecosystem
+
+`2.6.0` completes a ground-up anti-layout-plagiarism and legibility overhaul of
+`drawio-diagram-builder`, delivering **16 genuinely original cross-style
+editable `.drawio` showcase figures**, enshrining the **Fill-the-Box Maximum
+Legible Typography Law** and **zero excess AI roundness / structural border
+discipline**, repairing **11 core exemplars at 3× HD fidelity** while expanding
+the visual vault to **44 exemplars across 5 contact sheets**, and scaling the
+borderless SVG icon library to **100 icons (`v2.3.0`)**.
+
+### Added
+
+- **16 Genuinely Original Cross-Style Editable `.drawio` Showcase Figures (`examples/` & `assets/showcase/`)**:
+  - Authored **13 brand-new original-topology research figures** and upgraded
+    3 non-clone originals — all passing `sanitize_drawio.validate_structure()`
+    (`errors == []`), `svg_with_text == 0`, Fill-the-Box legibility audits, and
+    2× zoomed-crop visual critique:
+    `prism_multimodal_router.drawio` (**OmniRoute**),
+    `verifiable_code_rl_pipeline.drawio` (**CodeForge-RL**),
+    `hybrid_state_transformer.drawio` (**HybGraph-SSM**),
+    `trajectory_curriculum_agent.drawio` (**TrajCraft**),
+    `spectral_causal_alignment.drawio` (**SpecAlign**),
+    `multimodal_video_condenser.drawio` (**ClipDistill**),
+    `twophase_graph_retrieval.drawio` (**GraphIndex**),
+    `sim2real_embodied_world.drawio` (**MotionLoop**),
+    `progressive_flow_diffusion.drawio` (**LatentFlow**),
+    `speculative_tree_kernel.drawio` (**DraftVerify**),
+    `gpu_tensor_memory_hierarchy.drawio` (**WarpTile**),
+    `vertical_macro_micro_tower.drawio` (**HyperTower**),
+    `physics_neural_radiance_optics.drawio` (**RayTrace-Diff**),
+    `bento_3d_scene_composer.drawio` (**SceneCraft-3D**),
+    `adaptive_data_curriculum_engine.drawio` (**CorpusForge**), and
+    `elastic_cluster_fabric.drawio` (**MeshServe**), alongside
+    `skill_architecture.drawio` (**17 canonical editable `.drawio` examples**
+    and **18 showcase PNGs** including `architecture.png` and
+    `comparison_before_after.png`).
+- **Expanded 44-Exemplar Zero-Blemish Visual Vault & 5 Contact Sheets (`skills/drawio-diagram-builder/assets/exemplars/`)**:
+  - Repaired and rebuilt **11 blurry or AI-flawed core exemplars** at `3×` HD
+    resolution (`01`, `02`, `04`, `05`, `08`, `14`, `19`, `21`, `22`, `26`,
+    `28`) and refreshed `#11` (`11_swiss_sharp_matrix_mining.jpg`) at crisp
+    source fidelity — eliminating muddy borders, text defects, and low-contrast
+    artifacts across `#01`–`#30`.
+  - Added **14 original multi-style composable creations (`#31`–`#44`)**
+    (`31_orig_trajectory_skill_pyramid.jpg` through
+    `44_orig_composable_workflow_arch.jpg`) compiled into a new 5th contact
+    sheet `sheet_4_composable_originals.png` (`2×7`), expanding the vault to
+    **44 progressive-JPEG exemplars and 5 indexed-PNG contact sheets**
+    (`inspiration_sheet.png`, `sheet_1_architectures_pipelines.png`,
+    `sheet_2_mechanisms_math_circuits.png`, `sheet_3_systems_3d_embodied.png`,
+    `sheet_4_composable_originals.png`) registered in `manifest.json`
+    (`version: 2.6.0`, total footprint `< 9.5 MB`).
+- **100 Borderless Academic, Robotics & Official AI Brand Icons (`skills/drawio-diagram-builder/assets/icons/`)**:
+  - Expanded the `24×24` SVG icon catalog from 90 to **100 icons**
+    (`version: 2.3.0`) across **7 categories** (`status`, `math`, `modality`,
+    `agent`, `hardware`, `robotics`, `brands`), introducing **10 new robotics,
+    3D geometry, optics, and reasoning icons** (`robot-humanoid`,
+    `robot-mobile`, `camera-frustum`, `mesh-3d`, `lidar-beam`, `trophy-reward`,
+    `teacher-cap`, `thought-bubble`, `hierarchy-tree`, `zoom-lens`) while
+    maintaining `< 1.5 KB` size, zero `<text>` or external URLs, and selective
+    `data-tint` support.
+
+### Changed
+
+- **Four Master Publication Laws Baked Into Skill Core (`SKILL.md` & `references/`)**:
+  - **True Original Topology Synthesis Law (Zero Layout-Plagiarism)**:
+    Decompose exemplars into independent composable axes and micro-components
+    to invent bespoke manuscript-specific topologies rather than cloning
+    reference box skeletons (unless Exact Replica mode is explicitly
+    requested).
+  - **Fill-the-Box Maximum Legible Typography Law**: Size module labels,
+    legends, and hero equations to fill their boxes cleanly (`~75–82%`
+    height/width with snug `3–5px` margins), scaling primary equations and loss
+    symbols prominently larger than helper annotations.
+  - **Zero Excess AI Roundness & Structural Border Discipline**: Enforce strict
+    `0px` sharp right angles for hardware, matrices, tables, memory pools, and
+    systems; prohibit light-pastel-fill + darker-colored-border boxes, muddy
+    gray cylinders, and cheap gradients in favor of crisp `#000000`/`#172B51`
+    ink or pure borderless slabs (`strokeColor=none`).
+  - **Tailored Adaptive Visual Director Consultation**: Updated `SKILL.md`
+    (pure English, `<= 165` lines / `<= 10,500` chars),
+    `references/ccfa-visual-grammar.md`, `references/intake-and-assets.md`, and
+    `references/visual-critic-harness.md` with full 44-exemplar, 5-sheet,
+    16-showcase, and 100-icon synchronization.
+- **4-Way Version Parity (`2.6.0`), Bilingual Docs & Verification Suite**:
+  - Synchronized `2.6.0` across `VERSION`, `skill-meta.json`, `SKILL.md`
+    frontmatter, and `assets/exemplars/manifest.json`; upgraded `README.md`,
+    `README_zh.md`, `CONTRIBUTING.md`, and `tests/test_suite.py` for all 16
+    original showcase figures, 44 exemplars, 5 contact sheets, and 100 icons.
+
+### Removed
+
+- **Retired 9 layout-cloned showcase figure pairs** from `examples/` and
+  `assets/showcase/` (`spectral_memory_mechanism`, `embodied_continual_policy`,
+  `dynamic_kv_indexer_kernel`, `neural_circuit_mechanisms`,
+  `hetero_cxl_accelerator`, `omnidoc_curation_engine`,
+  `temporal_codebook_forecaster`, `isometric_3d_scene_pipeline`, and
+  `disaggregated_gpu_serving`), replacing them cleanly with 13 brand-new
+  genuinely original cross-style topologies.
+
+---
+
 ## [2.5.14] - 2026-12-19
 
 ### Summary — 30-Exemplar Top-Venue Visual Vault, 12 Original Cross-Style Figures & 90-Icon Ecosystem

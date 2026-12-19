@@ -49,22 +49,25 @@ automatically by `tests/test_suite.py` and `.github/workflows/ci.yml` on
    lines and `<= 10,500` characters; hard CI ceiling `170` lines / `11,000`
    characters). Place detailed visual grammars, API references, and asset
    catalogs in `references/`.
-4. **Compact Visual Exemplar Vault**: All **30 built-in real top-venue visual
-   exemplars** (`01_multipanel_vivid_adapter.jpg` through
-   `30_vertical_backbone_tower.jpg`) and all **4 visual contact sheets**
+4. **Compact Visual Exemplar Vault**: All **44 built-in zero-blemish top-venue
+   and original composable visual exemplars**
+   (`01_multipanel_vivid_adapter.jpg` through
+   `44_orig_composable_workflow_arch.jpg`) and all **5 visual contact sheets**
    (`inspiration_sheet.png`, `sheet_1_architectures_pipelines.png`,
-   `sheet_2_mechanisms_math_circuits.png`, `sheet_3_systems_3d_embodied.png`)
-   registered in `skills/drawio-diagram-builder/assets/exemplars/manifest.json`
-   must exist on disk, match the exact directory listing, and remain compact
-   (progressive JPEGs on pure `#FFFFFF` grounds; contact-sheet PNGs `< 650 KB`
-   each).
+   `sheet_2_mechanisms_math_circuits.png`, `sheet_3_systems_3d_embodied.png`,
+   `sheet_4_composable_originals.png`) registered in
+   `skills/drawio-diagram-builder/assets/exemplars/manifest.json` must exist on
+   disk, match the exact directory listing, and remain compact (progressive
+   JPEGs on pure `#FFFFFF` grounds; contact-sheet PNGs `< 650 KB` each; total
+   `assets/exemplars/` footprint `< 9.5 MB`).
 5. **Zero False-Positive Structural Checks**: `sanitize_drawio.py` validates
    deterministic XML/ID/reference invariants only — never add heuristic
    geometry, overlap, or aesthetic rules to static validators.
-6. **Three-Way Version Parity**: Whenever releasing a new version, update
+6. **Four-Way Version Parity**: Whenever releasing a new version, update
    `skills/drawio-diagram-builder/VERSION`,
-   `skills/drawio-diagram-builder/skill-meta.json`, and
-   `skills/drawio-diagram-builder/SKILL.md` frontmatter `metadata.version`
+   `skills/drawio-diagram-builder/skill-meta.json`,
+   `skills/drawio-diagram-builder/SKILL.md` frontmatter `metadata.version`, and
+   `skills/drawio-diagram-builder/assets/exemplars/manifest.json` `version`
    together.
 7. **Clean Repository Hygiene**: Never commit legacy duplicate asset trees,
    obsolete showcase clones, temporary PNG tiles (`*_tile*.png`),
@@ -72,9 +75,9 @@ automatically by `tests/test_suite.py` and `.github/workflows/ci.yml` on
 
 ---
 
-## 3. Adding a Borderless Pure-Color or Pure-Ink Academic Micro-Icon (90-Icon Spec)
+## 3. Adding a Borderless Pure-Color or Pure-Ink Academic Micro-Icon (100-Icon Spec)
 
-All **90** built-in icons (`version: "2.2.0"`) across **7 categories**
+All **100** built-in icons (`version: "2.3.0"`) across **7 categories**
 (`status`, `math`, `modality`, `agent`, `hardware`, `robotics`, and `brands`)
 in `skills/drawio-diagram-builder/assets/icons/<id>.svg` follow our unified
 **borderless pure-color pictorial + pure-ink operator + official brand mark**
@@ -97,8 +100,8 @@ specification (`manifest.json`):
     (`status`, `modality`, `agent`, `hardware`, `robotics` — zero dark cartoon
     sticker outlines), reserve **crisp pure-ink `#000000` line-art** strictly
     for mathematical and circuit operators (`op-*`, `pos-sinusoid`,
-    `bowtie-adapter`, `switch-gate`), and source `brands` entries
-    (`brand-qwen`, `brand-deepseek`, `brand-claude`, `brand-openai`,
+    `bowtie-adapter`, `switch-gate`, `hierarchy-tree`), and source `brands`
+    entries (`brand-qwen`, `brand-deepseek`, `brand-claude`, `brand-openai`,
     `brand-gemini`, `brand-pytorch`, `brand-hf`) strictly from authentic
     official geometry.
   - Include at least one semantic `data-tint="fill"|"stroke"|"both"` attribute
@@ -129,16 +132,19 @@ When contributing a starter seed, visual primitive, or axis option:
 1. **Preserve Composable Non-Mutation**: Any `theme_overrides` or seed helper
    must deep-copy defaults so one diagram configuration never mutates shared
    module state.
-2. **Respect Visual Hierarchy & Border Discipline**: Support deliberate contrast
-   across canvas breathing space, color temperature (from low-saturation
-   Morandi and minimalist serif to vivid multi-panel contrast), crisp structural
-   borders (`#000000` or deep navy `#172B51`) or borderless flat/pale slabs
-   (**never** light-pastel-fill + darker-colored-border AI boxes), natural
-   regular-vs-bold typography, genuine `Times New Roman` math rendering, and
-   transparent offset edge labels (`edge_label_bg: "none"`).
-3. **Commit to Coherent Geometry**: Support clean uniform rounding (`6–10px`),
-   Swiss-sharp `0px` right angles, or intentional hierarchy contrast — avoiding
-   accidental inconsistency across sibling elements.
+2. **Respect Fill-the-Box Legibility & Border Discipline**: Scale labels and
+   hero equations cleanly to fill their boxes (`~75–82%` height/width with snug
+   margins), support deliberate contrast across canvas breathing space and
+   color temperature, and enforce crisp structural borders (`#000000` or deep
+   navy `#172B51`) or borderless flat/pale slabs (**never** light-pastel-fill +
+   darker-colored-border AI boxes), natural regular-vs-bold typography, genuine
+   `Times New Roman` math rendering, and transparent offset edge labels
+   (`edge_label_bg: "none"`).
+3. **Commit to Coherent Geometry & Original Topology Synthesis**: Reserve
+   Swiss-sharp `0px` right angles for hardware, matrices, tables, memory pools,
+   and systems (avoiding excess AI roundness across every container), support
+   clean uniform rounding (`6–10px`) where appropriate, and compose original
+   manuscript-specific topologies rather than cloning reference skeletons.
 4. **Backward Compatibility & Documentation**: Preserve all **6 legacy profile
    aliases** in `LEGACY_PROFILE_ALIASES` (`ccf_precision`, `editorial_pipeline`,
    `swiss_math`, `morandi_contrast`, `embodied_hybrid`, `modern_systems`) and
@@ -154,18 +160,21 @@ Before opening a pull request, verify:
 
 - [ ] `python -B tests/test_suite.py -v` passes all automated tests with zero
       errors or leftover temporary files.
-- [ ] Any new or modified `.drawio` files among our **13 canonical editable
+- [ ] Any new or modified `.drawio` files among our **17 canonical editable
       examples** in `examples/` (`prism_multimodal_router.drawio`,
-      `verifiable_code_rl_pipeline.drawio`, `spectral_memory_mechanism.drawio`,
-      `hybrid_state_transformer.drawio`, `embodied_continual_policy.drawio`,
-      `dynamic_kv_indexer_kernel.drawio`, `neural_circuit_mechanisms.drawio`,
-      `hetero_cxl_accelerator.drawio`, `omnidoc_curation_engine.drawio`,
-      `temporal_codebook_forecaster.drawio`, `isometric_3d_scene_pipeline.drawio`,
-      `disaggregated_gpu_serving.drawio`, `skill_architecture.drawio`) pass
+      `verifiable_code_rl_pipeline.drawio`, `hybrid_state_transformer.drawio`,
+      `trajectory_curriculum_agent.drawio`, `spectral_causal_alignment.drawio`,
+      `multimodal_video_condenser.drawio`, `twophase_graph_retrieval.drawio`,
+      `sim2real_embodied_world.drawio`, `progressive_flow_diffusion.drawio`,
+      `speculative_tree_kernel.drawio`, `gpu_tensor_memory_hierarchy.drawio`,
+      `vertical_macro_micro_tower.drawio`,
+      `physics_neural_radiance_optics.drawio`, `bento_3d_scene_composer.drawio`,
+      `adaptive_data_curriculum_engine.drawio`, `elastic_cluster_fabric.drawio`,
+      `skill_architecture.drawio`) pass
       `python skills/drawio-diagram-builder/scripts/sanitize_drawio.py <file> --json`
       with zero embedded SVG `<text>` elements and have been visually audited
-      via `render_drawio.py --scale 2`, with all **14 showcase PNGs** in
-      `assets/showcase/` (`12` original research showcase figures plus
+      via `render_drawio.py --scale 2`, with all **18 showcase PNGs** in
+      `assets/showcase/` (`16` original research showcase figures plus
       `architecture.png` and `comparison_before_after.png`) up to date.
 - [ ] All relative file, image, and Markdown section anchor links across
       `README.md`, `README_zh.md`, `CHANGELOG.md`, and `CONTRIBUTING.md`

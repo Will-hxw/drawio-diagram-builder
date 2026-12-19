@@ -1,7 +1,7 @@
 {
   "name": "drawio-diagram-builder-academic-icons",
-  "version": "2.2.0",
-  "count": 90,
+  "version": "2.3.0",
+  "count": 100,
   "spec": {
     "viewBox": "0 0 24 24",
     "style": "duotone-academic-flat",
@@ -12,12 +12,12 @@
     "safeMarginPx": 2
   },
   "categories": {
-    "status": "Parameter Status & Control Badges (17)",
-    "math": "Mathematical & Tensor Operators (16)",
-    "modality": "Multimodal Inputs & Data Assets (17)",
-    "agent": "Agents, Tools & Safety (16)",
-    "hardware": "Hardware, Systems & Networking (10)",
-    "robotics": "Embodied Robotics & Science (7)",
+    "status": "Parameter Status & Control Badges (19)",
+    "math": "Mathematical & Tensor Operators (17)",
+    "modality": "Multimodal Inputs & Data Assets (19)",
+    "agent": "Agents, Tools & Safety (18)",
+    "hardware": "Hardware, Systems & Networking (11)",
+    "robotics": "Embodied Robotics & Science (9)",
     "brands": "AI & ML Ecosystem Brands (7)"
   },
   "icons": [
@@ -650,6 +650,76 @@
       "file": "reward-ribbon.svg",
       "description": "Scalloped golden verifier rosette seal with notched award ribbon tails and checkmark.",
       "default_color": "#F59E0B"
+    },
+    {
+      "id": "robot-humanoid",
+      "category": "robotics",
+      "file": "robot-humanoid.svg",
+      "description": "Sleek articulated bipedal humanoid robot silhouette in slate-blue and teal flat tones.",
+      "default_color": "#0D9488"
+    },
+    {
+      "id": "robot-mobile",
+      "category": "robotics",
+      "file": "robot-mobile.svg",
+      "description": "Sleek autonomous wheeled mobile robot rover silhouette with top LiDAR turret.",
+      "default_color": "#0284C7"
+    },
+    {
+      "id": "camera-frustum",
+      "category": "modality",
+      "file": "camera-frustum.svg",
+      "description": "3D optical camera housing with luminous projection frustum pyramid and image plane.",
+      "default_color": "#0284C7"
+    },
+    {
+      "id": "mesh-3d",
+      "category": "modality",
+      "file": "mesh-3d.svg",
+      "description": "Faceted geometric 3D triangulated polyhedron mesh with wireframe edges and vertex nodes.",
+      "default_color": "#4F46E5"
+    },
+    {
+      "id": "lidar-beam",
+      "category": "hardware",
+      "file": "lidar-beam.svg",
+      "description": "LiDAR and optical laser emitter unit with radiating scan beams and range-return wavefront.",
+      "default_color": "#E11D48"
+    },
+    {
+      "id": "trophy-reward",
+      "category": "status",
+      "file": "trophy-reward.svg",
+      "description": "Borderless flat two-tone golden reward and benchmark trophy cup with star emblem.",
+      "default_color": "#F59E0B"
+    },
+    {
+      "id": "teacher-cap",
+      "category": "agent",
+      "file": "teacher-cap.svg",
+      "description": "Academic mortarboard graduation cap with draped golden tassel for teacher or privileged policy.",
+      "default_color": "#4338CA"
+    },
+    {
+      "id": "thought-bubble",
+      "category": "agent",
+      "file": "thought-bubble.svg",
+      "description": "Minimal cloud thought bubble with reasoning ellipsis dots for chain-of-thought planning.",
+      "default_color": "#7C3AED"
+    },
+    {
+      "id": "hierarchy-tree",
+      "category": "math",
+      "file": "hierarchy-tree.svg",
+      "description": "Pure-ink three-level binary coding and hierarchical tree operator.",
+      "default_color": "#000000"
+    },
+    {
+      "id": "zoom-lens",
+      "category": "status",
+      "file": "zoom-lens.svg",
+      "description": "Optical magnifier zoom-in lens with subtle glass tint, specular glint, and reticle.",
+      "default_color": "#0284C7"
     }
   ]
 }

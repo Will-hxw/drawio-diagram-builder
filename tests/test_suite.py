@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Comprehensive zero-dependency test suite for drawio-diagram-builder v2.1.
+"""Comprehensive zero-dependency test suite for drawio-diagram-builder v2.5.14.
 
 Uses Python 3.8+ standard library unittest only; runs all temporary artifacts in
 isolated temp directories with zero workspace side effects.
@@ -125,9 +125,13 @@ class TestPackagingAndBudget(unittest.TestCase):
         meta = json.loads((SKILL_DIR / "skill-meta.json").read_text(encoding="utf-8"))
         v_meta = str(meta.get("version", "")).strip()
         v_fm = _extract_frontmatter_version((SKILL_DIR / "SKILL.md").read_text(encoding="utf-8"))
+        ex_manifest = json.loads((EXEMPLARS_DIR / "manifest.json").read_text(encoding="utf-8"))
+        v_ex = str(ex_manifest.get("version", "")).strip()
         self.assertRegex(v_file, r"^\d+\.\d+\.\d+$")
+        self.assertEqual(v_file, "2.5.14", f"Expected VERSION == 2.5.14, got {v_file}")
         self.assertEqual(v_file, v_meta, "VERSION and skill-meta.json version mismatch")
         self.assertEqual(v_file, v_fm, "VERSION and SKILL.md frontmatter metadata.version mismatch")
+        self.assertEqual(v_file, v_ex, "VERSION and assets/exemplars/manifest.json version mismatch")
 
     def test_skill_md_progressive_disclosure_budget(self) -> None:
         text = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
@@ -136,15 +140,19 @@ class TestPackagingAndBudget(unittest.TestCase):
         self.assertLessEqual(len(text), 11_000, f"SKILL.md too large: {len(text)} chars (>11000)")
 
     def test_skill_artifacts_strictly_english(self) -> None:
-        files_to_check = [
-            SKILL_DIR / "SKILL.md",
-            SKILL_DIR / "skill-meta.json",
-            SKILL_DIR / "agents" / "openai.yaml",
-            ICONS_DIR / "manifest.json",
-            EXEMPLARS_DIR / "manifest.json",
-            *sorted(REFS_DIR.glob("*.md")),
-            *sorted(SCRIPTS_DIR.glob("*.py")),
-        ]
+        text_exts = {".txt", ".json", ".md", ".py", ".svg", ".yaml", ".yml"}
+        files_to_check = sorted(
+            p
+            for p in SKILL_DIR.rglob("*")
+            if p.is_file()
+            and "__pycache__" not in p.parts
+            and (p.suffix.lower() in text_exts or p.name == "VERSION")
+        )
+        self.assertGreaterEqual(
+            len(files_to_check),
+            100,
+            f"Expected >= 100 text/json/md/py/svg files under {SKILL_DIR}, found {len(files_to_check)}",
+        )
         for path in files_to_check:
             content = path.read_text(encoding="utf-8")
             match = _CJK_RE.search(content)
@@ -179,18 +187,20 @@ class TestPackagingAndBudget(unittest.TestCase):
 
 
 # ---------------------------------------------------------------------------
-# Test 2: 80 Duotone Academic SVG Micro-Icons & Brand Logo Integrity
+# Test 2: 90 Academic & AI/ML Brand SVG Micro-Icons & Brand Logo Integrity
 # ---------------------------------------------------------------------------
 
 class TestIconsAndBrandLogo(unittest.TestCase):
-    def test_80_academic_icons_manifest_svg_quality_and_doc_parity(self) -> None:
+    def test_90_academic_icons_manifest_svg_quality_and_doc_parity(self) -> None:
         manifest_path = ICONS_DIR / "manifest.json"
         self.assertTrue(manifest_path.is_file(), "Missing icons manifest.json")
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest_raw = manifest_path.read_text(encoding="utf-8")
+        self.assertIsNone(_CJK_RE.search(manifest_raw), "Unexpected CJK character in icons manifest.json")
+        manifest = json.loads(manifest_raw)
         icons = manifest.get("icons", [])
-        self.assertEqual(manifest.get("version"), "2.1.0")
-        self.assertEqual(manifest.get("count"), 80)
-        self.assertEqual(len(icons), 80)
+        self.assertEqual(manifest.get("version"), "2.2.0")
+        self.assertEqual(manifest.get("count"), 90)
+        self.assertEqual(len(icons), 90)
 
         intake_doc = (REFS_DIR / "intake-and-assets.md").read_text(encoding="utf-8")
         seen_ids = set()
@@ -209,6 +219,7 @@ class TestIconsAndBrandLogo(unittest.TestCase):
             self.assertLess(size, 1536, f"Icon SVG exceeds 1536B limit: {fname} ({size} B)")
 
             raw = svg_path.read_text(encoding="utf-8")
+            self.assertIsNone(_CJK_RE.search(raw), f"Unexpected CJK character in {fname}")
             scrubbed = raw.lower().replace("http://www.w3.org/2000/svg", "")
             self.assertNotIn("http://", scrubbed, f"External URL in {fname}")
             self.assertNotIn("https://", scrubbed, f"External URL in {fname}")
@@ -224,8 +235,24 @@ class TestIconsAndBrandLogo(unittest.TestCase):
             self.assertTrue(root.tag.endswith("svg"), f"Root tag is not <svg> in {fname}")
             self.assertEqual(root.attrib.get("viewBox"), "0 0 24 24", f"Wrong viewBox in {fname}")
 
-        # Verify v2 and key v2.1 added icons are present
+        # Verify all 7 official AI/ML brand icons + v2.2 additions + key v2/v2.1 icons
+        expected_brands = {
+            "brand-qwen",
+            "brand-deepseek",
+            "brand-claude",
+            "brand-openai",
+            "brand-gemini",
+            "brand-pytorch",
+            "brand-hf",
+        }
+        actual_brands = {i for i in seen_ids if i.startswith("brand-")}
+        self.assertEqual(actual_brands, expected_brands, f"Brand icon set mismatch: {sorted(actual_brands)}")
+
         for new_id in (
+            *sorted(expected_brands),
+            "wave-signal",
+            "code-diff",
+            "reward-ribbon",
             "llm-spark",
             "doc-search",
             "book-bulb",
@@ -1216,108 +1243,174 @@ class TestSyncSkill(unittest.TestCase):
 
 
 # ---------------------------------------------------------------------------
-# Test 8: Built-In Visual Exemplars & Examples Integrity
+# Test 8: Built-In 30-Exemplar Vault, 13 Canonical Examples & README Parity
 # ---------------------------------------------------------------------------
 
 class TestVisualExemplars(unittest.TestCase):
-    def test_exemplars_manifest_contact_sheet_files_and_size_budget(self) -> None:
+    EXPECTED_SHEETS = (
+        "inspiration_sheet.png",
+        "sheet_1_architectures_pipelines.png",
+        "sheet_2_mechanisms_math_circuits.png",
+        "sheet_3_systems_3d_embodied.png",
+    )
+
+    def test_exemplars_manifest_contact_sheets_files_and_size_budget(self) -> None:
         manifest_path = EXEMPLARS_DIR / "manifest.json"
         self.assertTrue(manifest_path.is_file(), f"Missing exemplars manifest: {manifest_path}")
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        self.assertEqual(manifest.get("version"), "2.2.0", "Expected exemplars manifest version 2.2.0")
+        manifest_raw = manifest_path.read_text(encoding="utf-8")
+        self.assertIsNone(_CJK_RE.search(manifest_raw), "Unexpected CJK character in exemplars manifest.json")
+        manifest = json.loads(manifest_raw)
 
-        max_bytes = 614_400  # 600 KiB per exemplar / contact sheet PNG
+        self.assertEqual(manifest.get("version"), "2.5.14", "Expected exemplars manifest version 2.5.14")
+        self.assertEqual(manifest.get("count"), 30, "Expected exemplars manifest count == 30")
+        self.assertEqual(
+            manifest.get("contact_sheet"),
+            "inspiration_sheet.png",
+            "manifest.json must declare contact_sheet='inspiration_sheet.png'",
+        )
+
         expected_files = set()
+        sheets = manifest.get("sheets", [])
+        self.assertIsInstance(sheets, list)
+        sheet_by_file = {s.get("file", ""): s for s in sheets}
+        self.assertEqual(
+            set(sheet_by_file.keys()),
+            set(self.EXPECTED_SHEETS),
+            f"Unexpected contact sheets in manifest: {sorted(sheet_by_file.keys())}",
+        )
 
-        # Verify 2x4 Visual Inspiration Contact Sheet
-        contact_sheet = manifest.get("contact_sheet", "")
-        self.assertEqual(contact_sheet, "inspiration_sheet.png", "manifest.json must declare contact_sheet='inspiration_sheet.png'")
-        cs_path = EXEMPLARS_DIR / contact_sheet
-        self.assertTrue(cs_path.is_file(), f"Missing contact sheet PNG: {cs_path}")
-        cs_size = cs_path.stat().st_size
-        self.assertGreater(cs_size, 0, "Empty contact sheet PNG")
-        self.assertLess(cs_size, max_bytes, f"Contact sheet exceeds 614,400 B limit ({cs_size} B)")
-        cs_hdr = cs_path.read_bytes()[:24]
-        self.assertEqual(cs_hdr[:8], b"\x89PNG\r\n\x1a\n", "Invalid PNG signature in contact sheet")
-        self.assertEqual(cs_hdr[12:16], b"IHDR", "Missing IHDR chunk in contact sheet")
-        cs_w, cs_h = struct.unpack(">II", cs_hdr[16:24])
-        self.assertGreaterEqual(cs_w, 1200, f"Contact sheet too narrow: {cs_w}px")
-        self.assertGreaterEqual(cs_h, 600, f"Contact sheet too short: {cs_h}px")
-        expected_files.add(contact_sheet)
+        # Verify all 4 PNG contact sheets exist, are valid PNGs, non-empty, and match manifest dimensions
+        for sheet_name in self.EXPECTED_SHEETS:
+            entry = sheet_by_file[sheet_name]
+            cs_path = EXEMPLARS_DIR / sheet_name
+            self.assertTrue(cs_path.is_file(), f"Missing contact sheet PNG: {cs_path}")
+            cs_size = cs_path.stat().st_size
+            self.assertGreater(cs_size, 0, f"Empty contact sheet PNG: {sheet_name}")
+            self.assertLess(cs_size, 665_600, f"Contact sheet exceeds 650 KiB limit: {sheet_name} ({cs_size} B)")
+            if "size_bytes" in entry:
+                self.assertEqual(cs_size, entry["size_bytes"], f"Manifest size_bytes mismatch for {sheet_name}")
 
+            cs_hdr = cs_path.read_bytes()[:24]
+            self.assertEqual(cs_hdr[:8], b"\x89PNG\r\n\x1a\n", f"Invalid PNG signature in {sheet_name}")
+            self.assertEqual(cs_hdr[12:16], b"IHDR", f"Missing IHDR chunk in {sheet_name}")
+            cs_w, cs_h = struct.unpack(">II", cs_hdr[16:24])
+            self.assertGreaterEqual(cs_w, 1200, f"Contact sheet too narrow: {sheet_name} ({cs_w}px)")
+            self.assertGreaterEqual(cs_h, 600, f"Contact sheet too short: {sheet_name} ({cs_h}px)")
+            self.assertEqual(cs_w, entry.get("width"), f"Manifest width mismatch for {sheet_name}")
+            self.assertEqual(cs_h, entry.get("height"), f"Manifest height mismatch for {sheet_name}")
+            expected_files.add(sheet_name)
+
+        # Verify all 30 real JPEG exemplars exist, are non-empty JPEGs, and have complete metadata
         exemplars = manifest.get("exemplars", [])
         self.assertIsInstance(exemplars, list)
-        self.assertEqual(len(exemplars), 8, f"Expected exactly 8 built-in visual exemplars, found {len(exemplars)}")
+        self.assertEqual(len(exemplars), 30, f"Expected exactly 30 built-in visual exemplars, found {len(exemplars)}")
 
         seen_ids = set()
+        group_counts = {"A": 0, "B": 0, "C": 0}
+        group_sheets = set(self.EXPECTED_SHEETS[1:])
         for entry in exemplars:
             ex_id = entry.get("id", "")
             self.assertTrue(ex_id, "Exemplar entry missing non-empty id")
             self.assertNotIn(ex_id, seen_ids, f"Duplicate exemplar id: {ex_id}")
             seen_ids.add(ex_id)
 
-            scale_role = entry.get("scale_role", "")
-            self.assertIn(
-                scale_role,
-                ("full_overview", "compact_focused"),
-                f"Exemplar '{ex_id}' has invalid scale_role: {scale_role}",
-            )
+            grp = entry.get("group", "")
+            self.assertIn(grp, group_counts, f"Exemplar '{ex_id}' has invalid group: {grp}")
+            group_counts[grp] += 1
 
-            seed = entry.get("starter_seed", "")
             self.assertIn(
-                seed,
-                drawio_kit.STARTER_SEEDS,
-                f"Exemplar '{ex_id}' references unknown starter_seed: {seed}",
+                entry.get("sheet"),
+                group_sheets,
+                f"Exemplar '{ex_id}' references unknown group sheet: {entry.get('sheet')}",
             )
-            self.assertTrue(entry.get("composable_axes"), f"Exemplar '{ex_id}' missing composable_axes metadata")
-            self.assertTrue(entry.get("best_for"), f"Exemplar '{ex_id}' missing best_for metadata")
-            self.assertTrue(entry.get("visual_hallmarks"), f"Exemplar '{ex_id}' missing visual_hallmarks")
+            for field in (
+                "diagram_type",
+                "domain",
+                "typography",
+                "surface_and_borders",
+                "palette_mood",
+                "arrow_style",
+                "signature_components",
+                "when_to_pick",
+            ):
+                self.assertTrue(entry.get(field), f"Exemplar '{ex_id}' missing {field} metadata")
 
             fname = entry.get("file", "")
-            self.assertTrue(fname.endswith(".png"), f"Exemplar '{ex_id}' file must be PNG: {fname}")
+            self.assertTrue(fname.endswith(".jpg"), f"Exemplar '{ex_id}' file must be JPEG: {fname}")
             expected_files.add(fname)
-            png_path = EXEMPLARS_DIR / fname
-            self.assertTrue(png_path.is_file(), f"Missing exemplar PNG file: {png_path}")
+            jpg_path = EXEMPLARS_DIR / fname
+            self.assertTrue(jpg_path.is_file(), f"Missing exemplar JPEG file: {jpg_path}")
 
-            size = png_path.stat().st_size
-            self.assertGreater(size, 0, f"Empty exemplar PNG: {fname}")
-            self.assertLess(size, max_bytes, f"Exemplar PNG exceeds 614,400 B limit: {fname} ({size} B)")
+            size = jpg_path.stat().st_size
+            self.assertGreater(size, 0, f"Empty exemplar JPEG: {fname}")
+            if "size_bytes" in entry:
+                self.assertEqual(size, entry["size_bytes"], f"Manifest size_bytes mismatch for {fname}")
 
-            header = png_path.read_bytes()[:24]
-            self.assertEqual(header[:8], b"\x89PNG\r\n\x1a\n", f"Invalid PNG signature in {fname}")
-            self.assertEqual(header[12:16], b"IHDR", f"Missing PNG IHDR chunk in {fname}")
-            width, height = struct.unpack(">II", header[16:24])
-            self.assertGreaterEqual(width, 800, f"Exemplar PNG too narrow: {fname} ({width}px)")
-            self.assertGreaterEqual(height, 300, f"Exemplar PNG too short: {fname} ({height}px)")
-            self.assertEqual(width, entry.get("width"), f"Manifest width mismatch for {fname}")
-            self.assertEqual(height, entry.get("height"), f"Manifest height mismatch for {fname}")
+            header = jpg_path.read_bytes()[:3]
+            self.assertEqual(header, b"\xff\xd8\xff", f"Invalid JPEG SOI header in {fname}")
+            self.assertGreaterEqual(entry.get("width", 0), 800, f"Exemplar width too narrow: {fname}")
+            self.assertGreaterEqual(entry.get("height", 0), 300, f"Exemplar height too short: {fname}")
 
-        expected_ids = {
-            "vivid_multipanel",
-            "editorial_pipeline",
-            "serif_matrix_mechanism",
-            "scholarly_serif_glic",
-            "continual_bowtie_iga",
-            "sparse_kernel_single_accent",
-            "hardware_block_cxl_pim",
-            "data_engine_radial_hatch",
-        }
-        self.assertEqual(seen_ids, expected_ids, f"Unexpected exemplar ID set: {seen_ids}")
+        self.assertEqual(group_counts, {"A": 10, "B": 10, "C": 10}, f"Unexpected group split: {group_counts}")
 
-        actual_files = {p.name for p in EXEMPLARS_DIR.glob("*.png")}
-        self.assertEqual(actual_files, expected_files, "Disk exemplar PNGs do not match manifest.json")
+        for sheet_name, entry in sheet_by_file.items():
+            for ref_id in entry.get("exemplar_ids", []):
+                self.assertIn(ref_id, seen_ids, f"Contact sheet {sheet_name} references unknown exemplar: {ref_id}")
+
+        # 100% disk-to-manifest parity for exemplars/ (30 JPGs + 4 PNG sheets)
+        actual_files = {p.name for p in EXEMPLARS_DIR.iterdir() if p.is_file() and p.name != "manifest.json"}
+        self.assertEqual(actual_files, expected_files, "Disk exemplar files do not match manifest.json")
+
+        # Total assets/exemplars/ footprint < 8.5 MB
+        total_bytes = sum(p.stat().st_size for p in EXEMPLARS_DIR.rglob("*") if p.is_file())
+        self.assertLess(
+            total_bytes,
+            8_500_000,
+            f"Total assets/exemplars/ footprint exceeds 8.5 MB limit: {total_bytes:,} B ({total_bytes / 1_000_000:.2f} MB)",
+        )
+
         for obsolete in (
             "embodied_hybrid.png",
             "crisp_systems.png",
             "editorial_credit_plots.png",
             "isometric_morandi_3d.png",
             "clean_systems_swimlane.png",
+            "vivid_multipanel.png",
+            "editorial_pipeline.png",
+            "serif_matrix_mechanism.png",
+            "scholarly_serif_glic.png",
+            "continual_bowtie_iga.png",
+            "sparse_kernel_single_accent.png",
+            "hardware_block_cxl_pim.png",
+            "data_engine_radial_hatch.png",
         ):
             self.assertFalse((EXEMPLARS_DIR / obsolete).exists(), f"Obsolete exemplar still present: {obsolete}")
 
 
 class TestExamplesIntegrity(unittest.TestCase):
-    CANONICAL_DRAWIO_STEMS = (
+    SHOWCASE_EXAMPLE_STEMS = (
+        "prism_multimodal_router",
+        "verifiable_code_rl_pipeline",
+        "spectral_memory_mechanism",
+        "hybrid_state_transformer",
+        "embodied_continual_policy",
+        "dynamic_kv_indexer_kernel",
+        "neural_circuit_mechanisms",
+        "hetero_cxl_accelerator",
+        "omnidoc_curation_engine",
+        "temporal_codebook_forecaster",
+        "isometric_3d_scene_pipeline",
+        "disaggregated_gpu_serving",
+    )
+
+    CANONICAL_DRAWIO_STEMS = SHOWCASE_EXAMPLE_STEMS + ("skill_architecture",)
+
+    REQUIRED_SHOWCASE_PNGS = tuple(f"{s}.png" for s in SHOWCASE_EXAMPLE_STEMS) + (
+        "architecture.png",
+        "comparison_before_after.png",
+    )
+
+    OBSOLETE_SHOWCASE_STEMS = (
         "ccf_adapter_architecture",
         "rl_training_pipeline",
         "knowledge_mining_mechanism",
@@ -1326,25 +1419,17 @@ class TestExamplesIntegrity(unittest.TestCase):
         "sparse_attention_kernel",
         "cxl_pim_hardware_arch",
         "mineru_data_engine",
-        "skill_architecture",
+        "b2_embodied_vla_hybrid",
+        "b3_mlsys_distributed",
+        "agentic_credit_assignment",
+        "isometric_vision_restoration",
+        "disaggregated_llm_serving",
     )
 
-    REQUIRED_SHOWCASE_PNGS = (
-        "ccf_adapter_architecture.png",
-        "rl_training_pipeline.png",
-        "knowledge_mining_mechanism.png",
-        "glic_graph_transformer.png",
-        "continual_grounding_iga.png",
-        "sparse_attention_kernel.png",
-        "cxl_pim_hardware_arch.png",
-        "mineru_data_engine.png",
-        "architecture.png",
-        "comparison_before_after.png",
-    )
-
-    def test_all_9_canonical_drawio_files_pass_structural_validation_and_zero_svg_text(self) -> None:
+    def test_all_13_canonical_drawio_files_pass_structural_validation_and_zero_svg_text(self) -> None:
         examples_dir = ROOT / "examples"
         self.assertTrue(examples_dir.is_dir(), f"Missing examples directory: {examples_dir}")
+        self.assertEqual(len(self.CANONICAL_DRAWIO_STEMS), 13)
 
         for stem in self.CANONICAL_DRAWIO_STEMS:
             drawio_file = examples_dir / f"{stem}.drawio"
@@ -1363,17 +1448,19 @@ class TestExamplesIntegrity(unittest.TestCase):
         self.assertEqual(
             actual_stems,
             set(self.CANONICAL_DRAWIO_STEMS),
-            f"examples/*.drawio does not match exact 9 canonical files: {sorted(actual_stems)}",
+            f"examples/*.drawio does not match exact 13 canonical files: {sorted(actual_stems)}",
         )
 
-    def test_all_10_showcase_pngs_exist_and_obsolete_clones_removed(self) -> None:
+    def test_all_14_showcase_pngs_exist_and_obsolete_clones_removed(self) -> None:
         examples_dir = ROOT / "examples"
         showcase_dir = ROOT / "assets" / "showcase"
         self.assertTrue(showcase_dir.is_dir(), f"Missing showcase directory: {showcase_dir}")
+        self.assertEqual(len(self.REQUIRED_SHOWCASE_PNGS), 14)
 
         for png_name in self.REQUIRED_SHOWCASE_PNGS:
             png_path = showcase_dir / png_name
             self.assertTrue(png_path.is_file(), f"Missing showcase PNG: {png_name}")
+            self.assertGreater(png_path.stat().st_size, 0, f"Empty showcase PNG: {png_name}")
             self.assertEqual(
                 png_path.read_bytes()[:8],
                 b"\x89PNG\r\n\x1a\n",
@@ -1383,19 +1470,50 @@ class TestExamplesIntegrity(unittest.TestCase):
         legacy_drawios = list(examples_dir.glob("gold_*.drawio"))
         self.assertEqual(legacy_drawios, [], f"Legacy gold_*.drawio files still present: {legacy_drawios}")
 
-        for obsolete_path in (
-            examples_dir / "b2_embodied_vla_hybrid.drawio",
-            examples_dir / "b3_mlsys_distributed.drawio",
-            showcase_dir / "b2_embodied_vla_hybrid.png",
-            showcase_dir / "b3_mlsys_distributed.png",
-            examples_dir / "agentic_credit_assignment.drawio",
-            showcase_dir / "agentic_credit_assignment.png",
-            examples_dir / "isometric_vision_restoration.drawio",
-            showcase_dir / "isometric_vision_restoration.png",
-            examples_dir / "disaggregated_llm_serving.drawio",
-            showcase_dir / "disaggregated_llm_serving.png",
-        ):
-            self.assertFalse(obsolete_path.exists(), f"Obsolete file still present: {obsolete_path}")
+        for stem in self.OBSOLETE_SHOWCASE_STEMS:
+            for obsolete_path in (examples_dir / f"{stem}.drawio", showcase_dir / f"{stem}.png"):
+                self.assertFalse(obsolete_path.exists(), f"Obsolete file still present: {obsolete_path}")
+
+
+class TestReadmeShowcaseParity(unittest.TestCase):
+    FORBIDDEN_JARGON = (
+        ("CI passing", re.compile(r"\bCI\s+passing\b", re.IGNORECASE)),
+        ("Gold", re.compile(r"\bGold\b", re.IGNORECASE)),
+        ("\u91d1\u724c", re.compile(re.escape("\u91d1\u724c"))),
+        ("Replica", re.compile(r"\bReplicas?\b", re.IGNORECASE)),
+        ("\u590d\u523b", re.compile(re.escape("\u590d\u523b"))),
+        ("5.0/5.0", re.compile(re.escape("5.0/5.0"))),
+    )
+
+    def test_bilingual_readmes_showcase_links_and_forbidden_jargon(self) -> None:
+        ref_re = re.compile(r"(?:assets/showcase/[A-Za-z0-9_.-]+\.png|examples/[A-Za-z0-9_.-]+\.drawio)")
+
+        for readme_name in ("README.md", "README_zh.md"):
+            readme_path = ROOT / readme_name
+            self.assertTrue(readme_path.is_file(), f"Missing {readme_name}")
+            content = readme_path.read_text(encoding="utf-8")
+
+            # Must reference all 12 new showcase PNGs + architecture.png + comparison_before_after.png
+            for png_name in TestExamplesIntegrity.REQUIRED_SHOWCASE_PNGS:
+                rel = f"assets/showcase/{png_name}"
+                self.assertIn(rel, content, f"{readme_name} missing required showcase reference: {rel}")
+
+            # Zero broken local file links among assets/showcase/*.png & examples/*.drawio
+            refs = sorted(set(ref_re.findall(content)))
+            self.assertGreaterEqual(len(refs), 14, f"Too few showcase/example links found in {readme_name}")
+            for rel_path in refs:
+                self.assertTrue(
+                    (ROOT / rel_path).is_file(),
+                    f"Broken showcase/example link in {readme_name}: {rel_path}",
+                )
+
+            # Zero forbidden jargon
+            for label, pattern in self.FORBIDDEN_JARGON:
+                match = pattern.search(content)
+                self.assertIsNone(
+                    match,
+                    f"Forbidden jargon '{label}' found in {readme_name}: {match.group(0) if match else ''}",
+                )
 
 
 if __name__ == "__main__":

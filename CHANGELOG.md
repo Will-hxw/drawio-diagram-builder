@@ -5,6 +5,90 @@ All notable changes to `drawio-diagram-builder` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.5.14] - 2026-12-19
+
+### Summary — 30-Exemplar Top-Venue Visual Vault, 12 Original Cross-Style Figures & 90-Icon Ecosystem
+
+`2.5.14` elevates `drawio-diagram-builder` to a full-spectrum scientific visual
+design system grounded in **30 curated real top-venue publication exemplars**,
+**12 completely original cross-style editable `.drawio` showcase figures**,
+**90 borderless icons including 7 official AI/ML brand marks**, rebuilt
+high-density hero visuals, and strict non-negotiable visual quality guards.
+
+### Added
+
+- **30-Exemplar Built-In Top-Venue Visual Vault & 4 Contact Sheets (`skills/drawio-diagram-builder/assets/exemplars/`)**:
+  - Expanded the built-in exemplar library from 8 to **30 curated top-venue
+    scientific diagram exemplars** (`01_multipanel_vivid_adapter.jpg` through
+    `30_vertical_backbone_tower.jpg`, progressive JPEG on pure `#FFFFFF`
+    grounds) organized across three full-spectrum visual domains (Architectures
+    & Pipelines, Mechanisms / Math & Circuits, and Systems / 3D & Embodied).
+  - Added **4 compact indexed-PNG visual contact sheets**:
+    `inspiration_sheet.png` (3×4 top-12 single-glance taste sampler),
+    `sheet_1_architectures_pipelines.png` (#01–#10),
+    `sheet_2_mechanisms_math_circuits.png` (#11–#20), and
+    `sheet_3_systems_3d_embodied.png` (#21–#30), indexed in `manifest.json`
+    (`version: 2.5.14`).
+- **12 Completely Original Cross-Style Editable `.drawio` Showcase Figures (`examples/` & `assets/showcase/`)**:
+  - Authored **12 brand-new, 100% original, natively editable `.drawio`
+    research figures** (with `svg_with_text == 0` and 2× microscope visual
+    audit sign-off), spanning 12 distinct publication styles and diagram roles:
+    `prism_multimodal_router.drawio` (**OmniRoute**),
+    `verifiable_code_rl_pipeline.drawio` (**CodeForge-RL**),
+    `spectral_memory_mechanism.drawio` (**SpecMem**),
+    `hybrid_state_transformer.drawio` (**HybGraph-SSM**),
+    `embodied_continual_policy.drawio` (**SkillWeave**),
+    `dynamic_kv_indexer_kernel.drawio` (**FlashScout**),
+    `neural_circuit_mechanisms.drawio` (**MatrixFlow**),
+    `hetero_cxl_accelerator.drawio` (**TensorCXL**),
+    `omnidoc_curation_engine.drawio` (**SciCorpus-Engine**),
+    `temporal_codebook_forecaster.drawio` (**WaveBook**),
+    `isometric_3d_scene_pipeline.drawio` (**IsoField**), and
+    `disaggregated_gpu_serving.drawio` (**KVFabric**), together with
+    `skill_architecture.drawio` (**13 canonical editable `.drawio` examples**).
+- **90 Borderless Pure-Color & Pure-Ink Icons Including 7 Official AI/ML Brand Marks (`skills/drawio-diagram-builder/assets/icons/`)**:
+  - Expanded the `24×24` academic SVG catalog from 80 to **90 icons**
+    (`version: 2.2.0`) across **7 categories** (`status`, `math`, `modality`,
+    `agent`, `hardware`, `robotics`, and new `brands`), introducing **7 verified
+    official AI and ML brand marks** (`brand-qwen`, `brand-deepseek`,
+    `brand-claude`, `brand-openai`, `brand-gemini`, `brand-pytorch`, `brand-hf`)
+    plus additional domain icons while preserving zero `<text>`, zero external
+    URLs, zero dark cartoon sticker outlines, and selective `data-tint` support.
+- **Rebuilt Dense Hero Visuals (`assets/showcase/architecture.png` & `assets/showcase/comparison_before_after.png`)**:
+  - Rebuilt `examples/skill_architecture.drawio` -> `assets/showcase/architecture.png`
+    and `assets/showcase/comparison_before_after.png` (**14 showcase PNGs**
+    total) with high-density miniature diagrams, genuine serif mathematics,
+    zero-overlap orthogonal routing, and sharp side-by-side quality contrast.
+
+### Changed
+
+- **Deep Composable Visual Consultation & Zero Light-Fill-Colored-Dark-Border Guard**:
+  - Upgraded `SKILL.md`, `references/ccfa-visual-grammar.md`,
+    `references/intake-and-assets.md`, and `references/visual-critic-harness.md`
+    to integrate the 30-exemplar vault and 4 contact sheets directly into
+    multi-axis visual direction (topology, typography, palette, borders,
+    corner geometry, semantic wires, micro-components, and density).
+  - Enshrined hard anti-slop vetoes including **zero "light pastel fill +
+    darker colored border" AI boxes** (enforcing crisp `#000000` or deep navy
+    `#172B51` structural borders or pure borderless slabs), zero two-tier
+    subtitle cards, strict font-to-canvas legibility ratios, strict XML Z-order
+    routing across opaque frames, and 2× crop-based visual critique with
+    ID-targeted surgical repair.
+- **Flagship Bilingual Documentation & Three-Way Version Parity**:
+  - Upgraded `README.md`, `README_zh.md`, and `CONTRIBUTING.md` to showcase all
+    12 original cross-style figures, document updated repository counts (`90`
+    icons, `30` exemplars + `4` contact sheets, `13` canonical `.drawio`
+    examples, `14` showcase PNGs), and maintain synchronized version metadata
+    (`2.5.14`) across `VERSION`, `skill-meta.json`, and `SKILL.md`.
+
+### Removed
+
+- **Retired legacy reference-derived examples** from `examples/` and
+  `assets/showcase/`, replacing them cleanly with the 12 completely original
+  cross-style showcase figures.
+
+---
+
 ## [1.0.0]
 
 ### Summary — Composable Publication-Grade Scientific Diagramming Architecture

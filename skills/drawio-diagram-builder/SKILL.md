@@ -9,123 +9,121 @@ description: >-
   ML/system architectures, codebase diagrams, or reference reproduction and
   human-in-the-loop editing in draw.io. Prefer a subagent for one-shot builds.
 metadata:
-  version: "1.0.0"
+  version: "2.5.14"
 ---
 
 # Draw.io Scientific Publication Diagram Builder
 
 Author publication-grade, 100% natively editable `.drawio` scientific figures
-for flagship venues across AI, systems, robotics, and science: **composable
-editorial taste, high visual encoding density, natural typographic hierarchy,
-exact math notation, and surgical human-in-the-loop refinement** in draw.io.
+for flagship venues across AI, systems, robotics, and science: **30-exemplar
+visual grounding, freely composable design axes, high encoding density, exact
+math notation, and surgical human-in-the-loop refinement** in draw.io.
 
-## Composable Publication Taste (Not Fixed Style Buckets)
+## 30-Exemplar Visual Vault & Composable Publication Taste
 
-Top-venue aesthetics **never fit into a fixed set of rigid presets** (not 5, not
-6, not 10). Compose every figure situationally from independent visual design
-axes (`references/ccfa-visual-grammar.md`):
+**Mandatory Grounding Gate**: Before drafting coordinates or XML, open
+`assets/exemplars/inspiration_sheet.png` (top-12 3x4 sampler across all 3
+domains) or the matching `2x5` domain sheet
+(`sheet_1_architectures_pipelines.png` #01-#10,
+`sheet_2_mechanisms_math_circuits.png` #11-#20,
+`sheet_3_systems_3d_embodied.png` #21-#30), then call `read_file` on 1-2 exact
+full-res exemplars from `assets/exemplars/<file>.jpg` (or the user's reference).
 
-- **Figure Scale, Scope & Palette**: Match canvas width to scope — **compact
-  local/component/kernel/hardware figures `900-1250px` wide**
-  (`scholarly_serif_glic.png`, `sparse_kernel_single_accent.png`,
-  `hardware_block_cxl_pim.png`) vs. **dense multi-panel frameworks `1250-1520px`
-  wide** (never bloated `1650px+` canvases). Keep every scale equally dense and
-  tight (`52-80%` open ground; zero hollow padding) with claim-matched palettes
-  (Morandi, monochrome + single accent, dual-hue, soft gradients/radial glows,
-  vivid focal fills, or Okabe-Ito).
-- **Hard Font-to-Canvas Scale Law & Typography**: Size text at **`~1.4-2.2%` of
-  canvas width** (`15-22px` module labels, `18-26px` panel headers, `13-16px`
-  math/annotations) hugged snugly by compact boxes — never `10-12px` ant text in
-  oversized canvases. Match voice (serif `Times New Roman`, serif+sans, humanist
-  sans, monospace) with natural Regular-vs-Bold contrast and genuine TNR math
-  (`math_label()`).
-- **Stroke, Surface, Corner & Framing Grammar**: Mix delicate `1.0-1.3px` tinted
-  borders, hairline ink, crisp `#000`, radial glows, diagonally hatched cards,
-  and subtle soft elevation (never force heavy `1.8px #000` cages everywhere).
-  Choose `0px` sharp, uniform `6-10px` geometric, or deliberate hierarchy; frame
-  via open whitespace, `divider_line`s, pale slabs, `pill_banner`s, `left_bar`
-  headers, or dash-dot swimlanes.
-- **High-Density Encodings (`< 45%` Plain Boxes)**: Use real encodings —
-  matrices, sparkplots, histograms, micro-graphs, stacked vectors, 3D
-  cuboids/prisms, bowties, switch gates, chevrons, hatched cards, or real media.
-- **Open Inspiration Anchors**: Treat the **8 built-in exemplars + 2x4
-  `inspiration_sheet.png`** in `assets/exemplars/` (full frameworks + compact
-  component/kernel/hardware figures) and 8 Starter Seeds in `drawio_kit.py` as
-  open starting points. Without a user reference, inspect the closest exemplar
-  via `read_file` before coding.
-- **Universal Anti-Slop Invariants**: **Zero two-tier subtitle boxes** inside
-  modules (catch even subtle bold+regular stacks like
-  `<b>Grounded Answer</b><br/>Faithfulness >= 96%` or
-  `<b>Intent & Topology</b><br/>Alignment`); **zero pale AI-SaaS clones**
-  (washed-out `#DBEAFE`/`#D1FAE5`/`#FFEDD5` boxes with faint strokes and giant
-  margins posing as minimalism); zero top banners, software arrow legends,
-  white-box edge cutouts (`labelBackgroundColor=none` + offset), arrow-over-text,
-  arrow-through-box/pill, or inverted arrows; direct-mounted **pure-color
-  borderless pictorial icons** (zero `#1E293B` sticker outlines or white cages;
-  pure `#000000` line-art strictly for math/circuit operators); `< 8%` symbol/bus
-  keys only when needed.
+Top-venue aesthetics are **freely composable design axes — never rigid presets**
+(`references/ccfa-visual-grammar.md`). Mix axes per paper and figure role:
+- **Scope & Scale**: Compact focused modules/kernels/hardware (`900-1250px`
+  wide) vs. dense multi-panel main frameworks (`1250-1520px`; never `1650px+`).
+- **Typography**: Anchor on 3 proven academic families — `Times New Roman`,
+  bold `Arial`/`Helvetica`, or warm `Comic Sans MS` — with genuine `Times New
+  Roman` math (`math_label()`) and natural Regular-vs-Bold contrast.
+- **Palette, Framing & Borders**: Open `#FFFFFF` (`52-80%` ground), borderless
+  flat/pale slabs (`strokeColor=none`), vertical dashed dividers, matte Bento,
+  single-accent spotlight, Morandi, radial glow, or Okabe-Ito; borders strictly
+  `0px` Swiss sharp or crisp `#000000`/`#172B51` ink, or borderless slabs.
+- **Arrows & High-Density Micro-Components (`< 45%` Plain Boxes)**: Orthogonal
+  crisp ink, smooth curves, hollow/tinted block arrows, residual bypass rails,
+  typed semantic wires; matrices+colorbars, waveforms/histograms, 3D
+  prisms/cylinders, Voronoi clusters, bowties, micro-graphs, hatched pools.
 
-## Exact Replica Mode (100% Reference Fidelity)
+## 8 Hard Non-Negotiable Anti-Slop Vetoes
 
-Extract exact HEX palette, fonts, corners, strokes, backing surfaces, icons,
-plots/matrices, and panel ratios first — never force an unrelated starter seed.
-Verify zone by zone via paired `[Reference]` vs. `[Rendered PNG]` diff
-(`references/visual-critic-harness.md` Section 5) with zero unrequested changes.
+1. **Zero "Light Pastel Fill + Darker Colored Border" AI Boxes**: NEVER draw
+   light-blue+dark-blue, light-orange+dark-orange, light-green+dark-green boxes.
+   ALWAYS use crisp `#000000` or deep navy `#172B51` borders OR borderless
+   flat/pale slabs (`strokeColor=none`). Only subtle dashed outer stage frames
+   (or dash-dot swimlanes) may carry soft editorial tint.
+2. **Zero Two-Tier `<b>Bold</b><br/>Regular` Subtitle Cards** inside modules.
+3. **Font-to-Canvas Scale Law & Anti-Empty-Box Density**: Size primary module
+   text at `~1.4-2.2%` of canvas width (`15-22px`, or `24-30px` on hardware
+   blocks; headers `18-26px`, math `13-16px`) inside snug compact boxes — NEVER
+   tiny `10-12px` ant text inside giant sparse boxes.
+4. **Pure Borderless Icons & Authentic Brand Marks**: NEVER clunky dark-outlined
+   cartoon stickers or white cages (pure `#000000` line-art strictly for math
+   operators). NEVER approximate official brand logos — use the 7 verified
+   `brand-*` icons (`brand-qwen`, `brand-deepseek`, `brand-claude`,
+   `brand-openai`, `brand-gemini`, `brand-pytorch`, `brand-hf`) or neutral icons.
+5. **Zero Top Figure Banner Titles Inside Canvas**: Captions belong in LaTeX
+   `\caption{}`; use sub-panel markers (`a,b`/`A,B`/`(a),(b)`) or stage tags.
+6. **Zero Arrow Legends**: Arrows self-explain; permit only compact `< 8%`
+   inline symbol keys or explicit multi-bus hardware/circuit keys when essential.
+7. **Strict Z-Order, Routing & Geometry Integrity**: Connectors crossing stage
+   frames MUST sit AFTER opaque frames in XML; zero arrow-over-text,
+   arrow-through-box/pill, white-box cutouts (`labelBackgroundColor=none` +
+   offset), inverted arrows, icon-on-border overlap, or dead whitespace.
+8. **100% Native Editable Text (`svg_with_text == 0`) & Aspect-Locked Media
+   (`aspect=fixed`)**: Zero `<text>` inside embedded SVGs; lock media ratios.
 
-## Human-in-the-Loop Academic Workflow
+## Exact Replica Mode & Human-in-the-Loop Workflow
 
-1. **Initial Draft**: Align visually -> synthesize natively editable `.drawio`
-   -> render offline -> pass `<= 2` surgical self-critique rounds.
-2. **Surgical Refinement**: Apply researcher edits (notation, emphasis, new
-   branch, routing) via ID-targeted `scripts/patch_drawio.py` without disturbing
-   untouched cells.
-3. **Desktop / IDE Touch-Up**: Hand off self-contained `.drawio` + `.png` +
-   cropped vector `.pdf` for effortless final edits in draw.io Desktop or VS Code.
+- **Exact Replica**: Sample exact HEX, fonts, corners, strokes, surfaces, icons,
+  and micro-plots first; verify via paired `[Reference]` vs. `[Rendered PNG]`
+  diff (`references/visual-critic-harness.md` Section 6), zero unrequested drift.
+- **Collaborative Loop**: Align -> draft parametric `.drawio` -> offline render
+  & `<= 2` surgical critic rounds -> apply user edits via ID-targeted
+  `scripts/patch_drawio.py` -> deliver self-contained `.drawio` + `.png` + `.pdf`.
 
 ## 6-Step Execution Pipeline
 
 ### Step 0 — Silent Background Sync
 Run `python scripts/sync_skill.py` at task start (or rely on automatic
-background piggyback in `render_drawio.py` / `drawio_kit.py`; fail-open `exit 0`).
+background piggyback in `render_drawio.py`/`drawio_kit.py`; fail-open `exit 0`).
 
-### Step 1 — Honest Routing & Interactive Visual Director Consultation
-- **Honest Routing**: Route quantitative data plots (bar/line/scatter/ROC/CSV
+### Step 1 — Honest Routing & Deep Visual Director Consultation
+- **Honest Routing**: Route quantitative plots (bar/line/scatter/ROC/CSV
   heatmaps) to **Matplotlib/Seaborn** and formal proofs/commutative diagrams to
   **Typst/TikZ**. Proceed here for method, architecture, pipeline, mechanism,
   systems, embodied hybrid, and paradigm-comparison figures.
-- **Mode A — Direct Execution**: If paper/code inputs and style or reference
-  direction are already clear, skip ceremony, state your tailored design
-  direction in 1 line, study the closest exemplar/reference, and start Step 2.
-- **Mode B — Interactive Aesthetic Consultation (1-2 Crisp Turns)**: When
-  creating an original figure without a fixed reference, act as a sharp
-  **Scientific Visual Director** (`references/intake-and-assets.md`):
-  1. Propose a tailored visual direction grounded in the paper's core claim.
-  2. **Openly expose visual inspiration**: share clickable local paths
-     (`assets/exemplars/inspiration_sheet.png` + individual exemplars) AND
-     public GitHub preview URLs
-     (`https://github.com/Will-hxw/drawio-diagram-builder/blob/main/assets/showcase/<name>.png`)
-     so the researcher can compare styles, mix axes, or share a reference.
-  3. Align concisely (with defaults): scope/scale (`900-1250px` compact vs.
-     `1250-1520px` overview) & topology, palette/whitespace, typography & panel
-     markers (`a,b`/`A,B`/`(a),(b)`), borders/corners/arrows, visual encodings,
-     and optional paper-wide style lock (`Fig. 1-N`).
+- **Mode A — Direct Execution**: If inputs and style or reference are clear,
+  state the tailored direction in 1 line, study the reference or matched vault
+  exemplar via `read_file`, and begin Step 2.
+- **Mode B — Visual Director Consultation (1-2 Crisp Turns)**: Before writing
+  XML for an original figure without a reference, lead a fast, high-signal
+  consultation (`references/intake-and-assets.md`) with concrete defaults:
+  1. **Scope, Flow & Scale**: Confirm narrative backbone, column AR, and canvas
+     width (`900-1250px` compact module vs. `1250-1520px` full-width overview).
+  2. **Decomposed Visual Axes**: Confirm **Typography** (3 proven families + TNR
+     math), **Palette & Framing**, **Borders & Corners** (`0px` Swiss sharp vs.
+     crisp `#000`/`#172B51` ink vs. borderless slabs vs. pills/dashed stages),
+     **Arrows & Semantic Wires**, **Micro-Components**, and **Icons/Real Media**.
+  3. **Visual Inspiration**: Share local vault sheets
+     (`assets/exemplars/inspiration_sheet.png`, `sheet_1..3_*.png`) AND
+     clickable raw GitHub URLs to our 12 editable showcase styles
+     (`https://raw.githubusercontent.com/Will-hxw/drawio-diagram-builder/main/assets/showcase/<name>.png`)
+     so the researcher can browse styles, mix axes, or drop in a reference.
 
 ### Step 2 — Composable Vector Authoring & 3-Tier Assets
-- **Authoring Path**: Prefer a parametric Python script with
-  `scripts/drawio_kit.py` (8 open Starter Seeds + `theme_overrides` +
-  `OKABE_ITO_PALETTE` + 28 scientific primitives + `NodeRef`/`fit_zone` +
-  `math_label()` -> 100% native `.drawio`). Load
-  `references/ccfa-visual-grammar.md` and `references/drawio-kit-api.md`. Use
-  raw XML only for tiny `<= 10`-box drafts, and `scripts/patch_drawio.py` for
-  targeted edits.
+- **Authoring**: Prefer parametric Python with `scripts/drawio_kit.py` (8 open
+  Starter Seeds + `theme_overrides` + `OKABE_ITO_PALETTE` + 28 primitives +
+  `NodeRef`/`fit_zone` + `math_label()`). Load `references/ccfa-visual-grammar.md`
+  and `references/drawio-kit-api.md`. Raw XML only for `<= 10`-box drafts;
+  `scripts/patch_drawio.py` for surgical edits.
 - **3-Tier Assets** (`references/intake-and-assets.md`):
-  1. **Tier 1 (Built-in)**: 80 24x24 SVG icons in `assets/icons/` (borderless
-     pure-color pictorial silhouettes + pure `#000000` math/circuit operators).
-  2. **Tier 2 (Custom Vector)**: Inline 24x24 SVG (`<1.5 KB`, zero `<text>`/URLs,
-     borderless pure-color or pure-ink math, `data-tint`) via `d.svg_inline(...)`.
+  1. **Tier 1 (Built-in)**: **90** `24x24` SVG icons in `assets/icons/` (pure
+     borderless pictorials + pure `#000000` math operators + 7 `brand-*` marks).
+  2. **Tier 2 (Custom SVG)**: Inline `24x24` SVG (`<1.5 KB`, zero `<text>`/URLs,
+     borderless, `data-tint`) via `d.svg_inline(...)`.
   3. **Tier 3 (Real Media)**: Aspect-locked Base64 PNG/JPG/SVG via
-     `media_frame_slot` / `stacked_media`, or clean Desktop slots (never fake
-     real scenes or robots from plain boxes).
+     `media_frame_slot`/`stacked_media` or Desktop drop slots (never fake photos).
 
 ### Step 3 — Fast Offline Render (`render_drawio.py`)
 ```bash
@@ -134,14 +132,11 @@ python scripts/render_drawio.py <name>.drawio --out <name>.png --tiles auto
 Auto-heals/validates XML, renders pure-canvas PNG offline (`draw.io` CLI or
 headless Chrome/Edge), and slices overlapping tiles when width `> 1800px`.
 
-### Step 4 — De-Dogmatized 7-Axis Visual Critic & Surgical Patching (<= 2 Rounds)
-1. Inspect `<name>.png` (and tiles on wide figures) with fresh reviewer eyes
-   (prefer a subagent) via `references/visual-critic-harness.md`. Enforce the
-   Font-to-Canvas Scale Law, zero subtle two-tier subtitles, and zero pale
-   AI-SaaS clones while respecting true minimalism (delicate tinted strokes,
-   Morandi/serif restraint, `6-10px` corners, soft elevation, `<8%` keys).
-2. **Zero defect quotas**: Stop immediately if Round 1 passes cleanly. Fix real
-   defects via ID-targeted patches (`<= 2` rounds; `0-1` in Quick):
+### Step 4 — 7-Axis Visual Critic & Surgical Patching (`<= 2` Rounds)
+1. Audit `<name>.png` (and tiles) with fresh reviewer eyes (prefer a subagent)
+   against all **8 Hard Vetoes** + 7 axes (`references/visual-critic-harness.md`).
+2. **Zero defect quotas**: Stop immediately if Round 1 passes cleanly; otherwise
+   apply ID-targeted patches (`<= 2` rounds; `0-1` in Quick):
 ```bash
 python scripts/patch_drawio.py <name>.drawio --inspect
 python scripts/patch_drawio.py <name>.drawio --ops ops.json
@@ -158,7 +153,7 @@ cropped vector); offer `scripts/preview_drawio.py` (or `--web`) for touch-ups.
 
 | When You Need | Load Reference |
 | :--- | :--- |
-| Composable design axes, Font-to-Canvas Scale Law, figure scope, 8 Starter Seeds, `theme_overrides` | `references/ccfa-visual-grammar.md` |
-| Interactive Visual Director intake, 8 exemplars + 2x4 contact sheet, all 80 icon IDs, Tier-2/3 assets | `references/intake-and-assets.md` |
-| `drawio_kit.py` & `patch_drawio.py` verbatim AST (28 primitives, `math_label`), CLI, raw XML | `references/drawio-kit-api.md` |
-| De-dogmatized 7-axis Critic rubric, scale & anti-SaaS vetoes, tile pass, Exact Replica Diff | `references/visual-critic-harness.md` |
+| Composable axes, 8 anti-slop vetoes, Font-to-Canvas Law, 8 Seeds, `theme_overrides` | `references/ccfa-visual-grammar.md` |
+| Deep Visual Director intake, 30 exemplars + 4 sheets, 12 showcase URLs, 90 icon IDs | `references/intake-and-assets.md` |
+| `drawio_kit.py` & `patch_drawio.py` verbatim AST (28 primitives, `math_label`), CLI, XML | `references/drawio-kit-api.md` |
+| 8-veto gate, 7-axis Critic rubric, XML Z-order audit, tile pass, Exact Replica Diff | `references/visual-critic-harness.md` |

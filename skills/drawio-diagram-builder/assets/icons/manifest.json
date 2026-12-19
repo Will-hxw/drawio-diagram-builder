@@ -1,7 +1,7 @@
 {
   "name": "drawio-diagram-builder-academic-icons",
-  "version": "2.1.0",
-  "count": 80,
+  "version": "2.2.0",
+  "count": 90,
   "spec": {
     "viewBox": "0 0 24 24",
     "style": "duotone-academic-flat",
@@ -12,12 +12,13 @@
     "safeMarginPx": 2
   },
   "categories": {
-    "status": "Parameter Status & Control Badges (16)",
+    "status": "Parameter Status & Control Badges (17)",
     "math": "Mathematical & Tensor Operators (16)",
-    "modality": "Multimodal Inputs & Data Assets (16)",
-    "agent": "Agents, Tools & Safety (15)",
+    "modality": "Multimodal Inputs & Data Assets (17)",
+    "agent": "Agents, Tools & Safety (16)",
     "hardware": "Hardware, Systems & Networking (10)",
-    "robotics": "Embodied Robotics & Science (7)"
+    "robotics": "Embodied Robotics & Science (7)",
+    "brands": "AI & ML Ecosystem Brands (7)"
   },
   "icons": [
     {
@@ -579,6 +580,76 @@
       "file": "rdma-link.svg",
       "description": "High-speed RDMA or NVLink interconnect channel between distributed compute nodes.",
       "default_color": "#0284C7"
+    },
+    {
+      "id": "brand-qwen",
+      "category": "brands",
+      "file": "brand-qwen.svg",
+      "description": "Official Alibaba Qwen six-pointed geometric ribbon star mark in signature violet-indigo.",
+      "default_color": "#615CED"
+    },
+    {
+      "id": "brand-deepseek",
+      "category": "brands",
+      "file": "brand-deepseek.svg",
+      "description": "Official DeepSeek whale silhouette emblem in cobalt blue.",
+      "default_color": "#4D6BFE"
+    },
+    {
+      "id": "brand-claude",
+      "category": "brands",
+      "file": "brand-claude.svg",
+      "description": "Official Anthropic Claude twelve-ray sunburst starburst mark in warm terracotta.",
+      "default_color": "#D97757"
+    },
+    {
+      "id": "brand-openai",
+      "category": "brands",
+      "file": "brand-openai.svg",
+      "description": "Official OpenAI six-petal hexagonal blossom knot emblem in emerald green.",
+      "default_color": "#10A37F"
+    },
+    {
+      "id": "brand-gemini",
+      "category": "brands",
+      "file": "brand-gemini.svg",
+      "description": "Official Google Gemini four-pointed concave diamond star in blue-to-violet gradient.",
+      "default_color": "#4285F4"
+    },
+    {
+      "id": "brand-pytorch",
+      "category": "brands",
+      "file": "brand-pytorch.svg",
+      "description": "Official PyTorch open-C flame ring and dot emblem in signature flame orange-red.",
+      "default_color": "#EE4C2C"
+    },
+    {
+      "id": "brand-hf",
+      "category": "brands",
+      "file": "brand-hf.svg",
+      "description": "Official Hugging Face smiling face and hugging hands mark in warm yellow and orange.",
+      "default_color": "#FFD21E"
+    },
+    {
+      "id": "wave-signal",
+      "category": "modality",
+      "file": "wave-signal.svg",
+      "description": "Continuous oscillating time-series, acoustic, or sensor signal waveform badge.",
+      "default_color": "#0284C7"
+    },
+    {
+      "id": "code-diff",
+      "category": "agent",
+      "file": "code-diff.svg",
+      "description": "Dual-pane code diff and patch verification badge with red removal and green addition panes.",
+      "default_color": "#16A34A"
+    },
+    {
+      "id": "reward-ribbon",
+      "category": "status",
+      "file": "reward-ribbon.svg",
+      "description": "Scalloped golden verifier rosette seal with notched award ribbon tails and checkmark.",
+      "default_color": "#F59E0B"
     }
   ]
 }

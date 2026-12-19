@@ -2,7 +2,7 @@
 
 Thank you for your interest in improving `drawio-diagram-builder`! We welcome
 contributions of borderless pure-color and pure-ink academic micro-icons,
-composable visual primitives, editable cross-domain `.drawio` examples,
+composable visual primitives, original editable cross-domain `.drawio` examples,
 rendering fixes, and documentation refinements.
 
 ---
@@ -49,15 +49,15 @@ automatically by `tests/test_suite.py` and `.github/workflows/ci.yml` on
    lines and `<= 10,500` characters; hard CI ceiling `170` lines / `11,000`
    characters). Place detailed visual grammars, API references, and asset
    catalogs in `references/`.
-4. **Compact Visual Exemplar Assets**: All **8 built-in visual exemplars**
-   (`vivid_multipanel.png`, `editorial_pipeline.png`,
-   `serif_matrix_mechanism.png`, `scholarly_serif_glic.png`,
-   `continual_bowtie_iga.png`, `sparse_kernel_single_accent.png`,
-   `hardware_block_cxl_pim.png`, `data_engine_radial_hatch.png`) and the `2x4`
-   **Visual Inspiration Contact Sheet** (`inspiration_sheet.png`) registered in
-   `skills/drawio-diagram-builder/assets/exemplars/manifest.json` must exist on
-   disk, match the exact directory listing, and stay lightweight (`< 600 KB`
-   per PNG).
+4. **Compact Visual Exemplar Vault**: All **30 built-in real top-venue visual
+   exemplars** (`01_multipanel_vivid_adapter.jpg` through
+   `30_vertical_backbone_tower.jpg`) and all **4 visual contact sheets**
+   (`inspiration_sheet.png`, `sheet_1_architectures_pipelines.png`,
+   `sheet_2_mechanisms_math_circuits.png`, `sheet_3_systems_3d_embodied.png`)
+   registered in `skills/drawio-diagram-builder/assets/exemplars/manifest.json`
+   must exist on disk, match the exact directory listing, and remain compact
+   (progressive JPEGs on pure `#FFFFFF` grounds; contact-sheet PNGs `< 650 KB`
+   each).
 5. **Zero False-Positive Structural Checks**: `sanitize_drawio.py` validates
    deterministic XML/ID/reference invariants only — never add heuristic
    geometry, overlap, or aesthetic rules to static validators.
@@ -72,12 +72,13 @@ automatically by `tests/test_suite.py` and `.github/workflows/ci.yml` on
 
 ---
 
-## 3. Adding a Borderless Pure-Color or Pure-Ink Academic Micro-Icon (80-Icon Spec)
+## 3. Adding a Borderless Pure-Color or Pure-Ink Academic Micro-Icon (90-Icon Spec)
 
-All **80** built-in icons (`version: "2.1.0"`) in
-`skills/drawio-diagram-builder/assets/icons/<id>.svg` follow our unified
-**borderless pure-color pictorial + pure-ink operator** specification
-(`manifest.json`):
+All **90** built-in icons (`version: "2.2.0"`) across **7 categories**
+(`status`, `math`, `modality`, `agent`, `hardware`, `robotics`, and `brands`)
+in `skills/drawio-diagram-builder/assets/icons/<id>.svg` follow our unified
+**borderless pure-color pictorial + pure-ink operator + official brand mark**
+specification (`manifest.json`):
 
 ```xml
 <!-- Pictorial icon: borderless pure-color multi-tone silhouette (no dark outline) -->
@@ -94,9 +95,12 @@ All **80** built-in icons (`version: "2.1.0"`) in
   - Exact `viewBox="0 0 24 24"` with a `2px` safe margin (`[2..22]`).
   - Use **borderless pure-color flat/multi-tone silhouettes** for pictorial icons
     (`status`, `modality`, `agent`, `hardware`, `robotics` — zero dark cartoon
-    sticker outlines), reserving **crisp pure-ink `#000000` line-art** strictly
+    sticker outlines), reserve **crisp pure-ink `#000000` line-art** strictly
     for mathematical and circuit operators (`op-*`, `pos-sinusoid`,
-    `bowtie-adapter`, `switch-gate`).
+    `bowtie-adapter`, `switch-gate`), and source `brands` entries
+    (`brand-qwen`, `brand-deepseek`, `brand-claude`, `brand-openai`,
+    `brand-gemini`, `brand-pytorch`, `brand-hf`) strictly from authentic
+    official geometry.
   - Include at least one semantic `data-tint="fill"|"stroke"|"both"` attribute
     for selective recoloring via `d.icon(..., color="#RRGGBB")`.
   - File size `< 1.5 KB` (`1,536 B` hard CI cap; prefer `< 1.2 KB`), zero
@@ -125,10 +129,11 @@ When contributing a starter seed, visual primitive, or axis option:
 1. **Preserve Composable Non-Mutation**: Any `theme_overrides` or seed helper
    must deep-copy defaults so one diagram configuration never mutates shared
    module state.
-2. **Respect Visual Hierarchy & Readability**: Support deliberate contrast
+2. **Respect Visual Hierarchy & Border Discipline**: Support deliberate contrast
    across canvas breathing space, color temperature (from low-saturation
-   Morandi and minimalist serif to vivid multi-panel contrast), stroke weight
-   (from delicate tinted `1.0–1.3px` borders to crisp academic ink), natural
+   Morandi and minimalist serif to vivid multi-panel contrast), crisp structural
+   borders (`#000000` or deep navy `#172B51`) or borderless flat/pale slabs
+   (**never** light-pastel-fill + darker-colored-border AI boxes), natural
    regular-vs-bold typography, genuine `Times New Roman` math rendering, and
    transparent offset edge labels (`edge_label_bg: "none"`).
 3. **Commit to Coherent Geometry**: Support clean uniform rounding (`6–10px`),
@@ -149,15 +154,18 @@ Before opening a pull request, verify:
 
 - [ ] `python -B tests/test_suite.py -v` passes all automated tests with zero
       errors or leftover temporary files.
-- [ ] Any new or modified `.drawio` files among our **9 canonical examples** in
-      `examples/` (`ccf_adapter_architecture.drawio`,
-      `rl_training_pipeline.drawio`, `knowledge_mining_mechanism.drawio`,
-      `glic_graph_transformer.drawio`, `continual_grounding_iga.drawio`,
-      `sparse_attention_kernel.drawio`, `cxl_pim_hardware_arch.drawio`,
-      `mineru_data_engine.drawio`, `skill_architecture.drawio`) pass
+- [ ] Any new or modified `.drawio` files among our **13 canonical editable
+      examples** in `examples/` (`prism_multimodal_router.drawio`,
+      `verifiable_code_rl_pipeline.drawio`, `spectral_memory_mechanism.drawio`,
+      `hybrid_state_transformer.drawio`, `embodied_continual_policy.drawio`,
+      `dynamic_kv_indexer_kernel.drawio`, `neural_circuit_mechanisms.drawio`,
+      `hetero_cxl_accelerator.drawio`, `omnidoc_curation_engine.drawio`,
+      `temporal_codebook_forecaster.drawio`, `isometric_3d_scene_pipeline.drawio`,
+      `disaggregated_gpu_serving.drawio`, `skill_architecture.drawio`) pass
       `python skills/drawio-diagram-builder/scripts/sanitize_drawio.py <file> --json`
-      and have been visually audited via `render_drawio.py`, with all **10
-      showcase PNGs** in `assets/showcase/` (`8` research showcase figures plus
+      with zero embedded SVG `<text>` elements and have been visually audited
+      via `render_drawio.py --scale 2`, with all **14 showcase PNGs** in
+      `assets/showcase/` (`12` original research showcase figures plus
       `architecture.png` and `comparison_before_after.png`) up to date.
 - [ ] All relative file, image, and Markdown section anchor links across
       `README.md`, `README_zh.md`, `CHANGELOG.md`, and `CONTRIBUTING.md`

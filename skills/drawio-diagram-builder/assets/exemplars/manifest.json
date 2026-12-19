@@ -1,11 +1,11 @@
 {
   "name": "drawio-diagram-builder-visual-exemplars",
-  "version": "2.1.0",
-  "description": "Built-in publication-grade visual inspiration anchors and 2x3 contact sheet. These 6 diverse exemplars are open inspiration anchors to compose and adapt situationally via theme_overrides and composable design axes -- never a closed fixed set of styles. When the user provides no reference figure, inspect inspiration_sheet.png first and then study the most relevant individual exemplar PNG(s) via read_file to calibrate typography, stroke weight, palette harmony, framing, and component craft.",
+  "version": "2.2.0",
+  "description": "Built-in publication-grade visual inspiration anchors and 2x4 contact sheet spanning both full-width framework overviews and compact focused component, kernel, and hardware figures. These 8 contrasting exemplars are open inspiration anchors to compose and adapt situationally via theme_overrides and composable design axes -- never a closed fixed set of styles. When the user provides no reference figure, inspect inspiration_sheet.png first and then study the most relevant individual exemplar PNG(s) via read_file to calibrate typography, figure scale, stroke weight, palette harmony, framing, and component craft.",
   "contact_sheet": "inspiration_sheet.png",
   "spec": {
     "target_width_px": 1280,
-    "contact_sheet_width_px": 1600,
+    "contact_sheet_width_px": 1800,
     "max_file_size_bytes": 614400,
     "format": "PNG"
   },
@@ -14,6 +14,7 @@
       "id": "vivid_multipanel",
       "file": "vivid_multipanel.png",
       "caption": "1. Vivid Multi-Panel",
+      "scale_role": "full_overview",
       "starter_seed": "vivid_academic",
       "width": 1280,
       "height": 878,
@@ -49,6 +50,7 @@
       "id": "editorial_pipeline",
       "file": "editorial_pipeline.png",
       "caption": "2. Editorial Storyboard",
+      "scale_role": "full_overview",
       "starter_seed": "editorial_warm",
       "width": 1280,
       "height": 550,
@@ -82,6 +84,7 @@
       "id": "serif_matrix_mechanism",
       "file": "serif_matrix_mechanism.png",
       "caption": "3. Swiss-Sharp Matrix",
+      "scale_role": "full_overview",
       "starter_seed": "classic_serif_sharp",
       "width": 1280,
       "height": 771,
@@ -113,105 +116,172 @@
       ]
     },
     {
-      "id": "editorial_credit_plots",
-      "file": "editorial_credit_plots.png",
-      "caption": "4. Dual-Tone Narrative & Micro-Plots",
-      "starter_seed": "editorial_narrative",
+      "id": "scholarly_serif_glic",
+      "file": "scholarly_serif_glic.png",
+      "caption": "4. Scholarly Serif Block",
+      "scale_role": "compact_focused",
+      "starter_seed": "scholarly_minimalist",
       "width": 1280,
-      "height": 661,
+      "height": 622,
       "composable_axes": {
-        "typography": "Editorial serif (Georgia override) for narrative headers/cards + Times New Roman equations",
-        "palette": "Dual-tone emerald-teal and royal violet structural panels with warm amber contrast accents",
-        "stroke_ink": "Fine tinted borders (0.95-1.35px) paired with subtle soft card elevation shadows",
-        "corners": "Generous rounded card surfaces (10-16px) and pill filters",
-        "framing": "Top pipeline summary band zooming into dual left-bar-accented detail panels + bottom optimization bar",
+        "typography": "Unified Times New Roman serif module labels paired with stacked fractional tensor dimensions",
+        "palette": "Soft academic pastels (ice blue, sage mint, butter yellow, blush peach/rose) on pure white ground",
+        "stroke_ink": "Crisp pure #000000 ink (1.5-1.8px) with vertical dashed open-canvas section dividers",
+        "corners": "Gentle 4-8px rounded blocks inside dashed block-detail containers",
+        "framing": "Three-column open-canvas split (a)-(c) separated by vertical dashed divider lines with bottom captions",
         "key_primitives": [
+          "divider_line",
+          "residual_skip",
+          "box",
           "zone_panel",
-          "node_chain",
-          "attention_mask_grid",
-          "colorbar",
-          "mini_sparkplot",
-          "block_arrow"
+          "svg_inline"
         ]
       },
       "best_for": [
-        "Agentic RL, hierarchical credit assignment, teacher-student distillation, and multi-turn rollout analysis",
-        "Method narratives combining trajectory chains, alignment matrices, decision-span micro-plots, and policy objectives",
-        "NeurIPS, ICLR, ICML, and ACL papers favoring refined dual-tone editorial polish over heavy black outlines"
+        "Compact encoder-decoder backbones, transformer/graph blocks, and learned compression architectures",
+        "Side-by-side overall network + internal block decomposition figures with residual skip topology",
+        "CVPR, ICCV, ECCV, ICLR, and NeurIPS compact architectural diagrams"
       ],
       "visual_hallmarks": [
-        "Dual-tone emerald-teal and royal-violet panels anchored by vertical left accent bars (header_style='left_bar') and subtle translucent zoom-out perspective wedges",
-        "Crisp inline quantitative micro-plots (per-rollout correspondence bar profiles, continuous JSD decision-span curve with vertical red cut lines and S1-S4 ribbon, and within-span allocation chart)",
-        "Trajectory node chains with attached square teacher-view flags, cross-rollout heatmap with smooth colorbar, and clean hollow macro block arrows",
-        "Balanced whitespace and refined 1.0-1.3px tinted strokes with soft card elevation and full-width bottom policy optimization formula bar"
+        "Open-canvas three-panel composition divided purely by crisp vertical dashed rules instead of heavy enclosing frames",
+        "High-legibility Times New Roman labels tightly hugged by compact pastel blocks with zero subtitle bloat",
+        "Stacked inline fractional feature dimensions along dotted encoder-decoder alignment guides",
+        "Clean residual skip loops with pure-ink add/sub circles and custom micro local/global graph schematics"
       ]
     },
     {
-      "id": "isometric_morandi_3d",
-      "file": "isometric_morandi_3d.png",
-      "caption": "5. 3D Isometric Morandi & Media",
-      "starter_seed": "isometric_morandi",
+      "id": "continual_bowtie_iga",
+      "file": "continual_bowtie_iga.png",
+      "caption": "5. Continual Bowtie & Media",
+      "scale_role": "full_overview",
+      "starter_seed": "scholarly_minimalist",
       "width": 1280,
-      "height": 690,
+      "height": 619,
       "composable_axes": {
-        "typography": "Regular Times New Roman serif labels and inline mathematical variables",
-        "palette": "Low-saturation Morandi sage, dusty rose, terracotta, steel blue, and soft lavender on pure white ground",
-        "stroke_ink": "Delicate tinted 1.0-1.25px strokes matching each Morandi face hue",
-        "corners": "Crisp geometric rectangles, 3D isometric cuboids, tapered prisms, and horizontal cylinders",
-        "framing": "Open-canvas top macro pipeline with dashed callout zoom lines into 3 bottom module panels and borderless bottom legend",
+        "typography": "Classic Times New Roman serif text paired with italic calligraphic math losses and subscript symbols",
+        "palette": "White ground accented by pastel sky blue, soft cream, warm peach, and high-contrast cobalt/amber adapters",
+        "stroke_ink": "Crisp #000000 outlines (1.4-1.8px) with vertical dashed Training/Inference stage split",
+        "corners": "Clean rectangular frames, directional task chevrons, tapered encoders, and symmetric bowtie polygons",
+        "framing": "Two-stage (a) Training / (b) Inference open layout with zoomed Intra-Group Consolidation callout and compact key",
         "key_primitives": [
-          "tensor_cuboid",
+          "chevron_step",
           "bowtie_adapter",
           "media_frame_slot",
-          "residual_skip",
+          "trapezoid_codec",
           "divider_line",
           "inline_key"
         ]
       },
       "best_for": [
-        "3D vision, image restoration, embodied robotics, world models, and multi-view perception pipelines",
-        "Architectures pairing real RGB/3D trajectory media with volumetric feature tensors, LoRA/low-rank adapters, and graph/tree structures",
-        "CVPR, ICCV, ECCV, SIGGRAPH, RSS, CoRL, and Nature/Science visual synthesis figures"
+        "Continual learning, task-incremental adaptation, LoRA/adapter merging, and multimodal grounding frameworks",
+        "Training-vs-inference two-stage pipelines integrating real RGB imagery with structured routing mechanisms",
+        "CVPR, ICCV, ECCV, NeurIPS, and CoRL vision-language and embodied adaptation figures"
       ],
       "visual_hallmarks": [
-        "Harmonious low-saturation Morandi palette (sage, terracotta, dusty rose, steel blue, lavender) with hue-matched 1.1px strokes and abundant clean white ground",
-        "True 3D volumetric primitives: isometric multi-slice tensor cuboids, tapered encoder/decoder prisms, horizontal shaded cylinders, and symmetric bowtie low-rank modulation adapters",
-        "Aspect-ratio-locked real multi-view robotics photos and 3D reconstructed trajectory render integrated seamlessly into the open-canvas top flow",
-        "Rich algorithmic sub-panels (all restoration order permutations, evolving feature similarity graph with 2D-SE coding tree) anchored by a single borderless bottom inline legend"
+        "Directional top task chevrons housing aspect-ratio-locked real photography with crisp annotated bounding boxes",
+        "Color-coded cobalt-blue (frozen) and vibrant-orange (trainable) symmetric bowtie adapters tracking growth and merging across tasks",
+        "Zoomed warm-cream Intra-Group Consolidation panel illustrating switchable distillation and weight merging cleanly",
+        "Sharp vertical dashed Training-to-Inference divider paired with a compact bottom-right structural legend"
       ]
     },
     {
-      "id": "clean_systems_swimlane",
-      "file": "clean_systems_swimlane.png",
-      "caption": "6. Clean Systems & Swimlanes",
+      "id": "sparse_kernel_single_accent",
+      "file": "sparse_kernel_single_accent.png",
+      "caption": "6. Single-Accent Kernel",
+      "scale_role": "compact_focused",
       "starter_seed": "crisp_systems",
       "width": 1280,
-      "height": 635,
+      "height": 674,
       "composable_axes": {
-        "typography": "Clean Helvetica/Arial system labels + Consolas monospace specs + Times New Roman right-side optimization math",
-        "palette": "Pure white ground (~75%) segmented by cobalt blue, emerald teal, and burnt amber semantic swimlanes",
-        "stroke_ink": "Crisp 1.0-1.35px color-coded strokes and dash-dot swimlane borders (zero heavy black cages)",
-        "corners": "Subtle rounded software/instance cards (6-10px) contrasted with sharp 0px memory grids, Gantt bars, and sparse masks",
-        "framing": "Left Global Conductor column separated by an open-canvas vertical divider from three horizontal dash-dot swimlanes + right curly-brace objectives",
+        "typography": "Clean sans-serif core operator labels paired with bold/italic Times New Roman tensor math",
+        "palette": "Disciplined monochrome white/neutral-gray baseline contrasted against ONE vibrant mint-green innovation branch",
+        "stroke_ink": "Crisp #000000 strokes (1.5-2.0px) with matching green dataflow arrows on the proposed sparse path",
+        "corners": "Smooth rounded vector capsules (10-14px), trapezoidal selector, and full-width attention bar",
+        "framing": "Borderless open-canvas bottom-to-top compute graph with zero enclosing outer boxes",
         "key_primitives": [
-          "divider_line",
           "stacked_layers",
+          "trapezoid_codec",
           "token_strip",
-          "attention_mask_grid",
-          "block_arrow",
-          "curly_brace"
+          "mini_histogram",
+          "box"
         ]
       },
       "best_for": [
-        "Distributed LLM serving, disaggregated prefill-decode clusters, KV-cache tiering, and RDMA systems",
-        "Hardware-software co-design, paged memory hierarchies, scheduling pipelines, and kernel compute-communication overlap",
-        "OSDI, SOSP, NSDI, ASPLOS, MLSys, and EuroSys systems architecture figures"
+        "Attention kernels, sparse/linear attention variants, RoPE/MLA tensor mechanics, and operator-level innovations",
+        "Focused figures highlighting a single novel branch against an established monochrome transformer baseline",
+        "NeurIPS, ICML, ICLR, MLSys, and technical report core mechanism diagrams"
       ],
       "visual_hallmarks": [
-        "Airy white-ground systems layout (~75% pure white) using three color-coded dash-dot horizontal swimlanes (Prefill, Zero-Copy RDMA/KVCache, Decode) paired with a vertical Global Conductor sidebar via an open divider_line",
-        "Purposeful micro-state encoding: diagonal-hatched cached prefix hits, dashed low-opacity evicted ghost pages, stacked multi-instance GPU cards, and 4-tier HBM/DRAM/NVMe/Cold bandwidth cards",
-        "Quantitative systems charts embedded directly in flow: chunked prefill micro-batch stair, layer-pipelined compute-RDMA overlap Gantt timeline, and block-sparse Sink+Top-k decode attention mask",
-        "Smooth right-margin curly braces annotating formal Prefill and Decode SLO optimization objectives with zero clutter or arrow legends"
+        "Restrained single-accent color discipline: baseline Q/K/V flow stays pure white and neutral gray while the proposed Lightning Indexer + Top-k Selector shines in fresh mint green",
+        "Layered multi-head vector capsules with circle token arrays conveying head stacking and dimensionality intuitively",
+        "Embedded top-k score micro-histogram feeding directly into the trapezoidal selector without decorative clutter",
+        "Bottom-to-top open-canvas flow with crisp orthogonal routing and bold, effortlessly readable tensor math"
+      ]
+    },
+    {
+      "id": "hardware_block_cxl_pim",
+      "file": "hardware_block_cxl_pim.png",
+      "caption": "7. Compact Hardware Block",
+      "scale_role": "compact_focused",
+      "starter_seed": "classic_serif_sharp",
+      "width": 1280,
+      "height": 662,
+      "composable_axes": {
+        "typography": "Large, high-legibility Times New Roman serif block labels sized generously for single-column print",
+        "palette": "Pure white ground with two-tone semantic fills (steel sky blue for buffers, soft apricot for PIM/PNM compute)",
+        "stroke_ink": "Deep navy/black crisp 1.8px sharp rectangular borders paired with three semantic bus styles",
+        "corners": "Strict 0px sharp rectangular hardware block geometry",
+        "framing": "Single tight die/device outer boundary frame with integrated bottom-left bus legend",
+        "key_primitives": [
+          "box",
+          "bus_backbone_router",
+          "inline_key"
+        ]
+      },
+      "best_for": [
+        "Computer architecture, PIM/PNM accelerators, CXL memory controllers, SoCs, and hardware block diagrams",
+        "Compact single-column or half-page diagrams emphasizing dataflow vs. control-flow buses",
+        "ISCA, MICRO, HPCA, ASPLOS, DAC, and MLSys hardware-software co-design figures"
+      ],
+      "visual_hallmarks": [
+        "Generous, print-proof serif typography filling sharp 0px hardware blocks with zero wasted padding",
+        "Clear two-tone functional encoding separating on-chip SRAM buffers (steel blue) from compute/memory units (apricot) and white controllers",
+        "Three unmistakable orthogonal bus encodings: bold black inter-device data bus, cobalt intra-device data paths, and dashed orange control fan-out",
+        "Compact replicated channel idiom (x16 ...) and clean inline bottom-left bus legend inside a crisp device boundary"
+      ]
+    },
+    {
+      "id": "data_engine_radial_hatch",
+      "file": "data_engine_radial_hatch.png",
+      "caption": "8. Radial-Glow Data Engine",
+      "scale_role": "full_overview",
+      "starter_seed": "clean_modern",
+      "width": 1200,
+      "height": 598,
+      "composable_axes": {
+        "typography": "Approachable rounded editorial headers with bold numbered stage badges and crisp sans-serif flow labels",
+        "palette": "Soft lavender stage tint, sky-blue hatched dataset pools, plum filter pills, and a warm rose radial glow centerpiece",
+        "stroke_ink": "Crisp #000000 outlines on central data pools paired with dashed plum stage separators and bold crimson numbered handoffs",
+        "corners": "Generous rounded container cards (16-24px) contrasting with sharp metric/sample cards",
+        "framing": "Three-stage numbered dashed layout orbiting a central diagonally hatched data-pool hub",
+        "key_primitives": [
+          "zone_panel",
+          "hatched_strip",
+          "bracket_label",
+          "icon",
+          "box"
+        ]
+      },
+      "best_for": [
+        "End-to-end multimodal data engines, corpus curation, pre-training and fine-tuning dataset pipelines",
+        "Complex multi-stage workflows orbiting a central shared data pool or benchmark screening hub",
+        "NeurIPS Datasets & Benchmarks, CVPR, ACL, and foundation-model technical reports"
+      ],
+      "visual_hallmarks": [
+        "Subtle warm radial rose glow elevating the central diagonally hatched PDF Data Pool and Pretraining/Finetuning Dataset hub",
+        "Red numbered stage badges (1, 2, 3) and matching numbered crimson curved arrows guiding the reader smoothly across stages",
+        "Clean pure-color borderless pictorial icons paired with crisp check/cross/star status cues and zero cartoon sticker borders",
+        "Structured screening and annotation sub-cards displaying real metrics (TEDS, CDM, PageIoU), sampling variance, and human-in-the-loop curation"
       ]
     }
   ]

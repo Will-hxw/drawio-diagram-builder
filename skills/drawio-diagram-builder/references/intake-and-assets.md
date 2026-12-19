@@ -4,15 +4,18 @@
 
 ## 1. Open Visual Exemplars & Inspiration Sheet (`assets/exemplars/`)
 
-The built-in gallery (`assets/exemplars/manifest.json`) showcases **six wildly
-contrasting visual languages** plus a 2x3 contact sheet
+The built-in gallery (`assets/exemplars/manifest.json`) showcases **eight wildly
+contrasting visual languages** — spanning both **dense multi-panel frameworks**
+(`1250-1520px`) and **compact focused component, kernel, and hardware figures**
+(`900-1250px`) — plus a **2x4 contact sheet**
 (`assets/exemplars/inspiration_sheet.png`). Treat them strictly as **open
 composable starting points** — never a closed menu of fixed templates.
 
 - **For the Agent (Calibration Gate)**: When the user provides no reference
   figure, inspect `assets/exemplars/manifest.json` and call `read_file` on the
-  closest exemplar PNG before writing coordinates so proportions, whitespace,
-  typography, and primitive craft are grounded in real pixels.
+  closest exemplar PNG before writing coordinates so scale, font-to-canvas
+  proportion, whitespace, typography, and primitive craft are grounded in real
+  pixels.
 - **For the User (Open Visual Browsing)**: During consultation, share both local
   paths and public GitHub preview URLs so researchers can visually compare
   aesthetic directions even inside text-only CLIs, freely mix axes across
@@ -20,15 +23,17 @@ composable starting points** — never a closed menu of fixed templates.
 
 ### Built-In Exemplars & Public Preview Map
 
-| Local Exemplar Path | Public GitHub Preview URL | Starter Seed | Contrasting Aesthetic & Craft to Study |
-| :--- | :--- | :--- | :--- |
-| `assets/exemplars/inspiration_sheet.png` | *(2x3 contact sheet combining all 6 below)* | All 6 seeds | Fast side-by-side visual overview of contrasting whitespace, color temperature, framing, and primitives |
-| `assets/exemplars/vivid_multipanel.png` | `https://github.com/Will-hxw/drawio-diagram-builder/blob/main/assets/showcase/ccf_adapter_architecture.png` | `vivid_academic` | Multi-panel `(a)-(d)` anatomy, borderless pale slabs, vivid focal fills, crisp `#000` strokes, `zoom_callout_cone`, stacked media, minimal icon key |
-| `assets/exemplars/editorial_pipeline.png` | `https://github.com/Will-hxw/drawio-diagram-builder/blob/main/assets/showcase/rl_training_pipeline.png` | `editorial_warm` | Warm ivory/terracotta vs. cool sky-blue multi-stage RL/SFT storyboard, underlined border-break headers, real prompt/JSON `evidence_card`s |
-| `assets/exemplars/serif_matrix_mechanism.png` | `https://github.com/Will-hxw/drawio-diagram-builder/blob/main/assets/showcase/knowledge_mining_mechanism.png` | `classic_serif_sharp` | Strict `0px` sharp geometry, full `Times New Roman`, grayscale similarity matrices + colorbar, horizontal histogram, 45-deg `hatched_strip`, timeline |
-| `assets/exemplars/editorial_credit_plots.png` | `https://github.com/Will-hxw/drawio-diagram-builder/blob/main/assets/showcase/agentic_credit_assignment.png` | `editorial_narrative` | Dual-hue teal-and-violet editorial cards, top-level `left_bar` serif headers, hollow `block_arrow`s, trajectory `node_chain`s, heatmap, JSD `mini_sparkplot`, tree |
-| `assets/exemplars/isometric_morandi_3d.png` | `https://github.com/Will-hxw/drawio-diagram-builder/blob/main/assets/showcase/isometric_vision_restoration.png` | `isometric_morandi` | Low-saturation Morandi palette, delicate tinted strokes, full serif hierarchy, 3D isometric `tensor_cuboid` prisms/cylinders, `bowtie_adapter`, real photos, community graph & coding tree |
-| `assets/exemplars/clean_systems_swimlane.png` | `https://github.com/Will-hxw/drawio-diagram-builder/blob/main/assets/showcase/disaggregated_llm_serving.png` | `crisp_systems` | `70%+` crisp white canvas, colored dash-dot horizontal swimlanes, 2.5D stacked GPU nodes, Paged KV grids, compute-RDMA overlap Gantt, optimization brackets |
+| Local Exemplar Path | Public GitHub Preview URL | Scope / Scale | Starter Seed | Contrasting Aesthetic & Craft to Study |
+| :--- | :--- | :--- | :--- | :--- |
+| `assets/exemplars/inspiration_sheet.png` | *(2x4 contact sheet combining all 8 below)* | Full & Compact | All seeds | Fast side-by-side overview of contrasting figure scale, whitespace, color, framing, and primitives |
+| `assets/exemplars/vivid_multipanel.png` | `https://github.com/Will-hxw/drawio-diagram-builder/blob/main/assets/showcase/ccf_adapter_architecture.png` | Full (`1250-1520px`) | `vivid_academic` | Multi-panel `(a)-(d)` anatomy, borderless pale slabs, vivid focal fills, crisp `#000` strokes, `zoom_callout_cone`, stacked media, compact icon key |
+| `assets/exemplars/editorial_pipeline.png` | `https://github.com/Will-hxw/drawio-diagram-builder/blob/main/assets/showcase/rl_training_pipeline.png` | Full (`1250-1520px`) | `editorial_warm` | Warm ivory/terracotta vs. cool sky-blue multi-stage RL/SFT storyboard, underlined border-break headers, real prompt/JSON/reward `evidence_card`s |
+| `assets/exemplars/serif_matrix_mechanism.png` | `https://github.com/Will-hxw/drawio-diagram-builder/blob/main/assets/showcase/knowledge_mining_mechanism.png` | Full (`1250-1520px`) | `classic_serif_sharp` | Strict `0px` sharp geometry, full `Times New Roman`, grayscale similarity matrices + colorbar, horizontal histogram, 45-deg `hatched_strip`, timeline |
+| `assets/exemplars/scholarly_serif_glic.png` | `https://github.com/Will-hxw/drawio-diagram-builder/blob/main/assets/showcase/glic_graph_transformer.png` | Compact (`900-1250px`) | `scholarly_minimalist` | Focused 3-column scholarly serif minimalism, vertical dashed splits, stacked fractional dimensions, residual skip loops, embedded local/global micro-graphs |
+| `assets/exemplars/continual_bowtie_iga.png` | `https://github.com/Will-hxw/drawio-diagram-builder/blob/main/assets/showcase/continual_grounding_iga.png` | Full (`1250-1520px`) | `scholarly_minimalist` | Crisp `#000` serif clarity, chevron task timeline with aspect-locked real robotics imagery, color-coded `bowtie_adapter`s, zoomed switch consolidation, compact symbol key |
+| `assets/exemplars/sparse_kernel_single_accent.png` | `https://github.com/Will-hxw/drawio-diagram-builder/blob/main/assets/showcase/sparse_attention_kernel.png` | Compact (`900-1250px`) | `crisp_systems` | Focused neural kernel anatomy: single vibrant mint accent over monochrome baseline, stacked multi-head circle vectors, trapezoid selector, inline score histogram |
+| `assets/exemplars/hardware_block_cxl_pim.png` | `https://github.com/Will-hxw/drawio-diagram-builder/blob/main/assets/showcase/cxl_pim_hardware_arch.png` | Compact (`900-1250px`) | `classic_serif_sharp` | Compact sharp-cornered hardware block diagram, generous high-legibility serif labels, two-tone buffer/compute hierarchy, 3 data/control bus layers + compact bus key |
+| `assets/exemplars/data_engine_radial_hatch.png` | `https://github.com/Will-hxw/drawio-diagram-builder/blob/main/assets/showcase/mineru_data_engine.png` | Full (`1250-1520px`) | `clean_modern` | Modern multimodal data-curation engine: warm radial-glow focal pool, diagonally hatched dataset cards, numbered crimson stage badges, pure-color borderless icons |
 
 ---
 
@@ -58,25 +63,31 @@ fixed reference, act as a sharp **Scientific Visual Director**:
 2. **Expose Visual Inspiration Openly**: Share the local paths
    (`assets/exemplars/inspiration_sheet.png` and the 2-3 most relevant
    exemplars) alongside their public GitHub preview URLs above so the researcher
-   can inspect contrasting aesthetics, mix axes freely (e.g., "Morandi palette
-   from #5 + open minimal framing + serif math"), or drop in their own favorite
-   paper figure.
+   can inspect contrasting aesthetics, mix axes freely (e.g., "scholarly serif
+   clarity from #4 + single-accent kernel focus from #6 + compact 1080px
+   width"), or drop in their own favorite paper figure.
 3. **Align Crisply on High-Leverage Craft Choices** (provide concrete defaults
    so the user can reply "looks great, go" or tweak 1-2 knobs):
-   - **Topology & Narrative Flow**: Macro backbone (`L->R`, `B->T`, dual-branch,
-     macro + zoom panels) and target column aspect ratio.
+   - **Figure Scope, Scale & Topology**: Decide whether the paper calls for a
+     **compact focused component/kernel/hardware figure (`900-1250px` wide)**
+     or a **dense multi-panel main framework (`1250-1520px` wide)** — never
+     oversized `1650px+` canvases with ant text. Pair with macro backbone
+     (`L->R`, `B->T`, dual-branch, macro + zoom) and target column AR.
    - **Palette & Whitespace Mood**: Breathing space (`52-80%` ground), color
-     temperature (Morandi, monochrome + focal accent, dual-hue, soft gradient,
-     vivid focal, or Okabe-Ito color-blind-safe).
-   - **Typography & Panel-Label Convention**: Serif / serif+sans / clean sans /
-     warm narrative; venue panel markers (`Nature a,b` / `Science A,B` /
-     `(a),(b)`).
-   - **Border, Corner & Arrow Style**: Delicate tinted borders vs. hairline ink
-     vs. borderless gradients; `0px` sharp vs. uniform `6-10px` geometric vs.
-     mixed hierarchy; orthogonal vs. curved vs. hollow block arrows.
-   - **Component Visual Encodings**: Identify which concepts become 3D prisms,
-     matrices, trajectory chains, micro-plots, bowties, Paged KV grids, or real
-     experimental media (and ask for local photos/renders if available).
+     temperature (Morandi, monochrome + focal accent, dual-hue, soft gradient
+     or radial glow, vivid focal, or Okabe-Ito color-blind-safe).
+   - **Typography & Panel-Label Convention**: Generous legible typography
+     (`~1.4-2.2%` canvas width: `15-22px` labels, `18-26px` headers, `13-16px`
+     math); serif / serif+sans / clean sans / warm narrative; venue panel
+     markers (`Nature a,b` / `Science A,B` / `(a),(b)`).
+   - **Border, Corner & Arrow Style**: Delicate tinted borders vs. hairline or
+     crisp `#000` ink vs. borderless gradients; `0px` sharp vs. uniform `6-10px`
+     geometric vs. mixed hierarchy; orthogonal vs. curved vs. hollow block
+     arrows.
+   - **Component Visual Encodings**: Identify which concepts become micro-graphs,
+     stacked multi-head vectors, matrices, inline histograms/sparkplots,
+     bowties, switch gates, 3D prisms, diagonally hatched dataset cards, or
+     real experimental media (and ask for local photos/renders if available).
    - **Optional Paper-Wide Style Lock**: If this is part of a multi-figure paper
      (`Fig. 1-N`), offer to lock a reusable 5-key style contract across figures.
 
@@ -96,13 +107,20 @@ fixed reference, act as a sharp **Scientific Visual Director**:
 
 ---
 
-## 4. Tier 1 — Built-In Duotone Academic Icon Library (80 Icons)
+## 4. Tier 1 — Built-In Academic Icon Library (80 Icons)
 
 All **80** icons in `assets/icons/<id>.svg` (`assets/icons/manifest.json`,
-`version: "2.1.0"`) use a unified `24x24` `viewBox` (`stroke-width="1.75"`,
-round caps/joins, `2px` safe margin, `< 1.5 KB`, zero `<text>`, zero URLs).
-Mount directly on corners/edges (zero white-circle cages). `color=None` keeps
-native multi-tone colors; `color="#RRGGBB"` selectively tints `data-tint` paths.
+`version: "2.1.0"`) use a unified `24x24` `viewBox` (`2px` safe margin,
+`< 1.5 KB`, zero `<text>`, zero URLs) with a strict two-family visual grammar:
+- **Pictorial Icons** (status, reward, modality, agent, hardware, robotics):
+  clean **pure-color borderless flat/multi-tone silhouettes** — **zero thick
+  dark `#1E293B` cartoon sticker outlines** and zero white-circle cages.
+- **Mathematical & Circuit Operators** (`op-*`, `pos-sinusoid`,
+  `bowtie-adapter`, `switch-gate`): crisp **pure `#000000` line-art** reserved
+  strictly for symbolic/circuit glyphs.
+
+Mount directly on corners/edges. `color=None` keeps native pure-color or
+pure-ink styling; `color="#RRGGBB"` selectively tints `data-tint` paths.
 
 All 80 exact IDs verified 80/80 against `assets/icons/manifest.json`:
 
@@ -123,16 +141,19 @@ than bloating the built-in pack):
 
 ---
 
-## 5. Tier 2 — Custom 24x24 Duotone Inline SVG Spec
+## 5. Tier 2 — Custom 24x24 Pure-Color / Pure-Ink Inline SVG Spec
 
 When a niche symbol is outside the 80 built-in icons, synthesize a clean inline
-SVG and embed via `d.svg_inline(...)`:
+SVG matching our two-family icon grammar — **pure-color borderless flat/multi-tone
+silhouettes** for pictorial concepts (zero dark `#1E293B` sticker outlines), or
+crisp **pure `#000000` line-art** strictly for math/circuit operators — and
+embed via `d.svg_inline(...)`:
 
 ```xml
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-     stroke-linecap="round" stroke-linejoin="round">
-  <rect x="4" y="4" width="16" height="16" rx="3" fill="#DBEAFE" stroke="#1E293B" stroke-width="1.75" data-tint="fill"/>
-  <path d="M8 12h8M12 8v8" stroke="#2563EB" stroke-width="1.75" data-tint="stroke"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <rect x="4" y="4" width="16" height="16" rx="3.5" fill="#2563EB" data-tint="fill"/>
+  <rect x="12" y="4" width="8" height="16" rx="2" fill="#000000" fill-opacity="0.12"/>
+  <path d="M8.5 12h7M12 8.5v7" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
 </svg>
 ```
 

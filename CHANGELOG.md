@@ -30,12 +30,15 @@ rendering).
     `ccfa-visual-grammar.md`, `drawio-kit-api.md`,
     `visual-critic-harness.md`, and `intake-and-assets.md`.
 - **Open Built-In Visual Exemplar Library & Contact Sheet (`skills/drawio-diagram-builder/assets/exemplars/`)**:
-  - **6 contrasting high-resolution visual exemplars** (`vivid_multipanel.png`,
+  - **8 contrasting high-resolution visual exemplars** (`vivid_multipanel.png`,
     `editorial_pipeline.png`, `serif_matrix_mechanism.png`,
-    `editorial_credit_plots.png`, `isometric_morandi_3d.png`,
-    `clean_systems_swimlane.png`) paired with a **`2x3` Visual Inspiration
-    Contact Sheet** (`inspiration_sheet.png`) and pure-English `manifest.json`,
-    framed strictly as open composable starting points rather than fixed presets.
+    `scholarly_serif_glic.png`, `continual_bowtie_iga.png`,
+    `sparse_kernel_single_accent.png`, `hardware_block_cxl_pim.png`,
+    `data_engine_radial_hatch.png`) spanning both full-width framework overviews
+    and compact focused component, kernel, and hardware figures, paired with a
+    **`2x4` Visual Inspiration Contact Sheet** (`inspiration_sheet.png`) and
+    pure-English `manifest.json` (`version: 2.2.0`), framed strictly as open
+    composable starting points rather than fixed presets.
 - **Composable Parametric Vector Engine (`scripts/drawio_kit.py`)**:
   - Pure Python 3.8+ standard library (zero pip dependencies) compiling to
     100% native diagrams.net `.drawio` XML.
@@ -65,13 +68,16 @@ rendering).
     edge labels (`labelBackgroundColor=none`), direct-mounted uncircled icon
     badges, and spatial layout helpers (`NodeRef`, `fit_zone`, `align_row`,
     `align_col`, `auto_spread_ports`).
-- **80 Multi-Tone Academic SVG Micro-Icons & Brand Identity**:
-  - Handcrafted **80-icon** (`version: 2.1.0`) `24x24` duotone academic flat
-    SVG library across six categories (`status`, `math`, `modality`, `agent`,
-    `hardware`, `robotics`) in `skills/drawio-diagram-builder/assets/icons/`
-    (`manifest.json`, `< 1.5 KB` each, `stroke-width="1.75"`, native multi-tone
-    defaults + selective `data-tint="fill"|"stroke"|"both"` recoloring, zero
-    `<text>`, zero white-circle cages).
+- **80 Borderless Pure-Color & Pure-Ink Academic SVG Micro-Icons & Brand Identity**:
+  - Handcrafted **80-icon** (`version: 2.1.0`) `24x24` academic SVG library
+    across six categories (`status`, `math`, `modality`, `agent`, `hardware`,
+    `robotics`) in `skills/drawio-diagram-builder/assets/icons/`
+    (`manifest.json`, `< 1.5 KB` each) — pairing **borderless pure-color
+    flat/multi-tone silhouettes** for pictorial icons (zero dark cartoon
+    sticker outlines) with **crisp pure-ink `#000000` line-art** strictly for
+    mathematical and circuit operators, selective
+    `data-tint="fill"|"stroke"|"both"` recoloring, zero `<text>`, and zero
+    white-circle cages.
   - Custom geometric vector brand emblem in `assets/brand/logo.svg`.
 - **Zero-Dep Dual-Tier Offline Renderer (`scripts/render_drawio.py`)**:
   - Tier 1: Auto-discovers local `draw.io` Desktop CLI (Windows Registry,
@@ -91,15 +97,18 @@ rendering).
     update checker (`6h` TTL, `2h` offline backoff, dirty-git dev-repo guard,
     `DRAWIO_SKILL_NO_AUTO_UPDATE=1` opt-out) and native Desktop / origin-checked
     browser preview.
-- **7 Canonical Editable Examples, 8 Showcase Assets & Actions v7 Cross-OS CI**:
-  - **7 canonical editable `.drawio` files** in `examples/`:
+- **9 Canonical Editable Examples, 10 Showcase Assets & Actions v7 Cross-OS CI**:
+  - **9 canonical editable `.drawio` files** in `examples/` (`8` showcase
+    research figures plus `skill_architecture.drawio`):
     `ccf_adapter_architecture.drawio`, `rl_training_pipeline.drawio`,
-    `knowledge_mining_mechanism.drawio`, `agentic_credit_assignment.drawio`,
-    `isometric_vision_restoration.drawio`, `disaggregated_llm_serving.drawio`,
-    and `skill_architecture.drawio`.
-  - **8 showcase PNGs** in `assets/showcase/` covering all six contrasting
-    research figures, the end-to-end `architecture.png` workflow diagram, and
-    `comparison_before_after.png`.
+    `knowledge_mining_mechanism.drawio`, `glic_graph_transformer.drawio`,
+    `continual_grounding_iga.drawio`, `sparse_attention_kernel.drawio`,
+    `cxl_pim_hardware_arch.drawio`, `mineru_data_engine.drawio`, and
+    `skill_architecture.drawio`.
+  - **10 showcase PNGs** in `assets/showcase/` covering all eight contrasting
+    research figures (spanning both full-width frameworks and compact focused
+    component, kernel, and hardware architectures), the end-to-end
+    `architecture.png` workflow diagram, and `comparison_before_after.png`.
   - Zero-dependency stdlib `unittest` suite (`tests/test_suite.py`) and
     cross-OS GitHub Actions workflow (`.github/workflows/ci.yml`) running
     `actions/checkout@v7` and `actions/setup-python@v7` on `ubuntu-latest` and

@@ -24,14 +24,25 @@ Every high-taste scientific figure obeys four discipline-agnostic laws:
    roles (or monochrome + 1 focal accent). Never rely on red-vs-green alone —
    pair color with line style (solid vs. dashed), icon, shape, or luminance
    contrast; use `OKABE_ITO_PALETTE` whenever strict color-blind safety is needed.
-4. **Publication Scale & Direct Labeling**: Anchor layout to journal column
-   budgets (`Nature/IEEE` single column `89 mm` -> `AR 0.85-1.25`; 1.5-col
-   `120-136 mm` -> `AR 1.40-1.75`; double column `182-184 mm` -> `AR 1.80-2.55`;
-   never `> 3.2` ant-text strips). Match panel labels to venue convention
-   (`Nature` lowercase bold `a, b`; `Science` uppercase bold `A, B`; CS/IEEE
-   `(a), (b)`). On `1460-1700px` canvases, keep labels legible at print scale
-   (`L1 18px`, `L2 14-15px`, `L3 12-13px`, `L4 11-11.5px`; hard floor `10.5px`)
-   and label streams directly rather than forcing lookup-table legends.
+4. **Figure-Scale Adaptation, Font-to-Canvas Scale Law & Direct Labeling**:
+   Not every paper figure is a 100-box full-width architecture — many iconic
+   top-venue figures are **compact, focused single-column or half-page
+   component, kernel, or hardware block diagrams** (e.g.,
+   `scholarly_serif_glic.png`, `sparse_kernel_single_accent.png`,
+   `hardware_block_cxl_pim.png`). Anchor layout to journal column budgets
+   (`Nature/IEEE` single column `89 mm` -> `AR 0.85-1.25`; 1.5-col `120-136 mm`
+   -> `AR 1.40-1.75`; double column `182-184 mm` -> `AR 1.80-2.55`; never
+   `> 3.2` ant-text strips) and venue panel markers (`Nature` lowercase bold
+   `a, b`; `Science` uppercase bold `A, B`; CS/IEEE `(a), (b)`).
+   - **Hard Font-to-Canvas Scale Law**: Match canvas width tightly to figure
+     scope — **compact local/component/kernel/hardware figures `900-1250px`
+     wide**; **dense multi-panel main frameworks `1250-1520px` wide** (never
+     bloated `1650px+` canvases with `10-12px` ant text). Size typography
+     generously at **`~1.4%-2.2%` of canvas width** (`15-22px` module labels,
+     `18-26px` panel headers, `13-16px` math/annotations) hugged snugly by
+     compact boxes, keeping every scale equally dense, crisp, and tight with
+     zero hollow padding. Label streams directly rather than forcing
+     lookup-table legends.
 
 ---
 
@@ -42,13 +53,13 @@ Instead of picking a canned skin, compose each figure freely across these
 
 | Design Axis | Composable Publication Spectrum (Mix Freely per Paper) | Craft Guidance |
 | :--- | :--- | :--- |
-| **1. Canvas Breathing Space** | Open crisp `#FFFFFF` (`65-82%` ground) · Warm paper `#FBF7F3` · Ultra-pale borderless slabs (`52-65%` white) | Target `52-80%` crisp ground (unless large real photos dominate). Never choke the canvas (`< 42%` ground) with wall-to-wall tinted boxes and 5-color rainbow soup. |
-| **2. Color Temperature & Saturation** | **Morandi low-saturation** (`SatMean 12-22%`) · **Monochrome + single focal accent** (DeepSeek / Anthropic) · **Dual-hue narrative** (emerald vs. violet, teal vs. plum) · **Soft fade-to-white gradients** (`gradient_color="white"`) · **Vivid focal fills** on pale slabs · **Okabe-Ito** color-blind-safe | Match saturation to narrative density: vivid focal blocks work only when surrounded by ample white ground and borderless pale slabs; systems and theory shine with monochrome + 1 innovation hue. |
-| **3. Typography & Weight Hierarchy** | **Full scholarly serif** (`Times New Roman`) · **Serif headers + clean sans body** · **Humanist sans** (`Trebuchet MS`, `Helvetica`, `Arial`) · **Warm narrative** · **Monospace code accents** | Use **natural Regular-vs-Bold contrast** — reserve Bold for headers and key anchors; never shout all-bold across every sub-label. Render all math, Greek, vectors, and loss symbols in genuine `Times New Roman` via `math_label()`. |
-| **4. Stroke, Surface & Elevation** | **Delicate `1.0-1.3px` tinted borders** (20-30% darker than fill) · **Hairline `#000000`/`#2D3748` (`1.0-1.25px`)** · **Crisp `#000000` (`1.5-1.8px`)** · **Borderless fade-to-white gradient cards** · **Subtle soft card elevation** (`soft_shadow=True`) · **45-deg hatching & ghost opacity** | **Never force heavy `1.8px #000000` cages on every diagram.** Tinted hairline borders, borderless soft gradients, and low-opacity card elevation produce editorial polish without visual heaviness. Ban harsh default `shadow=1` drop shadows. |
-| **5. Corner & Functional Geometry** | **Strict `0px` sharp** (matrices, formal math, hardware tiers) · **Clean uniform `6-10px` geometric** (*Attention Is All You Need* / DeepMind / Anthropic) · **Deliberate hierarchy** (`0px` sharp vs. `14-18px` apple vs. `50%` pill) + **functional silhouettes** | Encode computation directly in shape: trapezoids = encode/decode projections (`trapezoid_codec`); bowties = LoRA/low-rank adapters (`bowtie_adapter`); chevrons = continual task flows (`chevron_step`); 3D cuboids/cylinders/prisms = tensors/modules (`tensor_cuboid`). |
-| **6. Container & Framing Language** | **Open canvas (zero outer cages)** · **Single vertical dashed `divider_line`s** · **Borderless pale `backing_slab`s** · **Solid `pill_banner` headers** · **Top-level `left_bar` serif headers** · **Colored dash-dot swimlanes + optimization brackets** · **Dashed `zoom_callout_cone`s** | Retire the cookie-cutter "(a)(b)(c)(d) gray dashed pastel box" habit. Choose the lightest container that clarifies boundaries; reserve `left_bar` for top-level zone headers only (never arbitrary per-card UI accent bars). |
-| **7. Arrow Grammar & Visual Encodings** | **Orthogonal crisp lines** · **Smooth semantic curves** · **Hollow/tinted macro `block_arrow`s** · **Residual bypass rails** (`residual_skip`) · **High-density scientific primitives** (`< 45%` plain text rectangles) | Keep plain text boxes strictly `< 45%` of visual elements. Translate algorithms into matrices (`attention_mask_grid`), sparkplots (`mini_sparkplot`), trajectory chains (`node_chain`), 3D cuboids/prisms, similarity graphs, coding trees, bowties, Paged KV grids, or real media. |
+| **1. Figure Scope & Breathing Space** | **Compact focused** (`900-1250px`: component, kernel, hardware) vs. **dense multi-panel** (`1250-1520px`) · Open `#FFFFFF` (`65-82%` ground) · Warm paper `#FBF7F3` · Pale slabs (`52-65%` white) | Never bloat canvases past `1520px` or pad compact figures into oversized rectangles. Target `52-80%` crisp ground with tight, high-craft packing at every scale — zero hollow voids or wall-to-wall candy soup. |
+| **2. Color Temperature & Saturation** | **Morandi low-saturation** (`SatMean 12-22%`) · **Monochrome + single focal accent** (DeepSeek / Anthropic) · **Dual-hue narrative** · **Soft gradients & warm radial focal glows** · **Vivid focal fills** on pale slabs · **Okabe-Ito** | Match saturation to narrative density: vivid focal blocks or radial glows work when framed by ample crisp ground; kernels and hardware shine with monochrome + 1-2 crisp role hues. Never ship washed-out pale Tailwind/SaaS pastel boxes as "minimalism". |
+| **3. Typography, Scale & Weight** | **Full scholarly serif** (`Times New Roman`) · **Serif headers + clean sans body** · **Humanist sans** (`Trebuchet MS`, `Helvetica`, `Arial`) · **Warm narrative** · **Monospace code accents** | Obey the **Font-to-Canvas Scale Law** (`~1.4-2.2%` canvas width: `15-22px` labels, `18-26px` headers, `13-16px` math/annotations). Use natural Regular-vs-Bold contrast (never all-bold everywhere) and genuine `Times New Roman` math via `math_label()`. |
+| **4. Stroke, Surface & Elevation** | **Delicate `1.0-1.3px` tinted borders** (20-30% darker than fill) · **Hairline `#000000`/`#2D3748` (`1.0-1.25px`)** · **Crisp `#000000` (`1.5-1.8px`)** · **Borderless fade-to-white gradients & radial glows** · **Subtle soft elevation** (`soft_shadow=True`) · **45-deg hatching** | **Never force heavy `1.8px #000000` cages on every diagram.** Pair high-contrast crisp ink with sharp/scholarly figures and delicate tinted borders or soft elevation with editorial figures. Ban harsh default `shadow=1` drop shadows. |
+| **5. Corner & Functional Geometry** | **Strict `0px` sharp** (matrices, formal math, hardware blocks) · **Clean uniform `6-10px` geometric** (*Attention Is All You Need* / DeepMind / Anthropic) · **Deliberate hierarchy** (`0px` sharp vs. `14-18px` apple vs. `50%` pill) + **functional silhouettes** | Encode computation directly in shape: trapezoids = encode/decode projections (`trapezoid_codec`); bowties = LoRA/low-rank adapters (`bowtie_adapter`); chevrons = continual task flows (`chevron_step`); 3D cuboids/cylinders/prisms = tensors/modules (`tensor_cuboid`). |
+| **6. Container & Framing Language** | **Open canvas (zero outer cages)** · **Single vertical dashed `divider_line`s** · **Borderless pale `backing_slab`s** · **Solid `pill_banner` / numbered stage headers** · **Top-level `left_bar` serif headers** · **Colored dash-dot swimlanes** · **Dashed `zoom_callout_cone`s** | Retire the cookie-cutter "(a)(b)(c)(d) gray dashed pastel box" habit. Choose the lightest container that clarifies boundaries; reserve `left_bar` for top-level zone headers only (never arbitrary per-card UI accent bars). |
+| **7. Arrow Grammar & Visual Encodings** | **Orthogonal crisp lines** · **Smooth semantic curves** · **Hollow/tinted macro `block_arrow`s** · **Residual bypass rails** (`residual_skip`) · **High-density scientific primitives** (`< 45%` plain text rectangles) | Keep plain text boxes strictly `< 45%` of visual elements. Translate algorithms into matrices (`attention_mask_grid`), sparkplots/histograms, micro-graphs, stacked multi-head vectors, switch gates, 3D cuboids/prisms, bowties, diagonally hatched dataset cards, or real media. |
 
 ---
 
@@ -58,36 +69,48 @@ High taste means distinguishing **universal visual defects** from **legitimate
 editorial variety**:
 
 ### Universal Hard Vetoes (Apply to Every Discipline & Style)
-- **Zero Two-Tier SaaS Subtitle Cards**: Never stack a big bold heading over a
-  tiny muted subtitle inside every module box; use clean, compact single-tier
-  labels hugged snugly by their boxes (zero hollow desert rectangles).
-- **Zero Figure-Level Top Banner Titles**: The title lives in LaTeX `Figure N:`.
-  Use only clean sub-panel markers (`a, b` / `A, B` / `(a), (b)`) or stage tags.
-- **Zero Arrow Legends**: Never draw a legend explaining line styles (`-> Sync`,
-  `--> Async`, `-> Control`). Make flow semantics clear via layout, color, and
-  transparent inline labels.
+- **Zero Ant-Text on Bloated Canvases**: Never place `10-12px` text inside
+  bloated `1650px+` canvases or oversized hollow boxes. Enforce `900-1250px`
+  (compact) or `1250-1520px` (multi-panel) with `15-22px` labels (`~1.4-2.2%`
+  of canvas width) hugged snugly by compact boxes.
+- **Zero Two-Tier SaaS Subtitle Cards (Zero Tolerance)**: Never stack a bold
+  title above a regular/muted subtitle inside module boxes — catch even subtle
+  regressions (`<b>Grounded Answer</b><br/>Faithfulness >= 96%` or
+  `<b>Intent & Topology</b><br/>Alignment`). Use compact single-tier labels.
+- **Zero Pale AI-SaaS Dashboard Clones**: Explicitly reject washed-out pale
+  Tailwind/SaaS pastel boxes (`#DBEAFE`/`#D1FAE5`/`#FFEDD5` with faint strokes
+  and giant empty margins) masquerading as "minimalism", as well as choked
+  5-color candy-soup clones or `> 45%` text-box flowcharts.
+- **Zero Figure-Level Top Banner Titles & Zero Software Arrow Legends**: The
+  title belongs in LaTeX `Figure N:` (use clean sub-panel markers `a, b` /
+  `A, B` / `(a), (b)` or stage tags). Never add generic software arrow legends
+  (`-> Sync`, `--> Async`, `-> Data Path`).
 - **Zero White-Box Edge Cutouts & Zero Arrow-Over-Text / Arrow-Through-Box**:
   Always set `labelBackgroundColor=none` with perpendicular `label_offset`. Keep
   every shaft and arrowhead clear of all text, pills, and unrelated boxes, and
   verify causal arrowhead orientation end-to-end.
-- **Zero Choked Candy-Soup Clones & Zero Text-Box Flowchart Disease**: Never
-  stamp the same 5 high-saturation colors onto unrelated domains or fill `> 45%`
-  of a figure with uniform text-plus-sticker rectangles.
-- **Direct-Mounted Icons**: Mount 24x24 duotone icons directly on corners/edges
-  with zero stiff white-circle cages.
+- **Pure-Color Borderless Pictorial Icons vs. Pure-Ink Math Glyphs**: Use clean
+  **pure-color borderless flat/multi-tone silhouettes** for pictorial icons
+  (status, reward, modality, agent, hardware, robotics — zero thick dark
+  `#1E293B` cartoon sticker outlines and zero white-circle cages); reserve
+  crisp pure `#000000` line-art strictly for math/circuit operators (`op-*`,
+  `pos-sinusoid`, `bowtie-adapter`, `switch-gate`).
 
 ### Explicitly Celebrated Publication Craft (Never Penalize)
-- Delicate `1.0-1.3px` tinted borders and zero-black editorial palettes.
+- Delicate `1.0-1.3px` tinted borders and zero-black editorial palettes (when
+  paired with generous `15-22px` legible text and tight box fit — never pale
+  washed-out SaaS cards).
 - Restrained Morandi, DeepMind, Anthropic, and *Attention Is All You Need*
   minimalism with `65-84%` crisp white ground.
 - Clean uniform `6-10px` geometric corners when consistent across the figure.
 - Subtle low-opacity card elevation (`soft_shadow=True`), borderless fade-to-white
-  gradients, and top-level `left_bar` serif section headers.
+  gradients, warm radial focal glows, diagonally hatched dataset cards, and
+  top-level `left_bar` serif section headers.
 - Natural Regular-vs-Bold typographic contrast (Regular body labels with Bold
   panel headers or key anchors).
-- Compact symbol-only legends (`<= 6-8%` canvas height/area, borderless
-  `inline_key` or crisp thin corner box) when clarifying `>= 3` genuinely
-  non-obvious shapes, hatchings, or glyphs.
+- Compact symbol/bus keys (`<= 6-8%` canvas height/area, borderless `inline_key`
+  or crisp thin corner box) when clarifying `>= 3` genuinely non-obvious shapes,
+  hatchings, glyphs, or physical hardware bus protocols.
 
 ---
 
@@ -113,7 +136,7 @@ to accelerate setup — override any axis freely via `theme_overrides`:
   accessibility.
 - **Free Axis Composition (`theme_overrides`)**: Mix any seed with custom axes:
   ```python
-  d = Diagram(width=1560, height=760, profile="scholarly_minimalist", theme_overrides={
+  d = Diagram(width=1240, height=600, profile="scholarly_minimalist", theme_overrides={
       "font_family": "Helvetica, Arial", "corner_mode": "geometric", "arc_size": 8,
       "stroke_color": "#334155", "stroke_width": 1.15, "default_bold": False,
   })

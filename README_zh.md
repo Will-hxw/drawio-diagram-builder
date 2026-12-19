@@ -98,7 +98,7 @@ npx skills add Will-hxw/drawio-diagram-builder
 
 ## 作品展示
 
-优秀的科研视觉设计 **从不受限于固定数量的风格预设**，而是依据每篇论文的学科语境与核心论点，在 **字体层级、色彩明度、线宽描边、容器框架与领域原语** 等维度之间 **自由组合**。以下 **六幅视觉气质迥异的作品** 横跨计算机视觉、大模型后训练、持续学习、智能体强化学习、具身机器人与分布式推理系统。点击任意 `.drawio` 源文件链接，即可在 draw.io 中原生打开并编辑每一处模块、矩阵单元、数学公式与连接路径。
+优秀的科研视觉设计 **从不受限于固定数量的风格预设**，而是依据每篇论文的学科语境与叙事尺度，在 **全景式方法总览图与紧凑聚焦的局部组件、核心算子及硬件架构图** 之间 **自由组合字体层级、色彩明度、线宽描边、容器框架与领域原语**。以下 **八幅视觉气质与版面尺度迥异的作品** 横跨多模态视觉、大模型后训练、持续学习、图神经网络压缩、稀疏注意力算子、存算分离硬件架构与大规模数据治理。点击任意 `.drawio` 源文件链接，即可在 draw.io 中原生打开并编辑每一处模块、矩阵单元、数学公式与连接路径。
 
 ### 多面板跨模态适配器架构
 
@@ -121,26 +121,40 @@ npx skills add Will-hxw/drawio-diagram-builder
 
 <img src="./assets/showcase/knowledge_mining_mechanism.png" width="100%" alt="持续知识挖掘与提示学习机制" />
 
-### 决策对齐智能体强化学习与分层信用分配
+### 图特征聚合变换器架构
 
-以 **青绿与淡紫双色调编辑卡片** 构建高密度智能体强化学习框架，集成 **师生交互轨迹链**、**跨轨迹对齐热力矩阵**、**连续 JSD 决策区间划分曲线** 以及 **半马尔可夫回合分层树**。
-[下载 `.drawio` 源文件](./examples/agentic_credit_assignment.drawio)
+以 **紧凑的纯衬线极简学术风格** 刻画图像压缩变换器，借助 **垂直长虚线分栏** 与 **堆叠分式特征维度标注**，利落呈现 **残差跳跃连接环路**、熵编码码流链路以及 **内嵌局部与全局关系微图**。
+[下载 `.drawio` 源文件](./examples/glic_graph_transformer.drawio)
 
-<img src="./assets/showcase/agentic_credit_assignment.png" width="100%" alt="决策对齐智能体强化学习与分层信用分配" />
+<img src="./assets/showcase/glic_graph_transformer.png" width="100%" alt="图特征聚合变换器架构" />
 
-### 3D 感知具身场景恢复与结构熵路由
+### 持续多模态定位与组内巩固架构
 
-在 **低饱和莫兰迪色调** 与 **纯衬线文字层级** 下，融汇 **3D 等轴测编解码棱柱**、**水平圆柱恢复模块**、**低秩蝴蝶结适配结构**、**锁定原始比例的多视角相机与 3D 点云真实观测**，以及 **特征相似度图与二维结构熵编码树演化过程**。
-[下载 `.drawio` 源文件](./examples/isometric_vision_restoration.drawio)
+以 **锐利纯黑衬线线稿** 呈现持续多模态定位与巩固流程，串联 **嵌入锁定比例真实图像与精准检测框的燕尾任务时间轴**、色彩分明的 **冻结与可训练蝴蝶结适配器演进序列**，以及 **虚线放大的组内巩固切换视图**。
+[下载 `.drawio` 源文件](./examples/continual_grounding_iga.drawio)
 
-<img src="./assets/showcase/isometric_vision_restoration.png" width="100%" alt="3D 感知具身场景恢复与结构熵路由" />
+<img src="./assets/showcase/continual_grounding_iga.png" width="100%" alt="持续多模态定位与组内巩固架构" />
 
-### 以 KVCache 为中心的分离式大模型推理系统
+### 稀疏注意力与闪电索引算子内核
 
-以 **通透克制的系统架构语言** 刻画分布式推理拓扑，清晰呈现 **三色点划线功能泳道**、**2.5D 堆叠 GPU 节点**、**分页 KV 页表矩阵**、**计算与 RDMA 通信重叠甘特图**、**块稀疏解码掩码** 及右侧 **目标优化括号**。
-[下载 `.drawio` 源文件](./examples/disaggregated_llm_serving.drawio)
+聚焦 **单个核心神经网络算子的内部解剖**，在 **纯净黑白基线路径** 之上以 **单一高饱和创新强调色** 突出稀疏索引分支，清晰整合 **堆叠多头潜在向量序列**、旋转位置编码路径与 **内联得分分布直方图**。
+[下载 `.drawio` 源文件](./examples/sparse_attention_kernel.drawio)
 
-<img src="./assets/showcase/disaggregated_llm_serving.png" width="100%" alt="以 KVCache 为中心的分离式大模型推理系统" />
+<img src="./assets/showcase/sparse_attention_kernel.png" width="100%" alt="稀疏注意力与闪电索引算子内核" />
+
+### CXL-PIM 存算分离硬件架构
+
+以 **紧凑利落的直角硬件框图语言** 勾勒存算分离内存架构，通过 **高辨识度大号衬线标注**、**缓冲与计算双色调层级划分**、阵列化近存通道以及 **三条清晰分层的跨设备数据、片内数据与控制总线** 实现极高可读性。
+[下载 `.drawio` 源文件](./examples/cxl_pim_hardware_arch.drawio)
+
+<img src="./assets/showcase/cxl_pim_hardware_arch.png" width="100%" alt="CXL-PIM 存算分离硬件架构" />
+
+### 多阶段多模态数据治理引擎
+
+刻画 **现代多阶段多模态数据治理引擎**，以 **暖色径向光晕聚焦中央数据池**，有机融合 **斜纹填充数据集卡片**、**醒目编号阶段标题**、指标驱动的难例筛选回路以及 **无黑边纯色扁平图标**。
+[下载 `.drawio` 源文件](./examples/mineru_data_engine.drawio)
+
+<img src="./assets/showcase/mineru_data_engine.png" width="100%" alt="多阶段多模态数据治理引擎" />
 
 ---
 

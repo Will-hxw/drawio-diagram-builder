@@ -25,38 +25,45 @@ Top-venue aesthetics **never fit into a fixed set of rigid presets** (not 5, not
 6, not 10). Compose every figure situationally from independent visual design
 axes (`references/ccfa-visual-grammar.md`):
 
-- **Canvas Breathing Space & Color Strategy**: Keep `52-80%` crisp white or
-  warm-paper ground (never choked 5-color candy soup). Match palette to the
-  claim — low-saturation Morandi, monochrome + single focal accent, dual-hue
-  narrative, soft fade-to-white gradients, vivid focal fills on pale slabs, or
-  Okabe-Ito color-blind-safe encoding.
-- **Typography & Natural Weight Hierarchy**: Choose the paper's voice — full
-  serif (`Times New Roman`), serif headers + clean sans body, humanist sans,
-  warm narrative, or monospace tech accents. Use natural Regular-vs-Bold
-  contrast (never shouting all-bold everywhere) and render all math in genuine
-  `Times New Roman` (`math_label()`).
-- **Stroke, Surface, Corner & Framing Grammar**: Never force heavy `1.8px #000`
-  cages or generic dashed boxes on every diagram. Mix delicate `1.0-1.3px`
-  tinted borders, hairline academic ink, borderless fade-to-white gradients, and
-  subtle soft card elevation; choose `0px` sharp, clean uniform `6-10px`
-  geometric rounding, or deliberate `sharp`/`apple`/`pill` hierarchy; frame with
-  open whitespace, vertical `divider_line`s, pale slabs, `pill_banner`s,
-  top-level `left_bar` serif headers, or colored dash-dot swimlanes.
-- **High-Density Scientific Encodings (`< 45%` Plain Boxes)**: Replace empty
-  text rectangles with real encodings — similarity/mask matrices, inline
-  sparkplots, trajectory chains, 3D cuboids/cylinders/prisms, bowtie adapters,
-  chevrons, similarity graphs, coding trees, Paged KV grids, or real media.
-- **Open Inspiration Anchors**: Treat the 6 built-in exemplars + 2x3
-  `inspiration_sheet.png` in `assets/exemplars/` and the 8 Starter Seeds in
-  `drawio_kit.py` strictly as composable starting points, never closed skins.
-  When no user reference is supplied, inspect the closest exemplar via
-  `read_file` before writing coordinates.
-- **Universal Anti-Slop Invariants**: Zero two-tier SaaS subtitle cards inside
-  modules; zero figure-level top banner titles; zero arrow legends; zero
-  white-box edge-label cutouts (`labelBackgroundColor=none` + offset); zero
-  arrow-over-text or arrow-through-box/pill; zero inverted causal arrows;
-  direct-mounted duotone icons (no white-circle cages); compact `< 8%`
-  symbol-only keys only when non-obvious shapes/textures/glyphs truly need them.
+- **Figure Scale, Scope & Palette**: Match canvas width to scope — **compact
+  local/component/kernel/hardware figures `900-1250px` wide**
+  (`scholarly_serif_glic.png`, `sparse_kernel_single_accent.png`,
+  `hardware_block_cxl_pim.png`) vs. **dense multi-panel frameworks `1250-1520px`
+  wide** (never bloated `1650px+` canvases). Keep every scale equally dense and
+  tight (`52-80%` open ground; zero hollow padding) with claim-matched palettes
+  (Morandi, monochrome + single accent, dual-hue, soft gradients/radial glows,
+  vivid focal fills, or Okabe-Ito).
+- **Hard Font-to-Canvas Scale Law & Typography**: Size text at **`~1.4-2.2%` of
+  canvas width** (`15-22px` module labels, `18-26px` panel headers, `13-16px`
+  math/annotations) hugged snugly by compact boxes — never `10-12px` ant text in
+  oversized canvases. Match voice (serif `Times New Roman`, serif+sans, humanist
+  sans, monospace) with natural Regular-vs-Bold contrast and genuine TNR math
+  (`math_label()`).
+- **Stroke, Surface, Corner & Framing Grammar**: Mix delicate `1.0-1.3px` tinted
+  borders, hairline ink, crisp `#000`, radial glows, diagonally hatched cards,
+  and subtle soft elevation (never force heavy `1.8px #000` cages everywhere).
+  Choose `0px` sharp, uniform `6-10px` geometric, or deliberate hierarchy; frame
+  via open whitespace, `divider_line`s, pale slabs, `pill_banner`s, `left_bar`
+  headers, or dash-dot swimlanes.
+- **High-Density Encodings (`< 45%` Plain Boxes)**: Use real encodings —
+  matrices, sparkplots, histograms, micro-graphs, stacked vectors, 3D
+  cuboids/prisms, bowties, switch gates, chevrons, hatched cards, or real media.
+- **Open Inspiration Anchors**: Treat the **8 built-in exemplars + 2x4
+  `inspiration_sheet.png`** in `assets/exemplars/` (full frameworks + compact
+  component/kernel/hardware figures) and 8 Starter Seeds in `drawio_kit.py` as
+  open starting points. Without a user reference, inspect the closest exemplar
+  via `read_file` before coding.
+- **Universal Anti-Slop Invariants**: **Zero two-tier subtitle boxes** inside
+  modules (catch even subtle bold+regular stacks like
+  `<b>Grounded Answer</b><br/>Faithfulness >= 96%` or
+  `<b>Intent & Topology</b><br/>Alignment`); **zero pale AI-SaaS clones**
+  (washed-out `#DBEAFE`/`#D1FAE5`/`#FFEDD5` boxes with faint strokes and giant
+  margins posing as minimalism); zero top banners, software arrow legends,
+  white-box edge cutouts (`labelBackgroundColor=none` + offset), arrow-over-text,
+  arrow-through-box/pill, or inverted arrows; direct-mounted **pure-color
+  borderless pictorial icons** (zero `#1E293B` sticker outlines or white cages;
+  pure `#000000` line-art strictly for math/circuit operators); `< 8%` symbol/bus
+  keys only when needed.
 
 ## Exact Replica Mode (100% Reference Fidelity)
 
@@ -92,19 +99,16 @@ background piggyback in `render_drawio.py` / `drawio_kit.py`; fail-open `exit 0`
 - **Mode B — Interactive Aesthetic Consultation (1-2 Crisp Turns)**: When
   creating an original figure without a fixed reference, act as a sharp
   **Scientific Visual Director** (`references/intake-and-assets.md`):
-  1. Propose a tailored visual direction grounded in the paper's core claim and
-     information density.
+  1. Propose a tailored visual direction grounded in the paper's core claim.
   2. **Openly expose visual inspiration**: share clickable local paths
      (`assets/exemplars/inspiration_sheet.png` + individual exemplars) AND
      public GitHub preview URLs
      (`https://github.com/Will-hxw/drawio-diagram-builder/blob/main/assets/showcase/<name>.png`)
-     so the researcher can visually compare contrasting styles, freely mix axes,
-     or send their own favorite paper figure.
-  3. Align concisely on high-leverage craft choices (with concrete defaults):
-     topology & narrative flow, palette & whitespace mood, typography &
-     panel-label convention (`a,b` / `A,B` / `(a),(b)`), border/corner/arrow
-     style, component visual encodings, and optional paper-wide style lock
-     (`Fig. 1-N`).
+     so the researcher can compare styles, mix axes, or share a reference.
+  3. Align concisely (with defaults): scope/scale (`900-1250px` compact vs.
+     `1250-1520px` overview) & topology, palette/whitespace, typography & panel
+     markers (`a,b`/`A,B`/`(a),(b)`), borders/corners/arrows, visual encodings,
+     and optional paper-wide style lock (`Fig. 1-N`).
 
 ### Step 2 — Composable Vector Authoring & 3-Tier Assets
 - **Authoring Path**: Prefer a parametric Python script with
@@ -115,12 +119,13 @@ background piggyback in `render_drawio.py` / `drawio_kit.py`; fail-open `exit 0`
   raw XML only for tiny `<= 10`-box drafts, and `scripts/patch_drawio.py` for
   targeted edits.
 - **3-Tier Assets** (`references/intake-and-assets.md`):
-  1. **Tier 1 (Built-in)**: 80 duotone 24x24 SVG icons in `assets/icons/`.
+  1. **Tier 1 (Built-in)**: 80 24x24 SVG icons in `assets/icons/` (borderless
+     pure-color pictorial silhouettes + pure `#000000` math/circuit operators).
   2. **Tier 2 (Custom Vector)**: Inline 24x24 SVG (`<1.5 KB`, zero `<text>`/URLs,
-     `data-tint`) via `d.svg_inline(...)`.
-  3. **Tier 3 (Real Media / Slots)**: Aspect-locked Base64 PNG/JPG/SVG via
-     `media_frame_slot` / `stacked_media`, or clean Desktop-ready placeholders.
-     Never fake real scenes or robots from plain boxes.
+     borderless pure-color or pure-ink math, `data-tint`) via `d.svg_inline(...)`.
+  3. **Tier 3 (Real Media)**: Aspect-locked Base64 PNG/JPG/SVG via
+     `media_frame_slot` / `stacked_media`, or clean Desktop slots (never fake
+     real scenes or robots from plain boxes).
 
 ### Step 3 — Fast Offline Render (`render_drawio.py`)
 ```bash
@@ -131,10 +136,10 @@ headless Chrome/Edge), and slices overlapping tiles when width `> 1800px`.
 
 ### Step 4 — De-Dogmatized 7-Axis Visual Critic & Surgical Patching (<= 2 Rounds)
 1. Inspect `<name>.png` (and tiles on wide figures) with fresh reviewer eyes
-   (prefer a subagent) using `references/visual-critic-harness.md`. Enforce
-   genuine universal vetoes while respecting intentional restraint (delicate
-   tinted strokes, Morandi minimalism, uniform `6-10px` corners, soft elevation,
-   Regular-vs-Bold contrast, compact `<8%` symbol keys).
+   (prefer a subagent) via `references/visual-critic-harness.md`. Enforce the
+   Font-to-Canvas Scale Law, zero subtle two-tier subtitles, and zero pale
+   AI-SaaS clones while respecting true minimalism (delicate tinted strokes,
+   Morandi/serif restraint, `6-10px` corners, soft elevation, `<8%` keys).
 2. **Zero defect quotas**: Stop immediately if Round 1 passes cleanly. Fix real
    defects via ID-targeted patches (`<= 2` rounds; `0-1` in Quick):
 ```bash
@@ -153,7 +158,7 @@ cropped vector); offer `scripts/preview_drawio.py` (or `--web`) for touch-ups.
 
 | When You Need | Load Reference |
 | :--- | :--- |
-| Composable design axes, first-principles taste, 8 Starter Seeds, `theme_overrides` | `references/ccfa-visual-grammar.md` |
-| Interactive Visual Director intake, 6 exemplars + contact sheet, all 80 icon IDs, Tier-2/3 assets | `references/intake-and-assets.md` |
+| Composable design axes, Font-to-Canvas Scale Law, figure scope, 8 Starter Seeds, `theme_overrides` | `references/ccfa-visual-grammar.md` |
+| Interactive Visual Director intake, 8 exemplars + 2x4 contact sheet, all 80 icon IDs, Tier-2/3 assets | `references/intake-and-assets.md` |
 | `drawio_kit.py` & `patch_drawio.py` verbatim AST (28 primitives, `math_label`), CLI, raw XML | `references/drawio-kit-api.md` |
-| De-dogmatized 7-axis Critic rubric, universal vetoes, tile pass, Exact Replica Diff | `references/visual-critic-harness.md` |
+| De-dogmatized 7-axis Critic rubric, scale & anti-SaaS vetoes, tile pass, Exact Replica Diff | `references/visual-critic-harness.md` |

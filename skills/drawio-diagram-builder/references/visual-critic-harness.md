@@ -20,11 +20,12 @@ intentional stylistic restraint.
   when macro topology, visual encoding density, or palette harmony is broken.
 - **Hard Cap**: At most **2 autonomous visual patch rounds** (`0-1` in Quick
   mode) before delivering the initial draft.
-- **Taste Without Dogma**: Never penalize restrained editorial craftsmanship —
-  delicate `1.0-1.3px` tinted borders, Morandi / DeepMind / Anthropic /
-  *Attention Is All You Need* minimalism, clean uniform `6-10px` geometric
-  corners, subtle low-opacity card elevation, natural Regular-vs-Bold contrast,
-  or compact `< 8%` symbol-only legends.
+- **Taste Without Dogma**: Never penalize genuine restrained editorial
+  craftsmanship — delicate `1.0-1.3px` tinted borders, Morandi / DeepMind /
+  Anthropic / *Attention Is All You Need* minimalism, clean uniform `6-10px`
+  geometric corners, subtle soft elevation, natural Regular-vs-Bold contrast,
+  or compact `< 8%` symbol/bus keys — while **still rejecting** washed-out
+  pale Tailwind/SaaS boxes and tiny ant text masquerading as minimalism.
 
 ---
 
@@ -43,55 +44,72 @@ intentional stylistic restraint.
      a LaTeX `Figure N:` caption. Any large banner title spanning the top of the
      canvas is an instant `BLOCKER`. Clean venue-appropriate sub-panel labels
      (`a, b` / `A, B` / `(a), (b)`) and compact stage headers are encouraged.
-3. **`compactness_balance` — Breathing Space, Tight Fit & Golden Aspect Ratio**:
-   - **Canvas Breathing Space**: Maintain `52-80%` crisp white or warm-paper
-     ground (except when large real experimental photos dominate). Flag choked
-     wall-to-wall tinted canvases (`< 42%` ground) AND awkward unbalanced dead
-     holes — while **celebrating intentional negative space** in minimalist
-     architectures.
-   - **Snug Box Fit & Column Proportions**: Size boxes cleanly around their
-     labels (reject hollow oversized boxes with tiny floating text, without
-     mechanically penalizing compact narrow-tall blocks or equation pills).
-     Keep aspect ratio publication-ready (`AR 1.80-2.55` 2-col, `1.40-1.75`
-     multi-panel, `0.85-1.25` 1-col; never `> 3.2` ant-text strips).
+3. **`compactness_balance` — Figure Scope, Tight Fit & Golden Aspect Ratio**:
+   - **Scope-Matched Canvas Width (`BLOCKER` on Bloated Canvases)**: Verify
+     canvas width matches figure scope — **compact local/component/kernel/
+     hardware figures `900-1250px` wide** (`scholarly_serif_glic.png`,
+     `sparse_kernel_single_accent.png`, `hardware_block_cxl_pim.png`); **dense
+     multi-panel main frameworks `1250-1520px` wide**. Reject bloated `1650px+`
+     canvases and hollow padded containers at every scale.
+   - **Canvas Breathing Space & Snug Box Fit**: Maintain `52-80%` crisp white or
+     warm-paper ground (except when large real photos dominate). Flag choked
+     wall-to-wall tinted canvases (`< 42%` ground) AND awkward dead holes or
+     hollow oversized boxes with tiny floating text, while celebrating crisp
+     intentional negative space. Keep column aspect ratios publication-ready
+     (`AR 1.80-2.55` 2-col, `1.40-1.75` multi-panel, `0.85-1.25` 1-col; never
+     `> 3.2` ant-text strips).
 4. **`color_hierarchy` — Salience-to-Relevance & Composable Palette Harmony**:
    - **Explicitly Celebrate**: Delicate `1.0-1.3px` tinted borders, restrained
      Morandi / DeepMind / Anthropic minimalism, monochrome + single focal accent,
-     dual-hue narrative cards, borderless fade-to-white gradients, subtle soft
-     card elevation, vivid focal fills on ample pale ground, and Okabe-Ito
-     color-blind-safe schemes.
-   - **Instant Reject (`BLOCKER`)**: Choked 5-color candy-soup clones stamped
-     across unrelated domains, muddy unhierarchical default Tailwind gray-blue
-     clones, heavy `1.8px #000000` cages clashing with pastel/editorial cards,
+     dual-hue narrative cards, borderless fade-to-white gradients, warm radial
+     focal glows, diagonally hatched dataset cards, subtle soft elevation, vivid
+     focal fills on ample pale ground, and Okabe-Ito color-blind-safe schemes.
+   - **Instant Reject (`BLOCKER`)**: **Washed-out pale Tailwind/SaaS pastel
+     boxes (`#DBEAFE`/`#D1FAE5`/`#FFEDD5` with faint low-contrast strokes and
+     giant empty margins) posing as "minimalism"**, choked 5-color candy-soup
+     clones, heavy `1.8px #000000` cages clashing with soft editorial cards,
      garish neon glare, or harsh `shadow=1` drop shadows.
-5. **`typography_alignment` — Single-Tier Box Craft, Natural Contrast & TNR Math**:
-   - **Zero Two-Tier AI-Card Subtitle Boxes (`BLOCKER`)**: Stacking a big bold
-     title above a tiny muted subtitle inside modules is an instant `BLOCKER`.
-     Use clean, compact single-tier labels tightly matched to their boxes.
+5. **`typography_alignment` — Font-to-Canvas Scale Law, Single-Tier Craft & TNR Math**:
+   - **Hard Font-to-Canvas Scale Law (`BLOCKER`)**: Reject tiny `10-12px` ant
+     text swimming inside oversized canvases! Require generous, high-contrast
+     legible typography proportional to canvas width (**`~1.4%-2.2%` of canvas
+     width**: `15-22px` module labels, `18-26px` panel headers, `13-16px`
+     math/annotations) hugged snugly by compact boxes.
+   - **Zero-Tolerance Two-Tier Subtitle Veto (`BLOCKER`)**: Reject ANY two-tier
+     bold+regular subtitle stack inside module boxes — catching even subtle
+     regressions like `<b>Grounded Answer</b><br/>Faithfulness >= 96%` or
+     `<b>Intent & Topology</b><br/>Alignment`. Use clean, compact single-tier
+     labels tightly matched to their boxes.
    - **Natural Regular-vs-Bold Contrast & TNR Math**: Celebrate natural
      Regular-vs-Bold typographic hierarchy (never require shouting all-bold
-     everywhere). Verify genuine `Times New Roman` for all math/symbols, crisp
-     print legibility (`>= 10.5px` floor, including secondary telemetry/evidence
-     text), and 8px grid alignment.
-6. **`visual_grammar` — High-Density Encodings, Intentional Geometry & Clean Keys**:
-   - **Zero Arrow Legends (`BLOCKER`)**: Never allow a legend explaining arrow
-     styles (`-> Sync`, `--> Async`, `-> Data Path`).
-   - **Compact Symbol-Only Legends (`< 8%` area) Celebrated When Helpful**:
-     Allow and celebrate clean borderless `inline_key` strips or thin-framed
-     corner keys (`<= 6-8%` height/area) when genuinely clarifying `>= 3`
-     non-obvious shapes, hatchings, or glyphs (frozen/tunable, bowties, hatched
-     tokens, dustbins); omit when symbols are already self-evident.
+     everywhere). Verify genuine `Times New Roman` for all math/symbols and
+     crisp 8px grid alignment.
+6. **`visual_grammar` — High-Density Encodings, Pure-Color Icons & Clean Keys**:
+   - **Zero Software Arrow Legends (`BLOCKER`)**: Never allow a generic software
+     legend explaining line styles (`-> Sync`, `--> Async`, `-> Data Path`).
+   - **Compact Symbol/Bus Keys (`< 8%` area) Celebrated When Helpful**: Allow
+     and celebrate clean borderless `inline_key` strips or crisp thin corner
+     keys (`<= 6-8%` height/area) when genuinely clarifying `>= 3` non-obvious
+     shapes, hatchings, glyphs, or physical hardware bus protocols (e.g.,
+     `hardware_block_cxl_pim.png`, `continual_bowtie_iga.png`); omit when
+     self-evident.
+   - **Pure-Color Borderless Pictorial Icons vs. Pure-Ink Math (`BLOCKER` on
+     Sticker Outlines)**: Verify pictorial icons (status, reward, modality,
+     agent, hardware, robotics) use clean **pure-color borderless flat/multi-tone
+     silhouettes** with zero thick dark `#1E293B` cartoon sticker outlines and
+     zero white-circle cages; reserve crisp `#000000` line-art strictly for
+     math/circuit operators (`op-*`, `pos-sinusoid`, `bowtie-adapter`,
+     `switch-gate`).
    - **Anti-Text-Box Flowchart Disease (`BLOCKER` if `> 45%` Plain Boxes)**:
-     Verify real domain visual encodings (matrices, sparkplots, trajectory
-     chains, 3D cuboids/cylinders/prisms, bowties, similarity graphs, coding
-     trees, Paged KV grids, real media) rather than uniform text boxes with
-     20px sticker icons. Direct-mounted duotone icons only (zero white-circle
-     cages).
+     Verify real domain visual encodings (matrices, sparkplots/histograms,
+     micro-graphs, stacked multi-head vectors, switch gates, 3D cuboids/prisms,
+     bowties, diagonally hatched dataset cards, real media) rather than uniform
+     text boxes with sticker icons.
    - **Intentional Corner & Framing Grammar**: Celebrate clean uniform `6-10px`
      geometric corners, strict `0px` sharp geometry, or deliberate
      `sharp`/`apple`/`pill` hierarchy; celebrate open canvases, `divider_line`s,
-     `pill_banner`s, and top-level `left_bar` serif headers (still ban arbitrary
-     per-card SaaS left accent stripes).
+     `pill_banner`s, numbered stage badges, and top-level `left_bar` serif
+     headers (ban arbitrary per-card SaaS left accent stripes).
 7. **`physical_geometry` — Zero-Defect Geometry Floor (Automatic `BLOCKER`s)**:
    - **Zero Arrow-Over-Text**: Any arrow shaft, skip jumper, feedback loop, bus
      stub, or arrowhead crossing or grazing even a single letter of any title,
@@ -149,13 +167,16 @@ Otherwise patch every `blocker` plus at most 1-2 top `high_value_polish` items:
 
 When PNG width exceeds `1800px`, `render_drawio.py --tiles auto` slices
 15%-overlapping horizontal crops (`*_tile1.png`, `*_tile2.png`, ...):
-1. **Global Pass (Full PNG)**: Audit macro topology, canvas breathing space
-   (`52-80%`), absence of top banners and arrow legends, palette coherence,
-   visual encoding density (`< 45%` plain boxes), and aspect ratio.
+1. **Global Pass (Full PNG)**: Audit scope-matched canvas width (`900-1250px`
+   compact vs. `1250-1520px` overview), Font-to-Canvas Scale Law (`15-22px`
+   labels, zero ant text), breathing space (`52-80%`), absence of top banners,
+   pale AI-SaaS clones, and software arrow legends, encoding density (`< 45%`
+   plain boxes), and aspect ratio.
 2. **Detail Pass (Every Tile)**: Audit native-scale tiles for arrow-over-text,
-   arrow-through-box/pill, every causal arrowhead direction, legible secondary
-   text, TNR math subscripts/overlines, transparent label offsets, badge
-   clearances, and matrix/sparkplot/3D precision.
+   arrow-through-box/pill, every causal arrowhead direction, zero subtle
+   two-tier box subtitles, borderless pure-color vs. pure-ink icon craft, TNR
+   math subscripts/overlines, transparent label offsets, badge clearances, and
+   matrix/plot/micro-graph precision.
 
 ---
 
@@ -178,9 +199,11 @@ checkpoints before passing:
 5. **Verbatim Labels, Visual Encodings & Arrows**: Diff every string, matrix
    intensity, plot curve/bar ratio, hatching, trajectory chain, connector path,
    causal arrowhead direction, and transparent edge label.
-6. **Icons & Anti-Embellishment Iron Law**: Verify exact direct-mounted icon
-   placements (zero white cages). **Never add unrequested top banners, arrow
-   legends, two-tier subtitles, extra badges, drop shadows, or unrelated starter
-   seed colors**, and never omit any reference element. Missing components or
-   inverted arrows are `faithfulness` `BLOCKER`s; style drift is a
-   `color_hierarchy`/`visual_grammar` `BLOCKER`.
+6. **Icons & Anti-Embellishment Iron Law**: Verify exact direct-mounted
+   pure-color borderless pictorial icons and pure-ink math operators (zero dark
+   sticker outlines or white cages). **Never add unrequested top banners,
+   software arrow legends, subtle two-tier subtitles, pale SaaS pastel drift,
+   extra badges, drop shadows, or unrelated starter seed colors**, and never
+   omit any reference element. Missing components or inverted arrows are
+   `faithfulness` `BLOCKER`s; style drift is a `color_hierarchy`/`visual_grammar`
+   `BLOCKER`.

@@ -1,9 +1,9 @@
 # Contributing to `drawio-diagram-builder`
 
 Thank you for your interest in improving `drawio-diagram-builder`! We welcome
-contributions of multi-tone academic micro-icons, composable visual primitives,
-editable cross-domain `.drawio` examples, rendering fixes, and documentation
-refinements.
+contributions of borderless pure-color and pure-ink academic micro-icons,
+composable visual primitives, editable cross-domain `.drawio` examples,
+rendering fixes, and documentation refinements.
 
 ---
 
@@ -49,11 +49,15 @@ automatically by `tests/test_suite.py` and `.github/workflows/ci.yml` on
    lines and `<= 10,500` characters; hard CI ceiling `170` lines / `11,000`
    characters). Place detailed visual grammars, API references, and asset
    catalogs in `references/`.
-4. **Compact Visual Exemplar Assets**: All **6 built-in visual exemplars** and
-   the `2x3` **Visual Inspiration Contact Sheet** (`inspiration_sheet.png`)
-   registered in `skills/drawio-diagram-builder/assets/exemplars/manifest.json`
-   must exist on disk, match the exact directory listing, and stay lightweight
-   (`< 600 KB` per PNG).
+4. **Compact Visual Exemplar Assets**: All **8 built-in visual exemplars**
+   (`vivid_multipanel.png`, `editorial_pipeline.png`,
+   `serif_matrix_mechanism.png`, `scholarly_serif_glic.png`,
+   `continual_bowtie_iga.png`, `sparse_kernel_single_accent.png`,
+   `hardware_block_cxl_pim.png`, `data_engine_radial_hatch.png`) and the `2x4`
+   **Visual Inspiration Contact Sheet** (`inspiration_sheet.png`) registered in
+   `skills/drawio-diagram-builder/assets/exemplars/manifest.json` must exist on
+   disk, match the exact directory listing, and stay lightweight (`< 600 KB`
+   per PNG).
 5. **Zero False-Positive Structural Checks**: `sanitize_drawio.py` validates
    deterministic XML/ID/reference invariants only — never add heuristic
    geometry, overlap, or aesthetic rules to static validators.
@@ -68,29 +72,33 @@ automatically by `tests/test_suite.py` and `.github/workflows/ci.yml` on
 
 ---
 
-## 3. Adding a Multi-Tone Academic SVG Micro-Icon (80-Icon Spec)
+## 3. Adding a Borderless Pure-Color or Pure-Ink Academic Micro-Icon (80-Icon Spec)
 
 All **80** built-in icons (`version: "2.1.0"`) in
 `skills/drawio-diagram-builder/assets/icons/<id>.svg` follow our unified
-**duotone academic flat** specification (`manifest.json`):
+**borderless pure-color pictorial + pure-ink operator** specification
+(`manifest.json`):
 
 ```xml
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-     stroke-linecap="round" stroke-linejoin="round">
+<!-- Pictorial icon: borderless pure-color multi-tone silhouette (no dark outline) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
   <!-- Keep all geometry inside [2..22] for a 2px safety margin -->
-  <rect x="4" y="4" width="16" height="16" rx="3"
-        fill="#DBEAFE" stroke="#1E293B" stroke-width="1.75" data-tint="fill"/>
-  <path d="M8 12h8M12 8v8"
-        stroke="#2563EB" stroke-width="1.75" data-tint="stroke"/>
+  <rect x="4" y="4" width="16" height="16" rx="3" fill="#93C5FD"/>
+  <rect x="7" y="7" width="10" height="10" rx="2" fill="#2563EB" data-tint="fill"/>
+  <path d="M9.5 12h5M12 9.5v5" stroke="#FFFFFF" stroke-width="1.75"
+        stroke-linecap="round"/>
 </svg>
 ```
 
 - **Strict CI Constraints**:
-  - Exact `viewBox="0 0 24 24"` with a `2px` safe margin (`[2..22]`) and
-    `stroke-width="1.75"` (`round` caps and joins).
-  - Native multi-tone duotone colors by default plus at least one semantic
-    `data-tint="fill"|"stroke"|"both"` attribute for selective recoloring via
-    `d.icon(..., color="#RRGGBB")`.
+  - Exact `viewBox="0 0 24 24"` with a `2px` safe margin (`[2..22]`).
+  - Use **borderless pure-color flat/multi-tone silhouettes** for pictorial icons
+    (`status`, `modality`, `agent`, `hardware`, `robotics` — zero dark cartoon
+    sticker outlines), reserving **crisp pure-ink `#000000` line-art** strictly
+    for mathematical and circuit operators (`op-*`, `pos-sinusoid`,
+    `bowtie-adapter`, `switch-gate`).
+  - Include at least one semantic `data-tint="fill"|"stroke"|"both"` attribute
+    for selective recoloring via `d.icon(..., color="#RRGGBB")`.
   - File size `< 1.5 KB` (`1,536 B` hard CI cap; prefer `< 1.2 KB`), zero
     `<text>` elements, zero embedded raster `<image>`, zero external `http(s)://`
     URLs, and designed for **direct corner mounting without white-circle cages**.
@@ -141,14 +149,16 @@ Before opening a pull request, verify:
 
 - [ ] `python -B tests/test_suite.py -v` passes all automated tests with zero
       errors or leftover temporary files.
-- [ ] Any new or modified `.drawio` files among our **7 canonical examples** in
+- [ ] Any new or modified `.drawio` files among our **9 canonical examples** in
       `examples/` (`ccf_adapter_architecture.drawio`,
       `rl_training_pipeline.drawio`, `knowledge_mining_mechanism.drawio`,
-      `agentic_credit_assignment.drawio`,
-      `isometric_vision_restoration.drawio`,
-      `disaggregated_llm_serving.drawio`, `skill_architecture.drawio`) pass
+      `glic_graph_transformer.drawio`, `continual_grounding_iga.drawio`,
+      `sparse_attention_kernel.drawio`, `cxl_pim_hardware_arch.drawio`,
+      `mineru_data_engine.drawio`, `skill_architecture.drawio`) pass
       `python skills/drawio-diagram-builder/scripts/sanitize_drawio.py <file> --json`
-      and have been visually audited via `render_drawio.py`.
+      and have been visually audited via `render_drawio.py`, with all **10
+      showcase PNGs** in `assets/showcase/` (`8` research showcase figures plus
+      `architecture.png` and `comparison_before_after.png`) up to date.
 - [ ] All relative file, image, and Markdown section anchor links across
       `README.md`, `README_zh.md`, `CHANGELOG.md`, and `CONTRIBUTING.md`
       resolve cleanly.

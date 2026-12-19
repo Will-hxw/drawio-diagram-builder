@@ -1224,11 +1224,12 @@ class TestVisualExemplars(unittest.TestCase):
         manifest_path = EXEMPLARS_DIR / "manifest.json"
         self.assertTrue(manifest_path.is_file(), f"Missing exemplars manifest: {manifest_path}")
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        self.assertEqual(manifest.get("version"), "2.2.0", "Expected exemplars manifest version 2.2.0")
 
         max_bytes = 614_400  # 600 KiB per exemplar / contact sheet PNG
         expected_files = set()
 
-        # Verify 2x3 Visual Inspiration Contact Sheet
+        # Verify 2x4 Visual Inspiration Contact Sheet
         contact_sheet = manifest.get("contact_sheet", "")
         self.assertEqual(contact_sheet, "inspiration_sheet.png", "manifest.json must declare contact_sheet='inspiration_sheet.png'")
         cs_path = EXEMPLARS_DIR / contact_sheet
@@ -1246,7 +1247,7 @@ class TestVisualExemplars(unittest.TestCase):
 
         exemplars = manifest.get("exemplars", [])
         self.assertIsInstance(exemplars, list)
-        self.assertEqual(len(exemplars), 6, f"Expected exactly 6 built-in visual exemplars, found {len(exemplars)}")
+        self.assertEqual(len(exemplars), 8, f"Expected exactly 8 built-in visual exemplars, found {len(exemplars)}")
 
         seen_ids = set()
         for entry in exemplars:
@@ -1254,6 +1255,13 @@ class TestVisualExemplars(unittest.TestCase):
             self.assertTrue(ex_id, "Exemplar entry missing non-empty id")
             self.assertNotIn(ex_id, seen_ids, f"Duplicate exemplar id: {ex_id}")
             seen_ids.add(ex_id)
+
+            scale_role = entry.get("scale_role", "")
+            self.assertIn(
+                scale_role,
+                ("full_overview", "compact_focused"),
+                f"Exemplar '{ex_id}' has invalid scale_role: {scale_role}",
+            )
 
             seed = entry.get("starter_seed", "")
             self.assertIn(
@@ -1288,15 +1296,23 @@ class TestVisualExemplars(unittest.TestCase):
             "vivid_multipanel",
             "editorial_pipeline",
             "serif_matrix_mechanism",
-            "editorial_credit_plots",
-            "isometric_morandi_3d",
-            "clean_systems_swimlane",
+            "scholarly_serif_glic",
+            "continual_bowtie_iga",
+            "sparse_kernel_single_accent",
+            "hardware_block_cxl_pim",
+            "data_engine_radial_hatch",
         }
         self.assertEqual(seen_ids, expected_ids, f"Unexpected exemplar ID set: {seen_ids}")
 
         actual_files = {p.name for p in EXEMPLARS_DIR.glob("*.png")}
         self.assertEqual(actual_files, expected_files, "Disk exemplar PNGs do not match manifest.json")
-        for obsolete in ("embodied_hybrid.png", "crisp_systems.png"):
+        for obsolete in (
+            "embodied_hybrid.png",
+            "crisp_systems.png",
+            "editorial_credit_plots.png",
+            "isometric_morandi_3d.png",
+            "clean_systems_swimlane.png",
+        ):
             self.assertFalse((EXEMPLARS_DIR / obsolete).exists(), f"Obsolete exemplar still present: {obsolete}")
 
 
@@ -1305,9 +1321,11 @@ class TestExamplesIntegrity(unittest.TestCase):
         "ccf_adapter_architecture",
         "rl_training_pipeline",
         "knowledge_mining_mechanism",
-        "agentic_credit_assignment",
-        "isometric_vision_restoration",
-        "disaggregated_llm_serving",
+        "glic_graph_transformer",
+        "continual_grounding_iga",
+        "sparse_attention_kernel",
+        "cxl_pim_hardware_arch",
+        "mineru_data_engine",
         "skill_architecture",
     )
 
@@ -1315,14 +1333,16 @@ class TestExamplesIntegrity(unittest.TestCase):
         "ccf_adapter_architecture.png",
         "rl_training_pipeline.png",
         "knowledge_mining_mechanism.png",
-        "agentic_credit_assignment.png",
-        "isometric_vision_restoration.png",
-        "disaggregated_llm_serving.png",
+        "glic_graph_transformer.png",
+        "continual_grounding_iga.png",
+        "sparse_attention_kernel.png",
+        "cxl_pim_hardware_arch.png",
+        "mineru_data_engine.png",
         "architecture.png",
         "comparison_before_after.png",
     )
 
-    def test_all_7_canonical_drawio_files_pass_structural_validation_and_zero_svg_text(self) -> None:
+    def test_all_9_canonical_drawio_files_pass_structural_validation_and_zero_svg_text(self) -> None:
         examples_dir = ROOT / "examples"
         self.assertTrue(examples_dir.is_dir(), f"Missing examples directory: {examples_dir}")
 
@@ -1343,10 +1363,10 @@ class TestExamplesIntegrity(unittest.TestCase):
         self.assertEqual(
             actual_stems,
             set(self.CANONICAL_DRAWIO_STEMS),
-            f"examples/*.drawio does not match exact 7 canonical files: {sorted(actual_stems)}",
+            f"examples/*.drawio does not match exact 9 canonical files: {sorted(actual_stems)}",
         )
 
-    def test_all_8_showcase_pngs_exist_and_obsolete_clones_removed(self) -> None:
+    def test_all_10_showcase_pngs_exist_and_obsolete_clones_removed(self) -> None:
         examples_dir = ROOT / "examples"
         showcase_dir = ROOT / "assets" / "showcase"
         self.assertTrue(showcase_dir.is_dir(), f"Missing showcase directory: {showcase_dir}")
@@ -1368,8 +1388,14 @@ class TestExamplesIntegrity(unittest.TestCase):
             examples_dir / "b3_mlsys_distributed.drawio",
             showcase_dir / "b2_embodied_vla_hybrid.png",
             showcase_dir / "b3_mlsys_distributed.png",
+            examples_dir / "agentic_credit_assignment.drawio",
+            showcase_dir / "agentic_credit_assignment.png",
+            examples_dir / "isometric_vision_restoration.drawio",
+            showcase_dir / "isometric_vision_restoration.png",
+            examples_dir / "disaggregated_llm_serving.drawio",
+            showcase_dir / "disaggregated_llm_serving.png",
         ):
-            self.assertFalse(obsolete_path.exists(), f"Obsolete clone file still present: {obsolete_path}")
+            self.assertFalse(obsolete_path.exists(), f"Obsolete file still present: {obsolete_path}")
 
 
 if __name__ == "__main__":

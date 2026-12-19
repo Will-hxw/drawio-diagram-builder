@@ -98,7 +98,7 @@ Authoring camera-ready figures for NeurIPS, CVPR, ICLR, ICML, OSDI, or RSS expos
 
 ## Showcase
 
-Scientific visual design is **freely composable**, never confined to a fixed catalog of presets. **Typography, color temperature, line weight, container framing, and domain primitives** combine organically to serve each paper's exact argument. The **six contrasting figures** below span computer vision, post-training, continual learning, agentic reinforcement learning, embodied robotics, and distributed inference systems. Download any `.drawio` source file to inspect and edit every component, matrix cell, equation, and connector natively.
+Scientific visual design is **freely composable across both full-width framework overviews and compact focused component, kernel, or hardware figures** — never confined to a fixed catalog of presets. **Typography, color temperature, line weight, container framing, and domain primitives** combine organically to match each paper's exact scope and argument. The **eight contrasting figures** below span multimodal vision, LLM post-training, continual learning, graph neural compression, sparse attention kernels, disaggregated memory hardware, and large-scale data curation. Download any `.drawio` source file to inspect and edit every component, matrix cell, equation, and connector natively.
 
 ### Multi-Panel Cross-Modal Adapter Architecture
 
@@ -121,26 +121,40 @@ Employs **Swiss-sharp right-angle geometry** and **full serif academic typesetti
 
 <img src="./assets/showcase/knowledge_mining_mechanism.png" width="100%" alt="Continual Knowledge Mining and Prompt Learning" />
 
-### Decision-Aligned Agentic RL & Hierarchical Credit Assignment
+### Graph-Based Feature Aggregation Transformer
 
-Organizes a dense agentic RL framework inside **dual-tone teal-and-violet editorial cards**, uniting **teacher–student trajectory chains**, a **cross-rollout alignment heatmap**, a **continuous JSD decision-span profile curve**, and a **Semi-Markov episode hierarchy tree**.
-[Download `.drawio`](./examples/agentic_credit_assignment.drawio)
+Distills a learned image-compression transformer into **compact scholarly serif minimalism**, pairing **vertical dashed panel dividers** and **stacked fractional feature dimensions** with **residual skip loops**, an entropy-coding bitstream flow, and **embedded local and global micro-graphs**.
+[Download `.drawio`](./examples/glic_graph_transformer.drawio)
 
-<img src="./assets/showcase/agentic_credit_assignment.png" width="100%" alt="Decision-Aligned Agentic RL and Hierarchical Credit Assignment" />
+<img src="./assets/showcase/glic_graph_transformer.png" width="100%" alt="Graph-Based Feature Aggregation Transformer" />
 
-### 3D-Aware Embodied Scene Restoration & Structural-Entropy Routing
+### Continual Multimodal Grounding & Consolidation
 
-Balances a **low-saturation Morandi palette** and **pure serif hierarchy** with **3D isometric encoder/decoder prisms**, **horizontal restoration cylinders**, a **low-rank bowtie adapter**, **aspect-locked multi-view camera and 3D point-cloud observations**, and a **feature similarity graph paired with its 2D structural-entropy coding tree**.
-[Download `.drawio`](./examples/isometric_vision_restoration.drawio)
+Pairs **crisp black-ink serif clarity** with **chevron continual-task timelines** embedding **aspect-locked real imagery and grounded bounding boxes**, color-coded **frozen and trainable bowtie adapters**, and a **zoomed intra-group consolidation switch**.
+[Download `.drawio`](./examples/continual_grounding_iga.drawio)
 
-<img src="./assets/showcase/isometric_vision_restoration.png" width="100%" alt="3D-Aware Embodied Scene Restoration and Structural-Entropy Routing" />
+<img src="./assets/showcase/continual_grounding_iga.png" width="100%" alt="Continual Multimodal Grounding and Consolidation" />
 
-### KVCache-Centric Disaggregated LLM Serving
+### Sparse Attention & Lightning Indexer Kernel
 
-Maps a distributed inference architecture with **airy minimalist systems precision**, integrating **three color-coded dash-dot swimlanes**, **2.5D stacked GPU instance nodes**, **Paged KV page tables**, a **layer-pipelined compute–RDMA overlap Gantt chart**, a **block-sparse decode mask**, and right-hand **optimization brackets**.
-[Download `.drawio`](./examples/disaggregated_llm_serving.drawio)
+Illustrates a **focused neural kernel anatomy** by spotlighting the sparse indexing branch with a **single vibrant innovation accent** over a **clean monochrome baseline**, uniting **stacked multi-head latent vectors**, rotary embedding paths, and an **inline selection-score histogram**.
+[Download `.drawio`](./examples/sparse_attention_kernel.drawio)
 
-<img src="./assets/showcase/disaggregated_llm_serving.png" width="100%" alt="KVCache-Centric Disaggregated LLM Serving" />
+<img src="./assets/showcase/sparse_attention_kernel.png" width="100%" alt="Sparse Attention and Lightning Indexer Kernel" />
+
+### CXL-PIM Disaggregated Hardware Architecture
+
+Captures a **compact sharp-cornered hardware block diagram** with **high-legibility serif labels**, a **two-tone buffer and compute-unit hierarchy**, replicated near-memory channel arrays, and **three distinct inter-device, intra-device, and control bus layers**.
+[Download `.drawio`](./examples/cxl_pim_hardware_arch.drawio)
+
+<img src="./assets/showcase/cxl_pim_hardware_arch.png" width="100%" alt="CXL-PIM Disaggregated Hardware Architecture" />
+
+### Multi-Stage Multimodal Data Curation Engine
+
+Maps a **modern multi-stage data-engineering pipeline** anchored by a **warm radial-glow focal pool**, combining **diagonally hatched dataset cards**, **numbered stage headers**, metric-driven screening loops, and **borderless pure-color icons**.
+[Download `.drawio`](./examples/mineru_data_engine.drawio)
+
+<img src="./assets/showcase/mineru_data_engine.png" width="100%" alt="Multi-Stage Multimodal Data Curation Engine" />
 
 ---
 

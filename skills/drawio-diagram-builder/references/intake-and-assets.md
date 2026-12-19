@@ -4,7 +4,7 @@
 
 ## 1. 27-Exemplar Zero-Blemish Visual Vault (`assets/exemplars/`)
 
-The built-in visual vault (`assets/exemplars/manifest.json`, `version: "2.10.0"`)
+The built-in visual vault (`assets/exemplars/manifest.json`, `version: "2.11.0"`)
 curates **27 zero-blemish, ultra-high-density publication exemplars** across 3
 balanced 3x3 domain groups (9 each) and **4 visual contact sheets**. Every low-
 density or off-standard exemplar has been strictly purged, and 23 of 27 cards
@@ -141,61 +141,84 @@ clear: skip unnecessary chatter, summarize your **bespoke topology + component
 encoding plan** in 1-2 crisp lines, study the reference or 2 contrasting vault
 exemplars via `read_file`, and begin Step 2.
 
-### Mode B — Multi-Granular Collaborative Design Blueprint (1-2 Crisp Turns)
-When designing an **original figure** without a fixed reference, NEVER ask a
-vague "what style do you want?" and NEVER silently jump straight into generic
-rectangles! After studying 2-3 contrasting vault exemplars and
-`references/component-design-vocabulary.md`, present a **concise, concrete,
-paper-tailored Design Blueprint** with smart defaults so the user can approve
-with one word ("go") or refine any specific detail:
+### Mode B — Two-Layer Multi-Turn Collaborative Design Workshop (Default for Original Figures)
+When designing an **original figure** without a fixed reference — even if the
+user only drops a raw Markdown draft, LaTeX method section, codebase, or rough
+idea — NEVER ask a vague *"what style do you want?"* and NEVER jump blindly
+into generic rectangles! After visually inspecting 2-4 contrasting vault
+exemplars via `read_file` and `references/component-design-vocabulary.md`, guide
+the user smoothly across **two structured layers** (1-3 crisp turns, always
+proposing concrete paper-tailored defaults so the user can approve quickly OR
+customize every single detail):
 
+#### Layer 1 — Extract & Confirm *What* the Figure Must Express
+Distill raw prose/Markdown/LaTeX/code into an explicit **Content & Story Spec**
+and verify nothing important is missing or misrepresented:
+1. **Hero Scientific Contribution**: Identify the single mechanism or insight
+   that deserves peak visual salience (centerpiece / focal accent / zoom inset).
+2. **Exact Structure & Causal Flow**: List stages, branches, skip/residual
+   loops, losses, and train-vs-inference distinctions cleanly.
+3. **Verbatim Symbols, Equations & Dimensions**: Lock exact module names,
+   tensor shapes (`B x T x D`, `Q K^T / d_k^{1/2}`), and hero objective formulas.
+4. **Media & Asset Inventory**: Confirm which real experimental photos, renders,
+   or custom logos the user can provide vs. where crisp Desktop drop slots belong.
+
+#### Layer 2 — Align *How* to Express Every Element Visually (With Visual Exemplars)
+Share visual options upfront — the matching local vault contact sheet
+(`inspiration_sheet.png` or `sheet_1..3_*.png`) **AND** 2-4 curated clickable
+raw GitHub showcase preview URLs from the **22 editable showcases** above — and
+collaboratively confirm:
 1. **(a) Bespoke Spatial Topology & Canvas Scale**:
-   - Propose an original layout driven strictly by the paper's logic (`L->R`
-     multi-lane, 4-panel unrolled tracks, asymmetric train/infer, vertical
-     macro+zoom tower, 3-col geometric comparison, matte Bento, or dual-panel
-     hardware die).
+   - Propose an original layout driven strictly by the paper's narrative
+     (open-white multi-column, sculptural 3D hardware, L->R multi-stage,
+     4-panel unrolled tracks, asymmetric train/infer, vertical macro+zoom tower,
+     3-col geometric manifolds, or matte Bento).
    - Confirm **compact focused (`900-1250px`)** vs. **full-width overview
-     (`1250-1520px`)**, column AR, and venue panel labels (`Nature a,b` /
-     `Science A,B` / CS `(a),(b)`).
-2. **(b) Style, Surface Texture & Typography Decisions**:
-   - **Typography & Hero Math**: Pick from our **3 proven academic families**
-     (`Times New Roman`, bold `Arial`/`Helvetica`, warm `Comic Sans MS`) + TNR
-     math (`math_label()`), enforcing **Fill-the-Box** sizing (`~75-82%` fill)
-     and prominently scaled hero equations.
-   - **Color Mood & Surface Variety**: Choose purposefully — open `#FFFFFF` +
-     vertical dashed rules, borderless pale architectural slabs, 45-deg
-     diagonal hatching, warm radial glow, sunlit-amber zoom accents, earthy
-     olive/ochre, monochrome + 1 focal spotlight, or `0px` deep-navy hardware
-     (ZERO light-pastel+dark-colored-border AI boxes or monotonous gray cages!).
-   - **Borders, Corners & Wires**: Specify exact sharp `0px` vs. geometric vs.
-     pill usage and connector syntax (orthogonal, straight diagonal rays,
-     translucent recurrence ribbons, zoom cones, or typed semantic buses).
+     (`1250-1520px`)**, column aspect ratio, and venue markers (`Nature a, b` /
+     `Science A, B` / CS `(a), (b)`).
+2. **(b) Overall Aesthetic Grammar & Surface Language**:
+   - **Typography & Hero Math**: Choose among **scholarly `Times New Roman`**,
+     **bold `Arial`/`Helvetica`**, or **warm editorial `Comic Sans MS`**, with
+     Fill-the-Box legible sizing and prominently scaled `Times New Roman` math.
+   - **Color Mood & Surfaces**: Choose purposefully — pure open `#FFFFFF` +
+     vertical dashed dividers, borderless pale architectural slabs, Morandi 3D
+     sculptural tones, heat-gradient memory ramps, warm radial focal glow,
+     45-deg diagonal hatching, sunlit-amber zoom insets, earthy olive-ochre, or
+     matte cool-gray Bento (zero pastel-fill+dark-colored-border AI boxes).
+   - **Borders, Corners & Wires**: Specify hairline `#000`/`#172B51` ink vs.
+     borderless fills, strict `0px` sharp vs. selective rounded geometry, and
+     connector grammar (orthogonal, curved trajectories, straight diagonal zoom
+     rays, translucent recurrence ribbons, curly braces, triple chevrons, or
+     typed semantic buses).
 3. **(c) Component-by-Component Visual Encoding Plan (`< 35%` Plain Boxes)**:
-   - Explicitly list **how each key module will be visually drawn** (drawing
-     divergently from `references/component-design-vocabulary.md` — e.g.,
-     *"Router -> 10-bar thresholded histogram + binary mask; Memory -> 4x8 XOR
-     swizzle grid; Policy Rollout -> pass/fail dot-chains; Optics -> embedded
-     real render + collinear rays"*), plus icons (`brand-*` vs. neutral) and real
-     media paths.
-4. **(d) Visual Inspiration & Paper-Wide Style Lock**:
-   - Share the matching local vault contact sheet (`inspiration_sheet.png` or
-     `sheet_1..3_*.png`) **AND** 2-3 clickable raw GitHub URLs from our **22
-     editable showcases** above so the researcher can inspect real examples and
-     remix any axis freely. Offer a 5-key `PAPER_STYLE_LOCK` when authoring
-     multiple figures (`Fig. 1-N`) for one manuscript.
+   - Walk through **every key module** in the paper and state *how* it will be
+     drawn intuitively (`references/component-design-vocabulary.md` — e.g.,
+     *"ODE comparison -> radial Gaussian manifold clouds + tangent velocity
+     parallelograms + real filmstrip; Router -> 10-bar thresholded histogram +
+     binary mask; SRAM -> fanned 3D bank blades + Linear-vs-XOR Latin square;
+     Policy Rollout -> state-machine trajectory chain + error stars -> skill
+     docs"*), plus exact icons (`brand-*` vs. neutral) and compact symbol keys.
+4. **(d) Multi-Figure Consistency (`PAPER_STYLE_LOCK`)**:
+   - When authoring multiple figures (`Fig. 1-N`) for one manuscript, offer a
+     5-key `PAPER_STYLE_LOCK` so all figures share one cohesive visual identity.
 
 ---
 
-## 4. Human-in-the-Loop Academic Workflow
+## 4. Ultra-HD Delivery & Human-in-the-Loop Polish Workflow
 
-1. **Initial Draft**: Align visually -> ground in vault/reference -> personally
-   author full-context parametric `.drawio` -> render offline -> pass `<= 2`
-   surgical critic rounds -> deliver `.drawio` + `.png` + cropped vector `.pdf`.
-2. **Surgical Patching**: Apply researcher edits (notation, added branch,
-   re-routed edge, swapped image) via `patch_drawio.py --inspect` and `--ops` so
-   untouched cells remain byte-identical.
-3. **Desktop / IDE Polish**: Every output is 100% standard self-contained XML
-   (Base64 icons/media, native HTML text, zero external links) ready for draw.io
+1. **Initial Authoring & Ultra-HD Export**: Align visually -> study 2-4
+   contrasting vault exemplars -> author full-context parametric `.drawio` in
+   the primary thread -> render offline (`--scale 3 --tiles auto`) -> pass
+   two-pass self-audit (`<= 2` surgical rounds) -> export the full ultra-HD
+   bundle via `python scripts/render_drawio.py <name>.drawio --publish --scale 3`
+   (`.drawio` + 3x/4x ultra-HD `.png` + cropped LaTeX vector `.pdf` + `.svg`).
+2. **Active Post-Delivery Feedback Loop**: Present the rendered figure and
+   explicitly ask the researcher what they would like to refine (layout,
+   palette, font size, math notation, or individual component visuals).
+3. **Surgical Patching & Desktop Polish**: Apply follow-up edits via
+   `patch_drawio.py --inspect` and `--ops` so verified regions stay
+   byte-identical. Every `.drawio` is 100% self-contained XML (Base64 icons &
+   media, native editable HTML text, zero external links) ready for draw.io
    Desktop, VS Code, or `scripts/preview_drawio.py`.
 
 ---
@@ -204,8 +227,7 @@ with one word ("go") or refine any specific detail:
 
 All **100** icons in `assets/icons/<id>.svg` (`assets/icons/manifest.json`,
 `version: "2.3.0"`) use a unified `24x24` `viewBox` (`2px` safe margin,
-`< 1.5 KB`, zero `<text>`, zero URLs) under a strict three-family craft rule
-(**Veto #5**):
+`< 1.5 KB`, zero `<text>`, zero URLs) under a strict three-family craft rule:
 - **Pictorial Icons** (status, reward, modality, agent, hardware, robotics):
   clean **pure-color borderless flat/multi-tone silhouettes** — ZERO thick dark
   `#1E293B` cartoon sticker outlines and ZERO white-circle cages.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Comprehensive zero-dependency test suite for drawio-diagram-builder v2.10.0.
+"""Comprehensive zero-dependency test suite for drawio-diagram-builder v2.11.0.
 
 Uses Python 3.8+ standard library unittest only; runs all temporary artifacts in
 isolated temp directories with zero workspace side effects.
@@ -129,7 +129,7 @@ class TestPackagingAndBudget(unittest.TestCase):
         ex_manifest = json.loads((EXEMPLARS_DIR / "manifest.json").read_text(encoding="utf-8"))
         v_ex = str(ex_manifest.get("version", "")).strip()
         self.assertRegex(v_file, r"^\d+\.\d+\.\d+$")
-        self.assertEqual(v_file, "2.10.0", f"Expected VERSION == 2.10.0, got {v_file}")
+        self.assertEqual(v_file, "2.11.0", f"Expected VERSION == 2.11.0, got {v_file}")
         self.assertEqual(v_file, v_meta, "VERSION and skill-meta.json version mismatch")
         self.assertEqual(v_file, v_fm, "VERSION and SKILL.md frontmatter metadata.version mismatch")
         self.assertEqual(v_file, v_ex, "VERSION and assets/exemplars/manifest.json version mismatch")
@@ -137,8 +137,8 @@ class TestPackagingAndBudget(unittest.TestCase):
     def test_skill_md_progressive_disclosure_budget(self) -> None:
         text = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
         lines = text.splitlines()
-        self.assertLessEqual(len(lines), 170, f"SKILL.md too long: {len(lines)} lines (>170)")
-        self.assertLessEqual(len(text), 11_000, f"SKILL.md too large: {len(text)} chars (>11000)")
+        self.assertLessEqual(len(lines), 320, f"SKILL.md too long: {len(lines)} lines (>320)")
+        self.assertLessEqual(len(text), 24_000, f"SKILL.md too large: {len(text)} chars (>24000)")
 
     def test_skill_artifacts_strictly_english(self) -> None:
         text_exts = {".txt", ".json", ".md", ".py", ".svg", ".yaml", ".yml"}
@@ -336,6 +336,34 @@ Hope this helps!"""
         cell1 = root.find(".//mxCell[@id='1']")
         self.assertIsNotNone(cell1)
         self.assertEqual(cell1.attrib.get("parent"), "0")
+
+    def test_auto_heal_missing_html_style_and_svg_text_detection(self) -> None:
+        missing_html = """<mxfile><diagram id="p1"><mxGraphModel><root>
+          <mxCell id="0"/><mxCell id="1" parent="0"/>
+          <mxCell id="op" value="&lt;b&gt;+&lt;/b&gt;" style="ellipse;fillColor=#CCFBF1;" vertex="1" parent="1">
+            <mxGeometry x="10" y="10" width="32" height="32" as="geometry"/>
+          </mxCell>
+          <mxCell id="plain" value="Plain Text" style="rounded=0;fillColor=#FFFFFF;" vertex="1" parent="1">
+            <mxGeometry x="60" y="10" width="80" height="32" as="geometry"/>
+          </mxCell>
+        </root></mxGraphModel></diagram></mxfile>"""
+        clean, fixes = sanitize_drawio.sanitize_xml_text(missing_html)
+        self.assertTrue(any("html=1" in f for f in fixes), f"Expected html=1 fix, got {fixes}")
+        root = ET.fromstring(clean)
+        self.assertIn("html=1;", root.find(".//mxCell[@id='op']").attrib.get("style", ""))
+        self.assertNotIn("html=1", root.find(".//mxCell[@id='plain']").attrib.get("style", ""))
+        self.assertEqual(
+            sanitize_drawio.count_embedded_svg_text(
+                "shape=image;image=data:image/svg+xml,%3Csvg%3E%3Ctext%3Ebad%3C/text%3E%3C/svg%3E;"
+            ),
+            1,
+        )
+        self.assertEqual(
+            sanitize_drawio.count_embedded_svg_text(
+                "shape=image;image=data:image/svg+xml,%3Csvg%3E%3Crect/%3E%3C/svg%3E;"
+            ),
+            0,
+        )
 
     def test_structural_errors_detected(self) -> None:
         bad = """<mxfile><diagram id="bad"><mxGraphModel><root>
@@ -1278,7 +1306,7 @@ class TestVisualExemplars(unittest.TestCase):
         self.assertIsNone(_CJK_RE.search(manifest_raw), "Unexpected CJK character in exemplars manifest.json")
         manifest = json.loads(manifest_raw)
 
-        self.assertEqual(manifest.get("version"), "2.10.0", "Expected exemplars manifest version 2.10.0")
+        self.assertEqual(manifest.get("version"), "2.11.0", "Expected exemplars manifest version 2.11.0")
         self.assertEqual(manifest.get("count"), 27, "Expected exemplars manifest count == 27")
         self.assertEqual(
             manifest.get("contact_sheet"),

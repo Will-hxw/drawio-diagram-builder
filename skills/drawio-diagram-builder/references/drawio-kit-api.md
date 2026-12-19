@@ -157,7 +157,7 @@ d.save("architecture.drawio")
     - Compact horizontal symbol key (`<= 6-8%` height; prefer `inline_key`).
 
 ### Icons, Transparent Arrows, Layout Helpers & Export
-- `d.icon(id, name, x, y, size=22, color=None)` — embeds one of 80 built-in SVGs.
+- `d.icon(id, name, x, y, size=22, color=None)` — embeds one of 100 built-in borderless/pure-ink/brand SVGs.
 - `d.svg_inline(id, svg_markup, x, y, w=24, h=None, color=None)` — Tier-2 inline SVG.
 - `d.arrow(id, src, dst, label="", style="solid", exit=None, entry=None, waypoints=None, curved=False, color=None, stroke_width=None, bidirectional=False, label_offset=None, label_bg=None, label_pos=0.0, font_size=None, font_color=None, font_bold=False, end_arrow="blockThin", start_arrow=None, end_size=6, dash_pattern=None)`
   - `src`/`dst`: `NodeRef`, cell ID `str`, or `(x, y)` tuple. `style`:
@@ -192,15 +192,16 @@ upright operators (`\min`, `\max`, `\argmin`, `\argmax`, `\exp`, `\log`,
 
 ## 3. CLI Toolchain
 
-- **Render & Export**:
-  `python scripts/render_drawio.py input.drawio [--out preview.png] [--pdf out.pdf] [--svg out.svg] [--scale 2] [--border 16] [--engine auto|cli|chrome] [--tiles auto|0|2|3] [--libavoid] [--json]`
+- **Render & Ultra-HD Publication Export**:
+  - `python scripts/render_drawio.py input.drawio [--out preview.png] [--pdf out.pdf] [--svg out.svg] [--publish] [--scale 3] [--border 16] [--engine auto|cli|chrome] [--tiles auto|0|2|3] [--libavoid] [--json]`
+  - Default `--scale` is **`3.0`** (3x ultra-HD retina PNG; use `--scale 2` for rapid drafts or `--scale 4` for 4K/poster crispness). Pass **`--publish`** to export the full publication bundle (ultra-HD PNG + cropped lossless vector PDF + standalone vector SVG) in one command.
 - **Inspect & Surgical Patch**:
   - `python scripts/patch_drawio.py diagram.drawio --inspect [--json]`
   - `python scripts/patch_drawio.py diagram.drawio --ops ops.json [--out out.drawio] [--json]`
   - Atomic write, untouched cells stay byte-identical; `op` in `update_value`,
     `update_geo`, `update_style`, `set_waypoints`, `add_cell`, `delete_cell`.
 - **Sanitize / Sync / Preview**:
-  - `python scripts/sanitize_drawio.py file.drawio [--in-place] [--json]`
+  - `python scripts/sanitize_drawio.py file.drawio [--in-place] [--json]` (also auto-injects missing `html=1;` on HTML-formatted labels and exposes `count_embedded_svg_text(xml)`).
   - `python scripts/sync_skill.py [--skill-dir PATH] [--force] [--json]`
   - `python scripts/preview_drawio.py input.drawio [--web] [--host 127.0.0.1] [--port 8765] [--out preview.html] [--no-open]`
 

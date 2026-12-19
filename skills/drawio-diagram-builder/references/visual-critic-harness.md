@@ -81,16 +81,16 @@ patch, re-render, and visually re-verify the affected area:
 ```bash
 python scripts/patch_drawio.py <file>.drawio --inspect
 python scripts/patch_drawio.py <file>.drawio --ops ops.json
-python scripts/render_drawio.py <file>.drawio --out <file>.png --scale 2 --tiles auto
+python scripts/render_drawio.py <file>.drawio --out <file>.png --scale 3 --tiles auto
 ```
 
 ---
 
 ## 5. Exact Replica Side-by-Side Diff Protocol
 
-Exact Replica is the **only mode intended to reproduce a reference figure's
+Exact Replica is the **only mode permitted to reproduce a reference figure's
 spatial skeleton 1:1**. Inspect **`[Reference Image]`** and **`[Rendered PNG]`**
-side by side across five checkpoints:
+side by side across all six checkpoints before delivering:
 
 1. **Macro Grid & Ground**: Exact aspect ratio, panel splits, breathing space,
    and backing surfaces.
@@ -102,3 +102,6 @@ side by side across five checkpoints:
    hero-vs-helper math scale, `svg_with_text == 0`, and `Times New Roman` formulas.
 5. **Verbatim Labels, Micro-Visuals & Wires**: Diff every string, matrix pattern,
    curve/bar ratio, hatching, wire Z-order/path, and arrowhead.
+6. **Icons, Real Media & Strict Anti-Embellishment**: Borderless pictorial
+   icons, pure-ink math operators, authentic `brand-*` marks, `aspect=fixed`
+   media, and **ZERO unrequested additions or silent omissions**.

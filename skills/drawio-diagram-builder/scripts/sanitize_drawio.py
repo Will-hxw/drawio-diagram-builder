@@ -9,11 +9,13 @@ mxCell id="0"/id="1") and validates strict structural invariants only.
 from __future__ import annotations
 
 import argparse
+import html as _html
 import json
 import os
 import re
 import sys
 import tempfile
+import urllib.parse
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple, Union
@@ -32,6 +34,52 @@ _CELL1_SELF_PARENT_REV_RE = re.compile(
 _CELL0_SELF_PARENT_RE = re.compile(
     r'(<mxCell\b[^>]*\bid=(["\'])0\2[^>]*?)\s+\bparent=(["\'])0\3'
 )
+_HTML_TAG_RE = re.compile(r"<\s*/?\s*(?:b|i|u|sub|sup|br|font|span|div)\b", re.IGNORECASE)
+_SVG_URI_RE = re.compile(r"data:image/svg\+xml,([^;\"'\s]+)")
+_SVG_TEXT_TAG_RE = re.compile(r"<\s*text\b", re.IGNORECASE)
+
+
+def _ensure_html_style(xml_text: str) -> Tuple[str, int]:
+    """Auto-inject html=1; into style when an mxCell value contains HTML formatting tags."""
+    fixed = 0
+    cell_re = re.compile(r"<mxCell\b[^>]*>", re.DOTALL)
+    val_re = re.compile(r'\bvalue=(["\'])(.*?)\1', re.DOTALL)
+    sty_re = re.compile(r'(\bstyle=(["\']))(.*?)(\2)', re.DOTALL)
+
+    def _patch_cell(m: re.Match) -> str:
+        nonlocal fixed
+        tag = m.group(0)
+        vm = val_re.search(tag)
+        if not vm:
+            return tag
+        raw_val = _html.unescape(vm.group(2))
+        if not _HTML_TAG_RE.search(raw_val):
+            return tag
+        sm = sty_re.search(tag)
+        if not sm:
+            return tag
+        style_val = sm.group(3)
+        if re.search(r"(?:^|;)html=1(?:;|$)", style_val):
+            return tag
+        fixed += 1
+        sep = "" if (not style_val or style_val.endswith(";")) else ";"
+        new_style = f"{style_val}{sep}html=1;"
+        return tag[: sm.start(3)] + new_style + tag[sm.end(3) :]
+
+    return cell_re.sub(_patch_cell, xml_text), fixed
+
+
+def count_embedded_svg_text(xml_text: str) -> int:
+    """Return number of embedded data:image/svg+xml payloads containing non-editable <text> tags."""
+    hits = 0
+    for m in _SVG_URI_RE.finditer(xml_text):
+        try:
+            decoded = urllib.parse.unquote(m.group(1))
+        except Exception:
+            decoded = m.group(1)
+        if _SVG_TEXT_TAG_RE.search(decoded):
+            hits += 1
+    return hits
 
 
 def _repair_attribute_values(xml_text: str) -> Tuple[str, int, int]:
@@ -239,6 +287,10 @@ def sanitize_xml_text(raw: str) -> Tuple[str, List[str]]:
 
     text, root_fixes = _ensure_root_cells(text)
     fixes.extend(root_fixes)
+
+    text, html_fixed = _ensure_html_style(text)
+    if html_fixed:
+        fixes.append(f"added missing html=1 on {html_fixed} HTML-formatted mxCell(s)")
 
     return text, fixes
 

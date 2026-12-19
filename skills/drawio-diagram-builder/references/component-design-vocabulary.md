@@ -114,7 +114,32 @@ Mix surfaces intentionally — **NEVER trap every figure in identical gray dashe
 
 ## 9. Zooms, Callouts, Equations, Media & Compact Keys
 
-- **Multi-Scale Zoom Links**: Choose among translucent slate trapezoidal wedges (`#06,#07`), dashed frustum cones (`#01`), circular optical zoom lenses (`#24`), or crisp straight diagonal callout rays (`#18,#22`).
+- **Multi-Scale Zoom Links**: Choose among translucent slate trapezoidal wedges (`#06,#07`), dashed frustum cones (`#01`), circular optical zoom lenses (`#24`), crisp straight diagonal callout rays (`#18,#22`), or sunlit-cream dashed micro-circuit insets (`#25`).
 - **Hero Equations**: Always render in genuine `Times New Roman` (`math_label()`), scaling primary objectives & loss strips prominently larger (`16-22px`) than inline variable tags (`13-15px`), with exact stacked fractions, overlines, and subscripts (`#03,#10,#17,#22`).
 - **Authentic Physical Media**: For optical boxes, 3D scenes, human/robot poses, or photo-editing strips (`#06,#07,#22,#23,#24`), embed aspect-locked real photos or studio renders (`aspect=fixed`) — NEVER cartoon SVG gradient fakes.
-- **Keys & Corner Badges**: Never draw arrow legends; allow compact `< 8%` inline symbol keys (`#04,#08,#14`) or explicit 3-bus hardware keys (`#17,#25,#27`), and mount borderless status icons (`trainable-flame`, `frozen-snowflake`, `locked-padlock`, `salient-star`) directly without white cages.
+- **Keys & Corner Badges**: Never draw arrow legends; allow compact `< 8%` borderless symbol keys (`#04,#08,#14`) or explicit multi-bus hardware keys (`#17,#25,#27`), and mount borderless status icons (`trainable-flame`, `frozen-snowflake`, `locked-padlock`, `salient-star`) directly without white cages.
+
+---
+
+## 10. Signature Micro-Craft & Intuitive Visual Devices (Deep Study of All 27 Exemplars)
+
+Great figures feel alive because they combine **structural rhythm devices** with
+**intuitive visual storytelling** rather than uniform rectangles and arrows.
+Inspect the full-resolution exemplar files (`assets/exemplars/*.jpg`) via
+`read_file` to internalize these signature moves and remix them freely:
+
+| Craft Device | Exemplars | Why It Elevates Taste & Intuitive Clarity |
+| :--- | :---: | :--- |
+| **Rotated Vertical Zone Labels & Curly Grouping Braces `{`** | `#03,#05,#13,#21` | Replaces heavy nested sub-boxes (`Trajectories Collection`, SLO constraint brackets, branching refinement brackets, auxiliary input braces) with airy editorial rhythm. |
+| **Triple-Chevron Progress Marks `>>>` & Sweeping Curved Transition Arrows** | `#03,#05` | Signals stage transitions and state-to-trajectory handoffs dramatically more vividly than plain thin black arrows. |
+| **State-Machine Trajectory Chains + Error Stars -> Skill Docs** | `#03` | Turns abstract credit assignment (`a_0 -> a_1 -> a_2 -> ...`) into an immediately legible visual narrative with highlighted error nodes dropping down to extracted skill artifacts (`S_2, S_5`). |
+| **Twin Student/Teacher Token Probability Histograms** | `#03` | Places discrete token chips (`a_1..a_4`) directly above contrasting mini probability bar charts so KL/distillation alignment needs zero prose explanation. |
+| **Warm Radial Glow Halo + 45-Deg Diagonally Hatched Data Pools** | `#05,#08,#10` | Creates an unmistakable luminous focal centerpiece while visually separating raw, deduplicated, pretraining, and alignment corpora by hatch angle and color. |
+| **Translucent Parabolic Temporal Recurrence Ribbons + Golden Reward Arrows** | `#07` | Communicates multi-step rollout recursion and policy reward signals cleanly over open `#FFFFFF` space without cluttering step boxes. |
+| **Swiss-Sharp 6x6 Matrices + Colorbar + Column Projections + Horizontal Histograms** | `#10` | Packs dense linear algebra (base matrix, difference matrix, column-wise max, cumulative score bars, hatched prompt fusion, inline derivations) into razor-sharp `0px` perfection. |
+| **3D Dirichlet Simplices, 3D Uncertainty Cubes, Scatter Quadrants & OT Dustbin** | `#11` | Shows multi-axis epistemic/aleatoric uncertainty, belief fusion, and optimal-transport token matching purely through rich geometric & mathematical diagrams. |
+| **Multi-Channel Waveforms, Ghost Experts & Semantic-Colored Circuit Buses** | `#15,#16,#17` | Encodes time-series patching, sparse expert activation (faded ghosts vs. vivid active experts), and mechanistic read/write intervention paths with instant visual clarity. |
+| **Monochrome Macro Tower -> Sunlit-Amber Crimson-Dashed Micro Zoom Panels** | `#18` | Pairs clean black-and-white global backbone legibility with warm high-salience internal layer spotlights linked by straight diagonal rays. |
+| **Morandi 3D Prisms + Evolving Similarity Graphs + 2D Coding Trees** | `#19` | Traces 3D tensor compression through parallel restoration paths into coarsening graphs and matching hierarchical coding trees without boxed-card clutter. |
+| **Open Gaussian Manifold Clouds + Curved ODE Paths + Velocity Parallelograms + Real Strips** | `#23` | The pinnacle of intuitive visual semantics: explains ODE inversion vs. FlowEdit purely via translucent radial manifolds, curved trajectories, tangent vector differences, and aligned real photo strips — ZERO text boxes. |
+| **Sculptural 3D Silicon Blades, Heat-Gradient Pyramids & Linear-vs-XOR Latin Squares** | `#25,#27` | Replaces hardware box-walls and giant hollow clipart with fanned 3D SRAM blades, 3D packed INT4 prisms, warm-to-cool memory speed pyramids, side-by-side bank-conflict grids, 4-track Gantt timelines, and sunlit zoomed single-bank circuits. |

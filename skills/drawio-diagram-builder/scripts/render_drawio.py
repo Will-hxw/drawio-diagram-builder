@@ -256,7 +256,7 @@ def _probe_libavoid_support(cli: Path) -> Tuple[bool, str]:
         return False, f"libavoid probe failed: {exc}"
 
 
-def _run_drawio_cli(cli: Path, args: List[str], timeout: float = 25.0) -> Tuple[bool, str]:
+def _run_drawio_cli(cli: Path, args: List[str], timeout: float = 35.0) -> Tuple[bool, str]:
     """Invoke draw.io CLI with automatic --disable-gpu retry on failure."""
     last_err = ""
     for extra in ([], ["--disable-gpu"]):
@@ -615,8 +615,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("input", type=Path, help="Input .drawio file.")
     parser.add_argument("--out", type=Path, default=None, help="Output PNG path (default: <input>.png if no other output).")
     parser.add_argument("--pdf", type=Path, default=None, help="Optional cropped vector PDF output path.")
-    parser.add_argument("--svg", type=Path, default=None, help="Optional SVG output path.")
-    parser.add_argument("--scale", type=float, default=2.0, help="PNG scale factor (default: 2).")
+    parser.add_argument("--svg", type=Path, default=None, help="Optional vector SVG output path.")
+    parser.add_argument("--publish", action="store_true", help="Export full publication pack: ultra-HD PNG + cropped vector PDF + vector SVG.")
+    parser.add_argument("--scale", type=float, default=3.0, help="PNG scale factor (default: 3.0 for publication ultra-HD; use 2 for fast draft or 4 for 4K/poster).")
     parser.add_argument("--border", type=int, default=16, help="Border padding in px (default: 16).")
     parser.add_argument("--engine", choices=("auto", "cli", "chrome"), default="auto", help="Rendering engine.")
     parser.add_argument("--tiles", choices=("auto", "0", "2", "3"), default="auto", help="HD horizontal zoom tiles.")
@@ -634,9 +635,14 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(f"ERROR: {msg}", file=sys.stderr)
         return 2
 
-    out_png = args.out.resolve() if args.out else (input_path.with_suffix(".png") if not (args.pdf or args.svg) else None)
-    out_pdf = args.pdf.resolve() if args.pdf else None
-    out_svg = args.svg.resolve() if args.svg else None
+    if args.publish:
+        out_png = args.out.resolve() if args.out else input_path.with_suffix(".png")
+        out_pdf = args.pdf.resolve() if args.pdf else input_path.with_suffix(".pdf")
+        out_svg = args.svg.resolve() if args.svg else input_path.with_suffix(".svg")
+    else:
+        out_png = args.out.resolve() if args.out else (input_path.with_suffix(".png") if not (args.pdf or args.svg) else None)
+        out_pdf = args.pdf.resolve() if args.pdf else None
+        out_svg = args.svg.resolve() if args.svg else None
 
     xml_text, sanitize_fixes, struct_errors = _sanitize_input(input_path)
     if struct_errors:
@@ -649,6 +655,17 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
 
     warnings: List[str] = []
+    try:
+        import sanitize_drawio  # type: ignore
+
+        if hasattr(sanitize_drawio, "count_embedded_svg_text"):
+            svg_txt = sanitize_drawio.count_embedded_svg_text(xml_text)
+            if svg_txt > 0:
+                warnings.append(
+                    f"Detected {svg_txt} embedded SVG(s) with <text> tags; replace with native draw.io HTML text for 100% editability."
+                )
+    except Exception:
+        pass
     engine_used = ""
 
     cli = find_drawio_cli() if args.engine in ("auto", "cli") else None

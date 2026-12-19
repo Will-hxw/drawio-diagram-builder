@@ -5,6 +5,56 @@ All notable changes to `drawio-diagram-builder` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.11.0] - 2026-12-20
+
+### Summary — Deepened Intuitive Visual Craft Knowledge Base, 2-Layer Multi-Turn Consultation Workshop, Restored 6-Point Exact Replica Diff & Ultra-HD `--publish` (`3x` PNG + PDF + SVG) Toolchain
+
+`2.11.0` elevates the Skill from a concise outline into a deep, complete
+Scientific Visual Director knowledge base tailored for modern frontier-context
+models — preserving both high creative visual taste and firm non-negotiable
+anti-slop guardrails while upgrading the offline rendering and sanitization
+scripts for ultra-HD one-command publication delivery.
+
+### Added & Changed
+
+- **Deepened Core Skill & 27-Exemplar Craft Deconstruction**:
+  - Upgraded `SKILL.md` (`211` lines) with rich first-principles teaching on
+    **Intuitive Visual Semantics** (showing math, manifolds, state machines,
+    simplices, matrices, waveforms, and 3D silicon directly rather than
+    box-and-arrow walls), mandatory full-resolution exemplar study in the
+    primary authoring thread (never offloading drawing to context-starved
+    workers), and six balanced, unmistakable non-negotiable quality guardrails.
+  - Added **Section 10 (Signature Micro-Craft & Intuitive Visual Devices Across
+    All 27 Exemplars)** to `references/component-design-vocabulary.md`,
+    cataloging rotated zone labels, curly grouping braces, triple-chevron steps,
+    state-machine trajectory chains, twin Student/Teacher histograms, radial
+    glow halos, parabolic recurrence ribbons, 3D Dirichlet simplices, open
+    Gaussian manifold clouds + velocity parallelograms, and sculptural 3D
+    silicon blades.
+  - Deepened `references/intake-and-assets.md` with a **Two-Layer Multi-Turn
+    Design Workshop** (Layer 1: extracting hero insight, stages, verbatim
+    equations, and media needs even from raw Markdown/LaTeX drafts; Layer 2:
+    aligning topology, aesthetic grammar, and component-by-component visual
+    encodings with local contact sheets and 22 clickable GitHub showcase URLs)
+    plus an active post-delivery human-in-the-loop polish loop.
+  - Restored **Checkpoint #6 (Icons, Real Media & Strict Anti-Embellishment:
+    ZERO unrequested additions or silent omissions)** in
+    `references/visual-critic-harness.md` for Exact Replica 1:1 reproduction.
+  - Updated `references/drawio-kit-api.md` icon count (`100` SVGs) and CLI docs.
+- **Ultra-HD Publishing & Auto-Heal Toolchain Upgrades**:
+  - Upgraded `scripts/render_drawio.py` default `--scale` to **`3.0`** (3×
+    ultra-HD retina PNG; `--scale 2` for fast drafts, `--scale 4` for 4K/poster),
+    added **`--publish`** for one-command export of ultra-HD PNG + cropped
+    lossless LaTeX vector PDF + standalone SVG, raised CLI export timeout to
+    `35s`, and integrated automatic warnings when embedded SVGs contain `<text>`.
+  - Upgraded `scripts/sanitize_drawio.py` to automatically inject missing
+    `html=1;` on HTML-formatted `mxCell` labels (preventing literal `<b>+</b>`
+    rendering defects) and added `count_embedded_svg_text(xml)`.
+- **Expanded Verification Suite**:
+  - Added unit tests for `sanitize_drawio.py` (`html=1;` auto-heal and SVG
+    `<text>` detection) and `render_drawio.py --publish` / default `3.0` scale,
+    with 4-way `2.11.0` version parity across the repo.
+
 ## [2.10.0] - 2026-12-20
 
 ### Summary — Open-Canvas Zero-Box-Wall Rebuilds (#20, #21), Sharp Hairline/Borderless Craft (#07), Exact Center-to-Center Graph Rays (#11) & Holistic Skill Taste Refinement
